@@ -2,6 +2,15 @@ _min_copier_version: "9.0.0"
 _subdirectory: template
 _answers_file: .copier-answers.yml
 
+_tasks:
+    - command: devenv shell -- reuse download --all
+    - command: devenv shell -- br init
+      when: "{{ tracker_tools and _copier_operation == 'copy' }}"
+    - command: devenv shell -- openspec init --tools none
+      when: "{{ tracker_tools and _copier_operation == 'copy' }}"
+    - command: devenv shell -- okf-rs init --no-agent-files
+      when: "{{ tracker_tools and _copier_operation == 'copy' }}"
+
 project_name:
     type: str
     help: Name of the new project, in lower case with hyphens.
@@ -34,3 +43,14 @@ languages:
     choices:
         Python: python
     default: []
+
+tracker_tools:
+    type: bool
+    help: Add openspec (change specs), br (issue tracker) and okf-rs (code knowledge base) to the project.
+    default: true
+
+copyright_holder:
+    type: str
+    help: Name for the copyright line in REUSE.toml.
+    placeholder: Your Name
+    validator: "{% if not copyright_holder.strip() %}Enter a name.{% endif %}"

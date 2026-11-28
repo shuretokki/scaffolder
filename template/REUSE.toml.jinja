@@ -1,0 +1,58 @@
+version = 1
+
+[[annotations]]
+path = [".github/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
+  "{{ copyright_holder }}",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [".github/CODE_OF_CONDUCT.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Organization for Ethical Source"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [".gitattributes"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "2015-2026 Alexander Karatarakis",
+  "{{ copyright_holder }}",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "devenv.nix",
+  "devenv.yaml",
+  ".envrc",
+  ".yamllint.yaml",
+  ".github/workflows/**",
+  "flake.nix",
+  "{{ _copier_conf.answers_file }}",
+{%- if tracker_tools %}
+  "okf.toml",
+  "openspec/**",
+{%- endif %}
+]
+precedence = "override"
+SPDX-FileCopyrightText = "{{ copyright_holder }}"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "REUSE.toml",
+  ".typos.toml",
+  ".gitignore",
+  "devenv.lock",
+  "flake.lock",
+{%- if tracker_tools %}
+  ".beads/**",
+{%- endif %}
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "{{ copyright_holder }}"
+SPDX-License-Identifier = "CC0-1.0"

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A rendered project carries the same checks as this repository.
+Rendered projects carry the same checks as this repository.
 
 ## ADDED Requirements
 
@@ -12,7 +12,7 @@ Every rendered project SHALL carry a devenv shell with the check tools, the git 
 #### Scenario: Default render
 - **WHEN** a project renders with default answers.
 - **THEN** `devenv.nix` lists `reuse`, `typos`, `yamllint`, `lychee`, `zizmor`, `pinact` and `actionlint`.
-- **AND** `.github/workflows/checks.yml` runs the same checks.
+- **AND** `.github/workflows/checks.yml` runs `reuse`, `typos`, `zizmor`, `lychee`, `actionlint` and `yamllint`.
 
 #### Scenario: Workflow follows the repository rules
 - **WHEN** the workflow renders.
@@ -20,12 +20,12 @@ Every rendered project SHALL carry a devenv shell with the check tools, the git 
 - **AND** `permissions: {}` sits at the top, with grants per job.
 
 ### Requirement: Tracker tools follow an answer
-The `tracker_tools` answer SHALL decide whether `openspec`, `br` and `okf-rs` render.
+Answer `tracker_tools` SHALL decide whether `openspec`, `br` and `okf-rs` render.
 
 #### Scenario: Answer is yes
 - **WHEN** `tracker_tools` is true.
 - **THEN** `devenv.nix` lists all three tools.
-- **AND** `devenv.yaml` holds the `beads_rust` input and its unfree permission.
+- **AND** `br` and `okf-rs` come from pinned release archives with a checksum, so no shell compiles them.
 
 #### Scenario: Answer is no
 - **WHEN** `tracker_tools` is false.
@@ -42,5 +42,10 @@ Changing `tracker_tools` with `copier update` SHALL add or remove only the track
 
 #### Scenario: Turn trackers off
 - **WHEN** a project with trackers runs `copier update -d tracker_tools=false`.
-- **THEN** the tracker lines leave `devenv.nix` and `devenv.yaml`.
+- **THEN** the tracker lines leave `devenv.nix`, `REUSE.toml` and `.typos.toml`.
 - **AND** the check toolchain files stay.
+
+#### Scenario: Tracker folders stay
+- **WHEN** an update turns trackers off.
+- **THEN** `.beads/`, `openspec/` and `okf.toml` stay in the project.
+- **AND** you delete them by hand, because `reuse lint` flags them once `REUSE.toml` drops their entries.
