@@ -24,5 +24,5 @@ No command links the two, but `br create` and `br update` accept `--external-ref
 
 ## Risks / Trade-offs
 
-- A retitled issue loses its old wording → the description keeps the full original text.
-- The order can go stale → archive the change when the last group closes.
+- Retitled issues lose their old titles. Each description keeps the original text.
+- Order can go stale. Archive the change when the last group closes.

@@ -2,7 +2,7 @@
 
 ## Why
 
-The backlog sits in `br` as five issues with priorities only.
+Five backlog items sit in `br` with priorities only.
 Their order, and the reason for it, lives in chat notes that the next session cannot see.
 Writing the order once in a change keeps the plan next to the code and lets a hook check it.
 
@@ -20,5 +20,5 @@ Writing the order once in a change keeps the plan next to the code and lets a ho
 ## Impact
 
 - `.beads/issues.jsonl` changes: five titles and their external references.
-- The `tracker-guard` hook reads the task groups and reports a group with no matching issue.
+- Hook `tracker-guard` reads the task groups and reports a group with no matching issue.
 - No template or CI file changes.
