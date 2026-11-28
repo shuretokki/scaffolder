@@ -9,6 +9,22 @@
 let
   # This package comes from the flake input, reusing the build that beads_rust ships.
   br = inputs.beads_rust.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+  # This package is the upstream static musl release, because okf-rs ships no flake.
+  # It only supports x86_64-linux.
+  # To undo, replace it with a buildRustPackage from the source repository.
+  okf-rs = pkgs.stdenvNoCC.mkDerivation rec {
+    pname = "okf-rs";
+    version = "0.8.0";
+    src = pkgs.fetchurl {
+      url = "https://github.com/jyjeanne/okf-rs/releases/download/${version}/okf-rs-x86_64-unknown-linux-musl.tar.gz";
+      sha256 = "f59e6fc26a63d3b0546c39a1b0e09bb86b6015c69338d582706ede499376247e";
+    };
+    sourceRoot = ".";
+    installPhase = ''
+      install -Dm755 okf-rs $out/bin/okf-rs
+    '';
+  };
 in
 {
   # https://devenv.sh/basics/
@@ -22,6 +38,7 @@ in
     pkgs.typos
     pkgs.openspec
     br
+    okf-rs
   ];
 
   # https://devenv.sh/languages/
