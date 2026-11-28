@@ -44,6 +44,10 @@ in
 
   # https://devenv.sh/languages/
   # languages.rust.enable = true;
+  languages.python = {
+    enable = true;
+    uv.enable = true;
+  };
 
   # https://devenv.sh/processes/
   # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";
@@ -54,6 +58,9 @@ in
   # https://devenv.sh/scripts/
   scripts.hello.exec = ''
     echo hello from $GREET
+  '';
+  scripts.test-update.exec = ''
+    uv run --project "$DEVENV_ROOT/tests" pytest "$DEVENV_ROOT/tests" "$@"
   '';
 
   # https://devenv.sh/basics/

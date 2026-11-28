@@ -1,0 +1,12 @@
+[project]
+name = "scaffolder-tests"
+version = "0.0.0"
+description = "Update-flow tests for the scaffolder template."
+requires-python = ">=3.11"
+dependencies = [
+    "pytest",
+    "pytest-copie==0.3.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
