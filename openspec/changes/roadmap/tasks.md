@@ -4,24 +4,28 @@
 - [ ] 1.2 Add a language the same way, and run `nix develop` on a rendered flake.
 - [ ] 1.3 Use the absolute template path in every test.
 
-## 2. Add the Windows route
+## 2. Add the template toolchain
 
-- [ ] 2.1 Write a proposal for the non-Nix route and the Windows CI job.
-- [ ] 2.2 Build the route from that proposal.
+- [ ] 2.1 Build the `template-toolchain` change from its own tasks.
 
-## 3. Write the README
+## 3. Add the Windows route
 
-- [ ] 3.1 Follow the standard-readme structure in the google-dev-docs style.
-- [ ] 3.2 Add the `lychee` check to CI, the `.claude/` regeneration note, and the Linux filesystem note.
-- [ ] 3.3 Add the CC BY-SA note for the code of conduct.
+- [ ] 3.1 Write a proposal for the non-Nix route and the Windows CI job.
+- [ ] 3.2 Build the route from that proposal.
 
-## 4. Apply the template to learn-github-actions
+## 4. Write the README
 
-- [ ] 4.1 Render the template into the repository.
-- [ ] 4.2 List the linters each language needs, and fix what the render misses.
-- [ ] 4.3 Confirm the community files render on GitHub.
+- [ ] 4.1 Follow the standard-readme structure in the google-dev-docs style.
+- [ ] 4.2 Add the `lychee` check to CI, the `.claude/` regeneration note, and the Linux filesystem note.
+- [ ] 4.3 Add the CC BY-SA note for the code of conduct.
 
-## 5. Give the verdict on the trackers
+## 5. Apply the template to learn-github-actions
 
-- [ ] 5.1 Record in the findings whether `br` and `okf-rs` earned their cost.
-- [ ] 5.2 Update the rule in the owner's global guide.
+- [ ] 5.1 Render the template into the repository.
+- [ ] 5.2 List the linters each language needs, and fix what the render misses.
+- [ ] 5.3 Confirm the community files render on GitHub.
+
+## 6. Give the verdict on the trackers
+
+- [ ] 6.1 Record in the findings whether `br` and `okf-rs` earned their cost.
+- [ ] 6.2 Update the rule in the owner's global guide.
