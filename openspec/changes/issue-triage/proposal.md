@@ -9,7 +9,7 @@ Without rules, an outside request either gets lost or gets built without review.
 - Define three labels: `triage` for new issues, `accepted` and `declined` for the owner's decision.
 - Map an accepted issue to a `br` issue with `--external-ref gh-<number>`.
 - Send large requests to an `openspec` change, with the issue linked in `proposal.md`.
-- Add an issue form to the template, so outside requests carry the same fields.
+- Add an issue form to the template. Outside requests then carry the same fields.
 - Show accepted issues that have no `br` issue in the session start hook.
 
 ## Capabilities

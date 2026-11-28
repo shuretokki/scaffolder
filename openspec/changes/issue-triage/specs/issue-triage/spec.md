@@ -19,7 +19,7 @@ Each new issue SHALL carry the label `triage` until the owner sets `accepted` or
 - **THEN** a `br` issue exists with `--external-ref gh-<number>`.
 
 ### Requirement: Large requests become a change
-A request that touches the template, the CI or a spec SHALL get an `openspec` change before any edit.
+Any request that touches the template, the CI or a spec SHALL get an `openspec` change before any edit.
 
 #### Scenario: Accepted request is large
 - **WHEN** an accepted issue touches the template.
@@ -35,7 +35,7 @@ No workflow SHALL change files, labels or branches from issue text.
 - **AND** it passes issue text only through environment variables.
 
 ### Requirement: Session start lists unmapped issues
-The session start hook SHALL list `accepted` issues that lack a `br` issue.
+Session start SHALL list `accepted` issues that lack a `br` issue.
 
 #### Scenario: Accepted issue without a `br` issue
 - **WHEN** a session starts and issue 7 is `accepted` with no `gh-7` reference.
