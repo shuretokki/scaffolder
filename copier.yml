@@ -11,6 +11,12 @@ description:
     type: str
     help: One sentence that says what the project does.
 
+conduct_contact:
+    type: str
+    help: Email address or link where people report a code of conduct violation. It must be able to receive mail.
+    placeholder: conduct@example.org
+    validator: "{% if not conduct_contact.strip() %}Enter an address or a link.{% endif %}"
+
 platforms:
     type: str
     multiselect: true
