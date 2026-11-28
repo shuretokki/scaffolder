@@ -38,6 +38,7 @@ path = [
   ".envrc",
   "okf.toml",
   ".yamllint.yaml",
+  "renovate.json",
   ".github/workflows/**",
   "flake.nix",
   "template/flake.nix.jinja",

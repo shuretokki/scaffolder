@@ -1,14 +1,14 @@
 ## 1. Prepare the App
 
-- [ ] 1.1 Ask the owner to create the GitHub App with the job permissions.
-- [ ] 1.2 Ask the owner to set `APP_CLIENT_ID` and `APP_PRIVATE_KEY` on this repository.
-- [ ] 1.3 Read `renovate --help` and the config validator help, then record the commands.
+- [x] 1.1 Ask the owner to create the GitHub App with the job permissions.
+- [x] 1.2 Ask the owner to set `APP_CLIENT_ID` and `APP_PRIVATE_KEY` on this repository.
+- [x] 1.3 Read `renovate --help` and the config validator help, then record the commands.
 
 ## 2. Add Renovate to this repository
 
-- [ ] 2.1 Add `renovate.json` with the extends, schedule, grouping and automerge rules.
-- [ ] 2.2 Add `.github/workflows/renovate.yml` with pinned actions, `permissions: {}` and a per-job grant.
-- [ ] 2.3 Run `renovate-config-validator`, `zizmor` and `pinact`, and fix each finding.
+- [x] 2.1 Add `renovate.json` with the extends, schedule, grouping and automerge rules.
+- [x] 2.2 Add `.github/workflows/renovate.yml` with pinned actions, `permissions: {}` and a per-job grant.
+- [x] 2.3 Run `renovate-config-validator`, `zizmor` and `pinact`, and fix each finding.
 - [ ] 2.4 Trigger the workflow by hand and confirm it opens an update pull request that runs the required checks.
 
 ## 3. Ship it in the template
