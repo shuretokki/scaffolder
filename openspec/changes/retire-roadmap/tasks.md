@@ -8,9 +8,9 @@
 
 ## 2. Check the guards
 
-- [ ] 2.1 Remove `roadmap_problems` and its group check from `tracker-guard` in the `.claude` repository.
-- [ ] 2.2 Remove the `roadmap` exception from `change-guard`.
-- [ ] 2.3 Run both hooks against this repository and confirm they report no roadmap group.
+- [x] 2.1 Remove `roadmap_problems` and its group check from `tracker-guard` in the `.claude` repository.
+- [x] 2.2 Remove the `roadmap` exception from `change-guard`.
+- [x] 2.3 Run both hooks against this repository and confirm they report no roadmap group.
 
 ## 3. Run the archive
 
