@@ -7,7 +7,7 @@
 
 - [x] 2.1 Add `tests/test_add_platform.py` for the platform flow.
 - [x] 2.2 Add `tests/test_add_language.py` for the language flow.
-- [ ] 2.3 Add `tests/test_tracker_off.py` for the tracker switch.
+- [x] 2.3 Add `tests/test_tracker_off.py` for the tracker switch.
 
 ## 3. Run the tests
 
