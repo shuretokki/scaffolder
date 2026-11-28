@@ -6,7 +6,7 @@
 
 ## 2. Add the template toolchain
 
-- [ ] 2.1 Build the `template-toolchain` change from its own tasks.
+- [x] 2.1 Build the `template-toolchain` change from its own tasks.
 
 ## 3. Add the Windows route
 

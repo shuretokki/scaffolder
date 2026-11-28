@@ -16,6 +16,7 @@ Its `devenv.nix`, workflow and lint settings are proven here. The template reuse
 - No Windows job and no non-Nix route. Change `roadmap` owns them.
 - No release-please, Renovate or SecretSpec. Each gets its own change.
 - No per-language linters. Question `languages` keeps that job.
+- No test of the stock `flake.nix`. Devenv owns that file, and `nix develop` on it builds devenv from source (checked 2026-11-28).
 
 ## Decisions
 

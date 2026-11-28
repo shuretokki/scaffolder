@@ -20,4 +20,3 @@
 
 - [x] 4.1 Render with trackers on and off, and run the checks in each result.
 - [x] 4.2 Switch `tracker_tools` with `copier update`, using the absolute template path.
-- [ ] 4.3 Run `nix develop` on the rendered flake.
