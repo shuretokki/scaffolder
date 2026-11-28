@@ -19,12 +19,12 @@ Only `git-cliff` and the change-file tools give a place to add extra data to not
 ## Decisions
 
 - **Use a scratch repository.** A failed trial then costs nothing here, and the template stays untouched.
-- **Use a private dummy `package.json`.** Changesets needs a version field to bump. The trial checks whether that is acceptable for a non-npm project.
+- **Use a private dummy `package.json`.** Changesets needs a version field to bump. Check whether that is acceptable for a non-npm project.
 - **Judge by four questions.** Does the release pull request open? Does the tag start a workflow? Can an entry carry an issue id and a change name? Does a squash merge keep the entry file?
 - **Pin the action by SHA with `permissions` per job.** The workflow follows the owner's CI rules from the first line.
 
 ## Risks / Trade-offs
 
-- A dummy `package.json` adds a Node dependency to a project that has none. The verdict weighs that cost.
-- Contributors must write an entry file in each pull request. A missing file could block a release, so the trial checks for a CI reminder.
-- Custom generator support was read from docs only. The trial confirms it works.
+- Adding a dummy `package.json` brings a Node dependency to a project that has none. Weigh that cost in the verdict.
+- Contributors must write an entry file in each pull request. Missing files could block a release. Check for a CI reminder during the trial.
+- Custom generator support was read from docs only. Confirm it works during the trial.

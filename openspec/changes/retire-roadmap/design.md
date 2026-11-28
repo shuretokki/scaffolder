@@ -12,7 +12,7 @@ Research on 2026-11-29 found roadmap tools such as `roadmark` and `SpecDeck`. Bo
 - Let both hooks stop special-casing a change that cannot finish.
 
 **Non-Goals:**
-- Choosing a roadmap tool. The owner can add one later as a view over `br`.
+- Choosing a roadmap tool. Adding one later as a view over `br` stays possible.
 - Building the open items. Each item keeps its own change.
 
 ## Decisions
@@ -21,10 +21,10 @@ Research on 2026-11-29 found roadmap tools such as `roadmark` and `SpecDeck`. Bo
   Alternative: keep the ordered list in Markdown. That list goes stale, and a hook has to police it.
 - **Archive with `--skip-specs`.** Its two requirements describe the workaround, and they should not become a standing spec.
 - **Keep `--external-ref` only where an item has its own change.** A link to the `roadmap` change points at nothing after the archive.
-- **Edit hooks in a separate repository.** The `.claude` repository has its own review, so that edit ships as its own pull request.
+- **Edit hooks in a separate repository.** `.claude` has its own review, and hook edits ship as their own pull request.
 
 ## Risks / Trade-offs
 
 - Titles lose their `roadmap:` prefix, and old sessions that search by prefix find nothing. Descriptions keep the original text.
 - `br` has no text field for the reason behind an order. Put the reason in the issue description.
-- Hook edits and the archive must land together. A guard that still expects the change fails the turn.
+- Hook edits and the archive must land together. Guards that still expect the change fail the turn.

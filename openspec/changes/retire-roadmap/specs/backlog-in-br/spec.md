@@ -7,7 +7,7 @@ Open work has one written order, and `br` stores it.
 ## ADDED Requirements
 
 ### Requirement: Order lives in br
-Each open backlog item SHALL be a `br` issue with a priority, and an item that must wait for another SHALL carry a `br dep` edge to it.
+Each open backlog item SHALL be a `br` issue with a priority. Any item that must wait for another SHALL carry a `br dep` edge to it.
 
 #### Scenario: Item waits on another
 - **WHEN** the README needs the Windows route first.
@@ -20,7 +20,7 @@ Each open backlog item SHALL be a `br` issue with a priority, and an item that m
 - **AND** no issue is created twice.
 
 ### Requirement: No standing roadmap change
-The repository SHALL NOT keep an unarchivable change that lists open work.
+No unarchivable change that lists open work SHALL stay in the repository.
 
 #### Scenario: Roadmap change archived
 - **WHEN** the `roadmap` change is archived with `--skip-specs`.

@@ -14,4 +14,5 @@
 ## 3. Write the verdict
 
 - [ ] 3.1 Record the four results and the Node cost in `FINDINGS.local.md`.
-- [ ] 3.2 Propose the switch as a new change if the verdict is yes, or run the same trial for `Knope` if it is no.
+- [ ] 3.2 Propose the switch as a new change if the verdict is yes.
+- [ ] 3.3 Run the same trial for `Knope` if the verdict is no.
