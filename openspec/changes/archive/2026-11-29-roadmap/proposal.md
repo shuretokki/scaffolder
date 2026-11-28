@@ -10,7 +10,7 @@ Writing the order once in a change keeps the plan next to the code and lets a ho
 
 - Add this change as the plan for the five open backlog items.
 - Give each task group one `br` issue titled `roadmap: <group>`, with `--external-ref openspec/changes/roadmap#<n>`.
-- Retitle the existing issues to that form, so no duplicate issues appear.
+- Retitle the existing issues to that form to avoid duplicate issues.
 
 ## Capabilities
 
