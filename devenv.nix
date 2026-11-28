@@ -9,10 +9,6 @@
 let
   # This package comes from the flake input, reusing the build that beads_rust ships.
   br = inputs.beads_rust.packages.${pkgs.stdenv.hostPlatform.system}.default;
-
-  # This package is the upstream static musl release, because okf-rs ships no flake.
-  # It only supports x86_64-linux.
-  # To undo, replace it with a buildRustPackage from the source repository.
   okf-rs = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "okf-rs";
     version = "0.8.0";

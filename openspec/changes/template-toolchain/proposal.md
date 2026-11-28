@@ -2,8 +2,8 @@
 
 ## Why
 
-A rendered project gets community files, a flake and git ignore rules, and nothing that checks them.
-The tools that keep this repository clean sit at its root and never reach new projects.
+Rendered projects get community files, a flake and git ignore rules, and nothing that checks them.
+Tools that keep this repository clean sit at its root and never reach new projects.
 Every project would repeat the same setup by hand.
 
 ## What Changes
@@ -26,6 +26,6 @@ None.
 ## Impact
 
 - `copier.yml` gains two questions.
-- `template/` gains `devenv.nix`, `devenv.yaml`, `.envrc`, `.pre-commit-config.yaml`, `.typos.toml`, `.yamllint.yaml`, `REUSE.toml` and `.github/workflows/checks.yml`.
+- `template/` gains `devenv.nix`, `devenv.yaml`, `.envrc`, `.typos.toml`, `.yamllint.yaml`, `REUSE.toml` and `.github/workflows/checks.yml`.
 - `flake.nix` and the root files of this repository stay as they are.
-- The `learn-github-actions` group in `roadmap` depends on this change.
+- Group 5 of `roadmap`, for `learn-github-actions`, depends on this change.

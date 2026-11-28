@@ -42,8 +42,18 @@ path = [
   "flake.nix",
   "template/flake.nix.jinja",
   "template/{{ _copier_conf.answers_file }}.jinja",
+  "template/devenv.nix.jinja",
+  "template/devenv.yaml",
+  "template/.envrc",
+  "template/.yamllint.yaml",
 ]
 precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["template/.github/workflows/**"]
+precedence = "override"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "Apache-2.0"
 
@@ -60,7 +70,16 @@ SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = ["REUSE.toml", ".typos.toml", ".gitignore", "template/.gitignore.jinja", "devenv.lock", "flake.lock"]
+path = [
+  "REUSE.toml",
+  ".typos.toml",
+  ".gitignore",
+  "template/.gitignore.jinja",
+  "template/REUSE.toml.jinja",
+  "template/.typos.toml.jinja",
+  "devenv.lock",
+  "flake.lock",
+]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "CC0-1.0"

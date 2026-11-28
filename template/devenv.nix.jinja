@@ -1,0 +1,142 @@
+{
+  pkgs,
+  lib,
+  config,
+  inputs,
+  ...
+}:
+{%- if tracker_tools %}
+
+let
+  system = pkgs.stdenv.hostPlatform.system;
+
+  # These two tools come from upstream release archives.
+  # A source build of beads_rust takes long and can fail on small machines, and okf-rs ships no flake.
+  # To undo, add the beads_rust flake input and build okf-rs with buildRustPackage.
+  brAssets = {
+    x86_64-linux = {
+      name = "linux_musl_amd64";
+      sha256 = "28b89f8f26540a4c9e6242b3c9fc93bcdd89f4ec0b9c9792895028c53f5bf2bd";
+    };
+    aarch64-linux = {
+      name = "linux_musl_arm64";
+      sha256 = "7b6ea53d1b3b835115074e18bf6794caaf335bbe5b4f45fdb8091a9cf67c633a";
+    };
+    x86_64-darwin = {
+      name = "darwin_amd64";
+      sha256 = "7732a5bfa954f559bf0822ada071f32416b8a46e32ad33819c07d5942b29c46e";
+    };
+    aarch64-darwin = {
+      name = "darwin_arm64";
+      sha256 = "d01a4ef66aa5cd40152fc6481b78def7b6dfefd56da1b26dd1c84b38603de6f6";
+    };
+  };
+
+  okfAssets = {
+    x86_64-linux = {
+      name = "x86_64-unknown-linux-musl";
+      sha256 = "f59e6fc26a63d3b0546c39a1b0e09bb86b6015c69338d582706ede499376247e";
+    };
+    x86_64-darwin = {
+      name = "x86_64-apple-darwin";
+      sha256 = "76b014125a1f0d5ec1d224807318d31f799d0d60170b4ebb3261118c61b16e8e";
+    };
+    aarch64-darwin = {
+      name = "aarch64-apple-darwin";
+      sha256 = "c4f49d78c9e9fb21f2aa1d650dd1a66976747c48eb2499f7f6eedb8e423ba32d";
+    };
+  };
+
+  br = pkgs.stdenvNoCC.mkDerivation rec {
+    pname = "br";
+    version = "0.7.6";
+    src = pkgs.fetchurl {
+      url = "https://github.com/Dicklesworthstone/beads_rust/releases/download/v${version}/br-${version}-${brAssets.${system}.name}.tar.gz";
+      sha256 = brAssets.${system}.sha256;
+    };
+    sourceRoot = ".";
+    installPhase = ''
+      install -Dm755 br $out/bin/br
+    '';
+  };
+
+  okf-rs = pkgs.stdenvNoCC.mkDerivation rec {
+    pname = "okf-rs";
+    version = "0.8.0";
+    src = pkgs.fetchurl {
+      url = "https://github.com/jyjeanne/okf-rs/releases/download/${version}/okf-rs-${okfAssets.${system}.name}.tar.gz";
+      sha256 = okfAssets.${system}.sha256;
+    };
+    sourceRoot = ".";
+    installPhase = ''
+      install -Dm755 okf-rs $out/bin/okf-rs
+    '';
+  };
+in
+{%- endif %}
+{
+  # https://devenv.sh/basics/
+  env.GREET = "devenv";
+
+  # https://devenv.sh/packages/
+  packages = [
+    pkgs.git
+    pkgs.copier
+    pkgs.reuse
+    pkgs.typos
+    pkgs.actionlint
+    pkgs.zizmor
+    pkgs.pinact
+    pkgs.yamllint
+    pkgs.lychee
+{%- if tracker_tools %}
+    pkgs.openspec
+    br
+  ] ++ lib.optional (okfAssets ? ${system}) okf-rs;
+{%- else %}
+  ];
+{%- endif %}
+
+  # https://devenv.sh/languages/
+  # languages.rust.enable = true;
+
+  # https://devenv.sh/processes/
+  # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";
+
+  # https://devenv.sh/services/
+  # services.postgres.enable = true;
+
+  # https://devenv.sh/scripts/
+  scripts.hello.exec = ''
+    echo hello from $GREET
+  '';
+
+  # https://devenv.sh/basics/
+  enterShell = ''
+    hello         # Run scripts directly
+    git --version # Use packages
+  '';
+
+  # https://devenv.sh/tasks/
+  # tasks = {
+  #   "myproj:setup".exec = "mytool build";
+  #   "devenv:enterShell".after = [ "myproj:setup" ];
+  # };
+
+  # https://devenv.sh/tests/
+  enterTest = ''
+    echo "Running tests"
+    git --version | grep --color=auto "${pkgs.git.version}"
+  '';
+
+  # https://devenv.sh/git-hooks/
+  # git-hooks.hooks.shellcheck.enable = true;
+  git-hooks.hooks = {
+    reuse.enable = true;
+    typos.enable = true;
+    actionlint.enable = true;
+    yamllint.enable = true;
+  };
+
+  # See full reference at https://devenv.sh/reference/options/
+}
