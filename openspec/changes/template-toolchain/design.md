@@ -3,7 +3,7 @@
 ## Context
 
 This repository already holds a working toolchain at its root.
-Its `devenv.nix`, workflow and lint settings are proven here. The template reuses them as the source.
+Its `devenv.nix`, workflow and lint settings are proven here. Reusing them as the template source keeps one working copy.
 `copier.yml` has four questions today, and none of them switches a tool.
 
 ## Goals / Non-Goals
@@ -20,7 +20,7 @@ Its `devenv.nix`, workflow and lint settings are proven here. The template reuse
 
 ## Decisions
 
-- **Always on for the check tools.** Every project needs them. A question would only add noise.
+- **Always on for the check tools.** Every project needs them. Asking would only add noise.
   Alternative: one question per tool. That makes `copier update` paths multiply.
 - **One `tracker_tools` question.** The three tools work as a set, and some projects want none.
   Default is yes, because rule 16 of the owner's guide asks for all three.

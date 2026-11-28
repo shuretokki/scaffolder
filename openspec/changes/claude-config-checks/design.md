@@ -24,4 +24,4 @@ It has auto-merge on (set 2026-11-28) and no workflows or required checks.
 ## Risks / Trade-offs
 
 - `typos` may flag the regexes in the hook files. Add an exclude only for a real false positive.
-- Required checks block an urgent fix until they pass. Admins are not enforced. The owner can still bypass.
+- Required checks block an urgent fix until they pass. Admins are not enforced. You can still bypass.
