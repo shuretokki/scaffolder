@@ -23,7 +23,7 @@ Facts from the manual run on 2026-11-28:
 
 Researched 2026-11-29.
 
-- **`pytest-copie` 0.3.1 (MIT).** Owner choice on 2026-11-29. It has `copie.update` with `vcs_ref`, and it cleans up after each test.
+- **`pytest-copie` 0.3.1 (MIT).** Owner choice on 2026-11-29. Its `copie.copy` takes a template path and a tag, and it cleans up after each test. Its `copie.update` cannot change answers. Tests therefore call `copier.run_update` with `data` from `tests/conftest.py`.
   Alternative: shell scripts need only `copier`, `git` and `diff`. They add no Python project but test less comfortably.
   Alternative: `copier-template-tester` 3.0.0 (MIT) tests `copier copy` only. Its own docs say it skips `update`.
   Alternative: `pytest-copier` 0.4.1 is a proof of concept by its own note.
@@ -34,6 +34,6 @@ Researched 2026-11-29.
 ## Risks / Trade-offs
 
 - Python tests add a lock file and a second toolchain to a Nix repository. Change `roadmap` task 3.1 may add `just` recipes around them.
-- Unchecked so far: how `pytest-copie` treats a dirty template folder. Task 1.2 settles it before any flow.
+- Dirty template folders copy fine, then fail the update with "Unknown revision". Each test therefore renders from a committed and tagged scratch copy.
 - `_tasks` call `devenv shell`, which is slow on a cold store. CI needs the devenv cache.
 - Each test renders a full project. Three flows take a few minutes in total.
