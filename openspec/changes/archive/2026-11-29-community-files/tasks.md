@@ -11,4 +11,4 @@
 ## 2. Update flow and wrap-up
 
 - [x] 2.1 Render a project from the previous commit and run `copier update -d conduct_contact=conduct@example.org`. Verify that the three files appear and nothing else changes.
-- [ ] 2.2 Record the result in `FINDINGS.local.md`, close sc-395 in `br`, and open the pull request. Verify that the four required checks pass on it.
+- [x] 2.2 Record the result in `FINDINGS.local.md`, close sc-395 in `br`, and open the pull request. Verify that the four required checks pass on it.
