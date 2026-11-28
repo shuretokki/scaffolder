@@ -39,6 +39,12 @@ SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
+path = ["openspec/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
 path = ["REUSE.toml", ".gitignore", "template/.gitignore.jinja", "devenv.lock", "flake.lock"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
