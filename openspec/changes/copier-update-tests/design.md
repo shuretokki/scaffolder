@@ -23,7 +23,7 @@ Facts from the manual run on 2026-11-28:
 
 Researched 2026-11-29.
 
-- **`pytest-copie` 0.3.1 (MIT).** Owner choice on 2026-11-29. Its `copie.copy` takes a template path and a tag, and it cleans up after each test. Its `copie.update` cannot change answers. Tests therefore call `copier.run_update` with `data` from `tests/conftest.py`.
+- **`pytest-copie` 0.3.1 (MIT).** Owner choice on 2026-11-29. Its `copie.copy` takes a template path and a tag, and it cleans up after each test. Helper `copie.update` cannot change answers. Tests therefore call `copier.run_update` with `data` from `tests/conftest.py`.
   Alternative: shell scripts need only `copier`, `git` and `diff`. They add no Python project but test less comfortably.
   Alternative: `copier-template-tester` 3.0.0 (MIT) tests `copier copy` only. Its own docs say it skips `update`.
   Alternative: `pytest-copier` 0.4.1 is a proof of concept by its own note.
