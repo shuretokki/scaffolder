@@ -10,7 +10,7 @@
 
 ## 3. Add the Windows route
 
-- [ ] 3.1 Write a proposal for the non-Nix route and the Windows CI job.
+- [ ] 3.1 Write a proposal for the non-Nix route, the Windows CI job and a `justfile` for recipes that run on every platform.
 - [ ] 3.2 Build the route from that proposal.
 
 ## 4. Write the README
@@ -29,3 +29,11 @@
 
 - [ ] 6.1 Record in the findings whether `br` and `okf-rs` earned their cost.
 - [ ] 6.2 Update the rule in the owner's global guide.
+
+## 7. Add the Markdown lint
+
+- [ ] 7.1 Build the `markdown-lint` change from its own tasks, after `template-toolchain` merges.
+
+## 8. Add checks to the config repository
+
+- [ ] 8.1 Build the `claude-config-checks` change from its own tasks.
