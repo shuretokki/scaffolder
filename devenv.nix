@@ -39,6 +39,11 @@ in
     pkgs.openspec
     br
     okf-rs
+    pkgs.actionlint
+    pkgs.zizmor
+    pkgs.pinact
+    pkgs.yamllint
+    pkgs.lychee
   ];
 
   # https://devenv.sh/languages/
@@ -75,6 +80,12 @@ in
 
   # https://devenv.sh/git-hooks/
   # git-hooks.hooks.shellcheck.enable = true;
+  git-hooks.hooks = {
+    reuse.enable = true;
+    typos.enable = true;
+    actionlint.enable = true;
+    yamllint.enable = true;
+  };
 
   # See full reference at https://devenv.sh/reference/options/
 }
