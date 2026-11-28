@@ -1,8 +1,9 @@
 ## 1. Add the tool list
 
 - [ ] 1.1 Add `mise.toml` at the root with every check tool, and commit its lock file.
-- [ ] 1.2 Check `reuse`, `openspec`, `br` and `okf-rs` install and run on a Windows runner through `mise`, and record any tool that needs another backend.
-- [ ] 1.3 Add `template/mise.toml.jinja` with the same list plus the tracker tools when `tracker_tools` is on.
+- [ ] 1.2 Install `reuse`, `openspec`, `br` and `okf-rs` through `mise` on a Windows runner.
+- [ ] 1.3 Run each of them there, and record any tool that needs another backend.
+- [ ] 1.4 Add `template/mise.toml.jinja` with the same list plus the tracker tools when `tracker_tools` is on.
 
 ## 2. Build the recipes
 
