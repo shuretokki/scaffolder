@@ -37,3 +37,7 @@
 ## 8. Add checks to the config repository
 
 - [ ] 8.1 Build the `claude-config-checks` change from its own tasks.
+
+## 9. Add the secret scan
+
+- [ ] 9.1 Build the `secret-scan` change from its own tasks.
