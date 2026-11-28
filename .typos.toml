@@ -1,2 +1,5 @@
 [files]
 extend-exclude = ["devenv.lock", "flake.lock", ".beads/"]
+
+[default.extend-words]
+copie = "copie"
