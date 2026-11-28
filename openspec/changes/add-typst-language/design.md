@@ -29,7 +29,7 @@ Research on 2026-11-29, nixpkgs versions in parentheses:
 
 - **Formatter and linter from nixpkgs.** `typstyle` and `tinymist` give a check mode and a lint mode without an extra runtime. Alternative: `typstfmt`, rejected because it is the older formatter.
 - **Lint each document by path.** `tinymist lint` takes one file. Projects without `typst.toml` list their entry files in one place, the `devenv.nix` script `typst-check`. Hook and CI job both call that script.
-- **Tidy with `bibtex-tidy`.** Version 1 modifies files in place by default. Hooks run it with `--no-modify` and compare output with the file. Alternative: `bibcop`, rejected because nixpkgs lacks it.
+- **Tidy with `bibtex-tidy`.** Version 1 modifies files in place by default. Hooks run it with `--no-modify` and compare output with the file. The owner confirmed `bibtex-tidy` for the BibTeX format on 2026-11-29. Alternative: `bibcop`, rejected because nixpkgs lacks it.
 - **Flags follow the help text.** Task 1.1 reads `--help` of each tool and fixes the exact flags before any file is written.
 - **`doi2bib3` through `uvx`.** The tool has no nix package and the owner already uses `uvx` for other tools. Script `bib` pins an exact version. Alternative: package it with `buildPythonApplication`, which costs more upkeep than a small script justifies.
 - **GPL tool is a separate process.** The template stays Apache-2.0 because it only runs `doi2bib3` and does not link it.
