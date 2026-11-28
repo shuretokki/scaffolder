@@ -1,0 +1,26 @@
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml
+{%- if 'linux' in platforms %}
+
+{% include 'parts/gitignore/linux.gitignore' -%}
+{%- endif %}
+{%- if 'macos' in platforms %}
+
+{% include 'parts/gitignore/macos.gitignore' -%}
+{%- endif %}
+{%- if 'windows' in platforms %}
+
+{% include 'parts/gitignore/windows.gitignore' -%}
+{%- endif %}
+{%- if 'python' in languages %}
+
+{% include 'parts/gitignore/python.gitignore' -%}
+{%- endif %}

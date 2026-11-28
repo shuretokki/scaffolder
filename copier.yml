@@ -3,18 +3,28 @@ _subdirectory: template
 _answers_file: .copier-answers.yml
 
 project_name:
-  type: str
-  help: Name of the new project, in lower case with hyphens.
-  placeholder: my-project
+    type: str
+    help: Name of the new project, in lower case with hyphens.
+    placeholder: my-project
 
 description:
-  type: str
-  help: One sentence that says what the project does.
+    type: str
+    help: One sentence that says what the project does.
+
+platforms:
+    type: str
+    multiselect: true
+    help: Operating systems that contributors and CI must support. Pick only Linux for a Linux-focused project.
+    choices:
+        Linux: linux
+        macOS: macos
+        Windows: windows
+    default: [linux]
 
 languages:
-  type: str
-  multiselect: true
-  help: Languages to prepare checks for. Nix, YAML, Markdown and Actions are always on.
-  choices:
-    Python: python
-  default: []
+    type: str
+    multiselect: true
+    help: Languages to prepare checks for. Nix, YAML, Markdown and Actions are always on.
+    choices:
+        Python: python
+    default: []

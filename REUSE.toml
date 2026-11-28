@@ -10,11 +10,28 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
+path = ["template/.gitattributes.jinja", "parts/gitattributes/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "2015-2026 Alexander Karatarakis",
+  "2026 Tri Rianto Utomo",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["parts/gitignore/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
 path = [
   "copier.yml",
   "devenv.nix",
   "devenv.yaml",
   ".envrc",
+  "flake.nix",
+  "template/flake.nix.jinja",
   "template/{{ _copier_conf.answers_file }}.jinja",
 ]
 precedence = "aggregate"
@@ -22,13 +39,7 @@ SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["LICENSES.md"]
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
-SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
-path = ["REUSE.toml", ".gitignore", "devenv.lock"]
+path = ["REUSE.toml", ".gitignore", "template/.gitignore.jinja", "devenv.lock", "flake.lock"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "CC0-1.0"
