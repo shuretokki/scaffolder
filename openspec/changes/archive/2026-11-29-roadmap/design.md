@@ -17,7 +17,7 @@ No command links the two, but `br create` and `br update` accept `--external-ref
 
 ## Decisions
 
-- **One issue per task group.** Its title is `roadmap: <group>`, so a hook can match it by text.
+- **One issue per task group.** Its title is `roadmap: <group>`, which lets a hook match it by text.
   Alternative: one issue per task. That doubles the bookkeeping for items that take one session.
 - **Order by dependency, then by risk.** Tests of `copier update` come first, because the later items change the template and need that safety net.
 - **Link through `--external-ref`.** It needs no new tool and shows in `br show`.
