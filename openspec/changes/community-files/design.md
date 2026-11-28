@@ -24,9 +24,9 @@ Aggregate annotations stack, so a file matched by two of them would claim both l
 - **Contact as a copier question.** `conduct_contact` has no default, so no render ships a made-up address. It is a plain `str` and takes an address or a link.
   Noreply addresses cannot receive mail, which is why the owner's own address is not a default.
 - **Enforcement section kept as written.** Upstream says projects may keep the suggested remedies. This template removes only the `[NOTE: ...]` markers and keeps the ladder text.
-- **REUSE through a later `override` annotation.** Put it after the `.github/**` entry, with the path of the code of conduct only. The last matching annotation wins, and the credit line reads `Organization for Ethical Source`.
+- **REUSE through a later `override` annotation.** Put it after the `.github/**` entry, with the path of the code of conduct only. Last match wins, and the credit line reads `Organization for Ethical Source`.
   Alternative: list the nixpkgs files one by one. That is longer and breaks whenever a template file is added.
-- **CONTRIBUTING from the nixpkgs structure, shortened.** It keeps the sections that fit any project: how to report, how to propose a change, and the commit and pull request rules. Package rules from nixpkgs are dropped. It is MIT, so the existing credit covers it.
+- **CONTRIBUTING from the nixpkgs structure, shortened.** It keeps the sections that fit any project. These cover reporting, proposing a change, and the commit and pull request rules. Package rules from nixpkgs are dropped. It is MIT, so the existing credit covers it.
   Alternative: `github/opensource.guide` (CC BY 4.0) needs a second credit entry and reads as an essay, not a rule list.
 - **SECURITY without a URL.** The file points to the Security tab, so it needs no owner or repository name and works in a fork. It also says to enable private reporting, which is off on a new repository.
 - **Jinja only where a value is needed.** `SECURITY.md` has no variable, so it stays a plain file.
