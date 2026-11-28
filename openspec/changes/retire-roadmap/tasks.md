@@ -1,10 +1,10 @@
 ## 1. Add the order to br
 
-- [ ] 1.1 List the open issues with `br list` and confirm each priority matches the order in the `roadmap` change.
-- [ ] 1.2 Add `br dep add` edges for each wait, starting with the Windows route before the README.
-- [ ] 1.3 Retitle each issue without the `roadmap:` prefix and keep its description.
-- [ ] 1.4 Clear the external reference that points at `openspec/changes/roadmap`.
-- [ ] 1.5 Run `br dep cycles` and `br ready`, then flush with `br sync --flush-only`.
+- [x] 1.1 List the open issues with `br list` and confirm each priority matches the order in the `roadmap` change.
+- [x] 1.2 Add `br dep add` edges for each wait, starting with the Windows route before the README.
+- [x] 1.3 Retitle each issue without the `roadmap:` prefix and keep its description.
+- [x] 1.4 Clear the external reference that points at `openspec/changes/roadmap`.
+- [x] 1.5 Run `br dep cycles` and `br ready`, then flush with `br sync --flush-only`.
 
 ## 2. Check the guards
 
