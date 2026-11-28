@@ -6,7 +6,7 @@ Facts from the manual run on 2026-11-28:
 - `copier update` needs a committed and tagged template.
 - Dirty local templates fail, because `_commit` records a hash that the clone cannot check out.
 - Local template paths must be absolute.
-- `_tasks` run `devenv shell`, so each render needs `devenv` on the machine.
+- `_tasks` run `devenv shell`. Each render therefore needs `devenv` on the machine.
 
 ## Goals / Non-Goals
 
@@ -33,6 +33,6 @@ Researched 2026-11-29.
 
 ## Risks / Trade-offs
 
-- Shell scripts do not run on Windows. The Windows route may swap it for `just` recipes later.
+- Shell scripts do not run on Windows. Change `roadmap` task 3.1 may swap them for `just` recipes later.
 - `_tasks` call `devenv shell`, which is slow on a cold store. CI needs the devenv cache.
 - Each test renders a full project. Three flows take a few minutes in total.
