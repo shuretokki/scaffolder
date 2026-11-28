@@ -14,6 +14,6 @@
 
 ## 3. Run the archive
 
-- [ ] 3.1 Run `openspec archive roadmap --skip-specs` after the hook pull request merges.
-- [ ] 3.2 Confirm `openspec/specs/` holds no `backlog-order` and the folder sits under `changes/archive`.
+- [x] 3.1 Run `openspec archive roadmap --skip-specs` after the hook pull request merges.
+- [x] 3.2 Confirm `openspec/specs/` holds no `backlog-order` and the folder sits under `changes/archive`.
 - [ ] 3.3 Run the pre-merge docs check, then merge the pull request on the owner's word.
