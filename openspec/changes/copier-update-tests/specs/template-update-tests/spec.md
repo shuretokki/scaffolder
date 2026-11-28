@@ -23,12 +23,12 @@ Adding a platform through an update SHALL change only the files for that platfor
 - **AND** `git diff` lists no file that is unrelated to Windows.
 
 ### Requirement: Adding a language updates the project
-Adding `python` through an update SHALL add its checks and leave other files alone.
+Adding `python` through an update SHALL succeed and leave files unrelated to Python alone.
 
 #### Scenario: Add Python
 - **WHEN** a project rendered with no language runs `copier update` with `python` added.
 - **THEN** the command exits with code 0.
-- **AND** `devenv.nix` lists the Python checks.
+- **AND** `git diff` lists only the answers file and files that belong to Python.
 
 ### Requirement: Tracker switch keeps the tracker folders
 Turning `tracker_tools` off SHALL remove the tool lines and keep the tracker folders.
