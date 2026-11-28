@@ -39,6 +39,7 @@ path = [
   "okf.toml",
   ".yamllint.yaml",
   "renovate.json",
+  "knope.toml",
   ".github/workflows/**",
   "flake.nix",
   "template/flake.nix.jinja",
@@ -92,6 +93,9 @@ path = [
   "template/.typos.toml.jinja",
   "devenv.lock",
   "flake.lock",
+  "version.txt",
+  "CHANGELOG.md",
+  ".changeset/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"

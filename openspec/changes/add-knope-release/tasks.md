@@ -1,15 +1,15 @@
 ## 1. Prepare
 
-- [ ] 1.1 Ask the owner to create the GitHub App, or to reuse the one from `add-renovate`, with `contents` and `pull-requests` write permissions.
-- [ ] 1.2 Ask the owner to set `APP_CLIENT_ID` and `APP_PRIVATE_KEY` on this repository.
-- [ ] 1.3 Check the latest Knope release, its adoption and its nixpkgs version, then record them in the design.
+- [x] 1.1 Ask the owner to create the GitHub App, or to reuse the one from `add-renovate`, with `contents` and `pull-requests` write permissions.
+- [x] 1.2 Ask the owner to set `APP_CLIENT_ID` and `APP_PRIVATE_KEY` on this repository.
+- [x] 1.3 Check the latest Knope release, its adoption and its nixpkgs version, then record them in the design.
 
 ## 2. Add Knope to this repository
 
-- [ ] 2.1 Generate `knope.toml` with `knope --generate`, then edit it to the pull request recipe with one command per step.
-- [ ] 2.2 Add `version.txt` and the regex entry for it.
-- [ ] 2.3 Add `prepare-release.yml` and `release.yml` with pinned actions, `permissions: {}` and a per-job grant.
-- [ ] 2.4 Run `zizmor` and `pinact`, and fix each finding or record why one stays.
+- [x] 2.1 Generate `knope.toml` with `knope --generate`, then edit it to the pull request recipe with one command per step.
+- [x] 2.2 Add `version.txt` and the regex entry for it.
+- [x] 2.3 Add `prepare-release.yml` and `release.yml` with pinned actions, `permissions: {}` and a per-job grant.
+- [x] 2.4 Run `zizmor` and `pinact`, and fix each finding or record why one stays.
 - [ ] 2.5 Merge a `feat:` commit and confirm the release pull request, the tag and the GitHub release.
 
 ## 3. Ship it in the template
