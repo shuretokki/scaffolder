@@ -32,3 +32,7 @@ Owner rule 8 names release-please as the default release tool. Release-please di
 - Force-pushing the `release` branch needs persisted credentials on checkout. `zizmor` flags that, and an ignore needs a recorded reason.
 - Knope is a smaller project than release-please. Its adoption and release cadence are unchecked.
 - Release pull request commits read `chore: prepare release`. Workflows skip those commits to avoid a loop.
+
+## Maintenance check
+
+Checked on 2026-11-29. Repository `knope-dev/knope` has 214 stars, 67 open issues and a push on 2026-11-28. Release `0.24.0` appeared on 2026-11-13 and `0.23.2` on 2026-10-22. Action `knope-dev/action` is at `v2.1.2`. nixpkgs carries `0.23.2`, and the workflows pin the same version.
