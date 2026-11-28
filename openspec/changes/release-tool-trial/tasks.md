@@ -8,11 +8,11 @@
 
 - [x] 2.1 Merge a pull request with an entry file and watch the release pull request open.
 - [x] 2.2 Merge the release pull request and confirm the tag and the GitHub release.
-- [ ] 2.3 Add a custom changelog generator that prints a `br` id and an archived change name.
+- [x] 2.3 Add a custom changelog generator that prints a `br` id and an archived change name.
 - [x] 2.4 Squash-merge a pull request and confirm the entry file survives.
 
 ## 3. Write the verdict
 
-- [ ] 3.1 Record the four results and the Node cost in `FINDINGS.local.md`.
+- [x] 3.1 Record the four results and the Node cost in `FINDINGS.local.md`.
 - [ ] 3.2 Propose the switch as a new change if the verdict is yes.
 - [ ] 3.3 Run the same trial for `Knope` if the verdict is no.
