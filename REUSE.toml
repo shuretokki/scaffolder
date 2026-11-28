@@ -31,6 +31,8 @@ path = [
   "devenv.yaml",
   ".envrc",
   "okf.toml",
+  ".yamllint.yaml",
+  ".github/workflows/**",
   "flake.nix",
   "template/flake.nix.jinja",
   "template/{{ _copier_conf.answers_file }}.jinja",
