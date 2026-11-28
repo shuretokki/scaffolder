@@ -23,7 +23,7 @@ Rule 16 of the owner's guide makes `br` the backlog and `openspec` the change pl
 - **The owner maps an issue by hand.** `br create --external-ref gh-<number>` takes one command. Automation would add a write path for little gain.
 - **The session hook only reads.** `gh issue list --label accepted --json number,title` runs at session start. Its numbers get compared with `external_ref` in `.beads/issues.jsonl`.
   Alternative: `bd github sync` of the upstream tracker. It does not work with `br`.
-  Alternative: `specsync` projects a change into a GitHub issue and pulls an issue into a change. It is young and Go-only. A trial comes later.
+  Alternative: `specsync` projects a change into a GitHub issue and pulls an issue into a change. It is young and Go-only. Trying it comes later.
 - **Issue form in the template.** Fields are the goal, the current behavior and the files affected. This gives the owner the same shape every time.
 
 ## Findings on automation and tokens
@@ -33,10 +33,10 @@ Rule 16 of the owner's guide makes `br` the backlog and `openspec` the change pl
 - Advisory GHSA-82fp-gx29-385v (May 2026) shows a triage agent with such a token. Injected issue text still steered labels, comments and titles.
 - OWASP advises minimal tools, no secrets and no `write` token when untrusted users trigger an AI step.
 - Result: a scoped App token reduces damage but does not remove the risk. Safe automation keeps the model and the write token out of the issue event.
-- A later change may add a deterministic labeler. It would set `triage` only, run with `issues: write`, and read text through environment variables.
+- Later work may add a deterministic labeler. It would set `triage` only, run with `issues: write`, and read text through environment variables.
 
 ## Risks / Trade-offs
 
-- The owner can forget to map an accepted issue. The session hook is the only reminder.
+- Owners can forget to map an accepted issue. Only the session hook reminds them.
 - `gh` needs a login on the machine. Without it, the hook prints nothing and the session still starts.
-- An external reference needs a stable prefix. This change fixes `gh-<number>`.
+- External references need a stable prefix. This change fixes `gh-<number>`.
