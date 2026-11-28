@@ -30,6 +30,7 @@ path = [
   "devenv.nix",
   "devenv.yaml",
   ".envrc",
+  "okf.toml",
   "flake.nix",
   "template/flake.nix.jinja",
   "template/{{ _copier_conf.answers_file }}.jinja",
