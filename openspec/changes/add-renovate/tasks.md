@@ -1,0 +1,23 @@
+## 1. Prepare the App
+
+- [ ] 1.1 Ask the owner to create the GitHub App with the job permissions.
+- [ ] 1.2 Ask the owner to set `APP_CLIENT_ID` and `APP_PRIVATE_KEY` on this repository.
+- [ ] 1.3 Read `renovate --help` and the config validator help, then record the commands.
+
+## 2. Add Renovate to this repository
+
+- [ ] 2.1 Add `renovate.json` with the extends, schedule, grouping and automerge rules.
+- [ ] 2.2 Add `.github/workflows/renovate.yml` with pinned actions, `permissions: {}` and a per-job grant.
+- [ ] 2.3 Run `renovate-config-validator`, `zizmor` and `pinact`, and fix each finding.
+- [ ] 2.4 Trigger the workflow by hand and confirm it opens an update pull request that runs the required checks.
+
+## 3. Ship it in the template
+
+- [ ] 3.1 Move the shared files into `parts/` and add the `renovate` question to `copier.yml`.
+- [ ] 3.2 Render with both answers and confirm the files appear and disappear.
+- [ ] 3.3 Extend the update tests so a project without the question still updates.
+- [ ] 3.4 Check whether the `nix` manager updates `flake.lock` and `devenv.lock`, and record the result.
+
+## 4. Close out
+
+- [ ] 4.1 Run the pre-merge docs check, then merge on the owner's word.
