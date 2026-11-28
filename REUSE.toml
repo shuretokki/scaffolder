@@ -10,6 +10,12 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
+path = ["template/.github/CODE_OF_CONDUCT.md.jinja"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Organization for Ethical Source"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
 path = ["template/.gitattributes.jinja", "parts/gitattributes/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [
