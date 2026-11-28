@@ -10,7 +10,7 @@
 
 ## 3. Add the Windows route
 
-- [ ] 3.1 Write a proposal for the non-Nix route, the Windows CI job and a `justfile` for recipes that run on every platform.
+- [x] 3.1 Write a proposal for the non-Nix route, the Windows CI job and a `justfile` for recipes that run on every platform.
 - [ ] 3.2 Build the route from that proposal.
 
 ## 4. Write the README
