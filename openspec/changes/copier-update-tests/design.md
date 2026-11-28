@@ -23,16 +23,17 @@ Facts from the manual run on 2026-11-28:
 
 Researched 2026-11-29.
 
-- **Shell script first.** It needs `copier`, `git` and `diff` only. This repository has no Python project to host a test suite.
-  Alternative: `pytest-copie` 0.3.1 (MIT) has `copie.update` with `vcs_ref`. It adds Python, `pytest` and a lock file.
+- **`pytest-copie` 0.3.1 (MIT).** Owner choice on 2026-11-29. It has `copie.update` with `vcs_ref`, and it cleans up after each test.
+  Alternative: shell scripts need only `copier`, `git` and `diff`. They add no Python project but test less comfortably.
   Alternative: `copier-template-tester` 3.0.0 (MIT) tests `copier copy` only. Its own docs say it skips `update`.
   Alternative: `pytest-copier` 0.4.1 is a proof of concept by its own note.
-- **Scratch copy per test.** `cp -r` the template, `git init`, commit, then `git tag v0.0.1`. Your working tree stays untouched.
-- **Answers by flag.** `copier copy --defaults --data key=value` and `copier update --data key=value` keep the tests free of prompts.
+- **Python project in `tests/`.** `pyproject.toml` with `pytest` and `pytest-copie`, run through `uv` inside `devenv shell`. Its lock file is committed.
+- **Scratch copy per test.** Each test commits and tags a copy of the template, then renders from its absolute path. Your working tree stays untouched.
 - **Assertions are `git diff --stat` checks.** Each test names the files that may change.
 
 ## Risks / Trade-offs
 
-- Shell scripts do not run on Windows. Change `roadmap` task 3.1 may swap them for `just` recipes later.
+- Python tests add a lock file and a second toolchain to a Nix repository. Change `roadmap` task 3.1 may add `just` recipes around them.
+- Unchecked so far: how `pytest-copie` treats a dirty template folder. Task 1.2 settles it before any flow.
 - `_tasks` call `devenv shell`, which is slow on a cold store. CI needs the devenv cache.
 - Each test renders a full project. Three flows take a few minutes in total.
