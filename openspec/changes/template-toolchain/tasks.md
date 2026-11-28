@@ -6,7 +6,7 @@
 ## 2. Render the check toolchain
 
 - [x] 2.1 Add `devenv.nix`, `devenv.yaml` and `.envrc`, keeping the upstream comments.
-- [x] 2.2 Add `.typos.toml` and `.yamllint.yaml`. Devenv generates `.pre-commit-config.yaml`, so it stays out.
+- [x] 2.2 Add `.typos.toml` and `.yamllint.yaml`. Devenv generates `.pre-commit-config.yaml`. It stays out.
 - [x] 2.3 Add `REUSE.toml` with the holder answer, and a task for `reuse download`.
 - [x] 2.4 Add `.github/workflows/checks.yml`, then run `zizmor` and `pinact` on it.
 

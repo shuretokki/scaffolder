@@ -25,7 +25,7 @@ Answer `tracker_tools` SHALL decide whether `openspec`, `br` and `okf-rs` render
 #### Scenario: Answer is yes
 - **WHEN** `tracker_tools` is true.
 - **THEN** `devenv.nix` lists all three tools.
-- **AND** `br` and `okf-rs` come from pinned release archives with a checksum, so no shell compiles them.
+- **AND** `br` and `okf-rs` come from pinned release archives with a checksum. No shell compiles them.
 
 #### Scenario: Answer is no
 - **WHEN** `tracker_tools` is false.
