@@ -16,6 +16,7 @@
     pkgs.copier
     pkgs.reuse
     pkgs.typos
+    pkgs.openspec
   ];
 
   # https://devenv.sh/languages/
