@@ -10,9 +10,9 @@ Every rendered project gets the community files GitHub looks for. Contributors t
 Every rendered project SHALL contain `.github/CODE_OF_CONDUCT.md`, built from the Contributor Covenant 3.0 text. Its reporting section SHALL name the contact the user gave.
 
 #### Scenario: Contact given
-- **WHEN** the user answers `conduct_contact` with `conduct@example.org`
-- **THEN** the file names `conduct@example.org` as the way to report a violation
-- **AND** no `[NOTE: describe your means of reporting here.]` text remains
+- **WHEN** the user sets `conduct_contact` to `conduct@example.org`
+- **THEN** the file names it as the reporting contact
+- **AND** no `NOTE:` text remains
 
 #### Scenario: Contact missing
 - **WHEN** the user leaves `conduct_contact` empty
@@ -32,16 +32,16 @@ Every rendered project SHALL contain `.github/SECURITY.md`. It SHALL tell report
 
 #### Scenario: Reporter reads the policy
 - **WHEN** a reporter opens `.github/SECURITY.md`
-- **THEN** it names the Security tab and the "Report a vulnerability" button
-- **AND** it asks them not to post details in a public issue
+- **THEN** it names the Security tab and "Report a vulnerability"
+- **AND** it asks for no public issue
 
 ### Requirement: Existing projects receive the files on update
 Running `copier update` SHALL add the three files to an older project without overwriting other files.
 
 #### Scenario: Update of an older project
-- **WHEN** the user runs `copier update` on a project rendered before this change
+- **WHEN** the user runs `copier update` on an older project
 - **THEN** copier asks `conduct_contact` once
-- **AND** the three files appear under `.github/`
+- **AND** adds the three files
 
 ### Requirement: Licence credit stays accurate
 This repository SHALL credit the Contributor Covenant text as CC-BY-SA-4.0 and the other community files as MIT. `reuse lint` SHALL pass.
