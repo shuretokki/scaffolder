@@ -3,7 +3,7 @@
 ## Context
 
 Root checks today are `reuse`, `typos`, `zizmor`, `lychee`, `actionlint` and `yamllint`.
-Secrets live in SecretSpec and Bitwarden. A scan only has to catch mistakes.
+Secrets live in SecretSpec and Bitwarden. Scanning only has to catch mistakes.
 
 ## Goals / Non-Goals
 

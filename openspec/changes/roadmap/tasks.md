@@ -41,3 +41,7 @@
 ## 9. Add the secret scan
 
 - [ ] 9.1 Build the `secret-scan` change from its own tasks.
+
+## 10. Add the issue triage rules
+
+- [ ] 10.1 Build the `issue-triage` change from its own tasks.
