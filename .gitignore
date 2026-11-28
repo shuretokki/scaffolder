@@ -10,5 +10,6 @@ devenv.local.yaml
 .pre-commit-config.yaml
 
 # Python
+.venv/
 __pycache__/
 .pytest_cache/

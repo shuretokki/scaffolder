@@ -25,6 +25,10 @@ in
 {
   # https://devenv.sh/basics/
   env.GREET = "devenv";
+  # This keeps the test environment in .venv instead of .devenv/state/venv.
+  # The docs check skips .venv, and it flags the license files of installed packages elsewhere.
+  # To undo, remove this line and let uv use the devenv environment.
+  env.UV_PROJECT_ENVIRONMENT = lib.mkForce "${config.devenv.root}/.venv";
 
   # https://devenv.sh/packages/
   packages = [
