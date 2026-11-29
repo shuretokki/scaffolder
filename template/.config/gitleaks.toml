@@ -4,4 +4,4 @@ title = "gitleaks config"
 useDefault = true
 
 # Keep the allowlist empty. Add an entry only for a real false positive.
-# Each entry needs a description of the match and the reason it is safe.
+# Each entry needs a description of what it matches and why it is safe.
