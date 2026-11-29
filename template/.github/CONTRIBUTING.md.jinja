@@ -33,6 +33,31 @@ Maintainers review in the pull request thread.
 Push follow-up commits to the same branch. Do not open a second pull request for the same change.
 A pull request merges as one squashed commit once the required checks pass.
 
+## Working on the project
+
+### Add a recipe
+
+Recipes live in `justfile`. Give each recipe a `[group]`, and put a one-line summary on the last comment line above it.
+{%- if tracker_tools %}
+Tracker recipes live in `tracker.just`.
+{%- endif %}
+
+### Add a tool or package
+
+Add each tool to the package list in `devenv.nix`{% if 'windows' in platforms %} and pin it in `mise.toml`{% endif %}. Never install tools globally.
+
+### Update from the template
+
+Run `copier update` to pull template changes. Hand edits to generated files conflict like any other change, so resolve them in the diff.
+{%- if 'windows' in platforms %}
+
+{% include 'parts/contributing/windows.md' -%}
+{%- endif %}
+{%- if 'nuxt' in languages %}
+
+{% include 'parts/contributing/nuxt.md' -%}
+{%- endif %}
+
 ## Licence
 
 Your contribution falls under the licence of this repository.

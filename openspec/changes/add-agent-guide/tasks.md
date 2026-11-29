@@ -7,7 +7,7 @@
 
 - [ ] 2.1 Add `template/AGENTS.md.jinja` with the six sections and conditionals on `platforms`, `languages` and `tracker_tools`.
 - [ ] 2.2 Add the routing table to `AGENTS.md.jinja`, with one line each for adding a recipe, a package and a language dependency.
-- [ ] 2.3 Add `template/CONTRIBUTING.md.jinja` and its parts files for `windows` and `nuxt`.
+- [ ] 2.3 Extend `template/.github/CONTRIBUTING.md.jinja` with a project section, and add parts files for `windows` and `nuxt`.
 - [ ] 2.4 Add a how-to-extend comment to the generated `devenv.nix`, `justfile` and `mise.toml`.
 - [ ] 2.5 Add the REUSE entries for the new files.
 - [ ] 2.6 Add a README line that names both files and the `copier update` refresh.

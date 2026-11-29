@@ -30,7 +30,7 @@ Research on 2026-11-29 compared five candidates. Share figures come from a censu
 `AGENTS.md` wins on adoption and on reach. Older Claude Code versions need a one-line `CLAUDE.md` that holds `@AGENTS.md`. Personal `CLAUDE.local.md` files switch off the `AGENTS.md` fallback.
 
 ### Sections
-`AGENTS.md` carries sections 1 to 6 and the routing table. `CONTRIBUTING.md` carries the longer rules named above.
+`AGENTS.md` carries sections 1 to 6 and the routing table. `.github/CONTRIBUTING.md` carries the longer rules named above.
 
 1. Project summary from `project_name` and `description`.
 2. Tools, grouped by route: devenv, and `mise` when `windows` is on.
@@ -42,13 +42,13 @@ Research on 2026-11-29 compared five candidates. Share figures come from a censu
 ### Where static rules live
 Agents read a file only when they open it. Each rule therefore sits where its reader looks.
 - **`AGENTS.md` holds a routing table.** Each line maps a task to its file. Adding a recipe points to `justfile`. Adding a package points to `devenv.nix`, and to `mise.toml` when `windows` is on. Agents that must pick the file first need this before they open anything.
-- **Agents load `AGENTS.md` on their own.** They open `CONTRIBUTING.md` only when a line in `AGENTS.md` sends them there. Each table line holds one rule, and the table ends with a link to the long file.
+- **Agents load `AGENTS.md` on their own.** They open `.github/CONTRIBUTING.md` only when a line in `AGENTS.md` sends them there. Each table line holds one rule, and the table ends with a link to the long file.
 - **Comments in generated files hold the detail.** `devenv.nix`, `justfile` and `mise.toml` say how to extend themselves. Agents that edit the file read them at the moment they matter.
-- **`CONTRIBUTING.md` holds the shared prose.** It covers adding a recipe, adding a dependency per route, the cross-platform rules and the branch workflow. Humans and agents read it, and GitHub links it on pull requests.
+- **`.github/CONTRIBUTING.md` holds the shared prose.** The file exists and covers reports and pull requests. New text covers adding a recipe, adding a dependency per route, the cross-platform rules and the branch workflow. Humans and agents read it, and GitHub links it on pull requests.
 - **Parts files fill per-answer blocks.** Files such as `parts/contributing/windows.md` and `parts/contributing/nuxt.md` are included by one Jinja line, as `parts/gitignore/*` is.
 - **Tests enforce what prose cannot.** The drift test resolves every routed file and command.
 
-Cross-platform rules for `CONTRIBUTING.md` come from earlier findings.
+Cross-platform rules for `.github/CONTRIBUTING.md` come from earlier findings.
 - `just` on PowerShell cannot use `set positional-arguments`.
 - Windows checkouts turn into CRLF. Keep `.gitattributes`.
 - `mise` npm tools need mise 2026.11.3 or newer.

@@ -73,3 +73,4 @@ respect-gitignore = true
 # OpenSpec files follow the format of the generator, which puts text and lists straight under a heading.
 [per-file-ignores]
 "openspec/**" = ["MD022", "MD032", "MD041"]
+"parts/**" = ["MD001", "MD041"]

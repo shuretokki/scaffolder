@@ -45,11 +45,11 @@ Rendered guides SHALL list the file to edit for adding a recipe, a package and a
 - **AND** it names no `mise.toml`.
 
 ### Requirement: Contribution rules ship with the project
-Rendering SHALL write a `CONTRIBUTING.md` that holds the extension steps and the cross-platform rules for the enabled answers.
+Rendering SHALL write a `.github/CONTRIBUTING.md` that holds the extension steps and the cross-platform rules for the enabled answers.
 
 #### Scenario: Nuxt project
 - **WHEN** a project renders with `nuxt` in `languages`.
-- **THEN** `CONTRIBUTING.md` explains adding a package with `bun`.
+- **THEN** `.github/CONTRIBUTING.md` explains adding a package with `bun`.
 
 ### Requirement: The guide stays pushable
 Guide text SHALL contain no local path, no private note and no name of a contributor tool setting.
