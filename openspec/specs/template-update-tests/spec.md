@@ -29,10 +29,10 @@ Adding `python` through an update SHALL succeed and leave files unrelated to Pyt
 - **THEN** the command exits with code 0.
 - **AND** `git diff` lists only the answers file and files that belong to Python.
 
-### Requirement: Tracker switch keeps the tracker folders
-Turning `tracker_tools` off SHALL remove the tool lines and keep the tracker folders.
+### Requirement: Management switch keeps the management folders
+Turning `management_tools` off SHALL remove the tool lines and keep the management folders.
 
 #### Scenario: Turn trackers off
-- **WHEN** a project rendered with trackers runs `copier update` with `tracker_tools` false.
-- **THEN** `.beads/`, `openspec/` and `okf.toml` still exist.
-- **AND** `devenv.nix` no longer lists `br`, `openspec` or `okf-rs`.
+- **WHEN** a project with management tools runs `copier update` with `management_tools` false.
+- **THEN** the tool lines leave `devenv.nix`, `REUSE.toml` and `.typos.toml`.
+- **AND** `.beads` and `openspec/` stay in place.
