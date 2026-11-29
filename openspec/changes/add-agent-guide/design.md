@@ -20,14 +20,14 @@ Those facts already live in `copier.yml`, `devenv.nix`, `mise.toml`, the `justfi
 ### File name and format
 Plain Markdown at the root, named `AGENTS.md`, holds the guide.
 That name is the shared convention several agents read. It stays a pointer target for tools that expect another name.
-Research on 2026-11-29 compared five candidates:
-- **`AGENTS.md`.** Codex, Cursor, Copilot, Devin, Cline and Antigravity read it. Claude Code reads it since v2.1.277, but only when no `CLAUDE.md` exists. A census of 7,370 repositories with 5,000 stars or more found it in 25.3 percent (Stride Research, 2026-09-27).
-- **`CLAUDE.md`.** Found in 19.2 percent of those repositories. Claude Code reads it, and Copilot reads a root copy.
-- **`.github/copilot-instructions.md`.** Found in 6.0 percent. It serves Copilot chat surfaces that skip `AGENTS.md`.
-- **`GEMINI.md`.** Found in 1.1 percent. Gemini CLI reads it by default.
-- **Cursor rules.** Found in 2.4 percent. Cursor deprecated `.cursorrules` and now suggests `AGENTS.md`.
+Research on 2026-11-29 compared five candidates. Share figures come from a census of 7,370 repositories with 5,000 stars or more (Stride Research, 2026-09-27).
+- **`AGENTS.md`.** Codex, Cursor, Copilot, Devin and Cline read it, and 25.3 percent of the census repositories hold one. Claude Code reads it since v2.1.277, but only when no `CLAUDE.md` exists.
+- **`CLAUDE.md`.** Claude Code reads it, and Copilot reads a root copy. Of the census repositories, 19.2 percent hold one.
+- **`.github/copilot-instructions.md`.** Copilot chat surfaces that skip `AGENTS.md` read it. Of the census repositories, 6.0 percent hold one.
+- **`GEMINI.md`.** Gemini CLI reads it by default. Of the census repositories, 1.1 percent hold one.
+- **Cursor rules.** Cursor deprecated `.cursorrules` and now suggests `AGENTS.md`. Of the census repositories, 2.4 percent hold Cursor rules.
 
-`AGENTS.md` wins on adoption and on reach. A one-line `CLAUDE.md` holding `@AGENTS.md` joins the two for older Claude Code versions. A personal `CLAUDE.local.md` also switches off the `AGENTS.md` fallback.
+`AGENTS.md` wins on adoption and on reach. Older Claude Code versions need a one-line `CLAUDE.md` that holds `@AGENTS.md`. Personal `CLAUDE.local.md` files switch off the `AGENTS.md` fallback.
 
 ### Sections
 1. Project summary from `project_name` and `description`.
