@@ -50,7 +50,6 @@ def update_project(project: Path, new_answers: dict) -> dict:
     """Run copier update on a rendered project with changed answers and return the new answers.
 
     The update helper of pytest-copie only passes defaults, which the saved answers override.
-    To undo, use copie.update once that helper accepts data.
     """
     worker = run_update(
         dst_path=str(project),

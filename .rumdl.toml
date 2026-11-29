@@ -71,6 +71,5 @@ respect-gitignore = true
 # code-blocks = false  # Check code blocks for proper names (default: false, skips code blocks)
 
 # OpenSpec files follow the format of the generator, which puts text and lists straight under a heading.
-# To undo, remove this table and run rumdl fmt on the OpenSpec files.
 [per-file-ignores]
 "openspec/**" = ["MD022", "MD032", "MD041"]
