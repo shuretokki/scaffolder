@@ -3,6 +3,18 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.0.3 (2026-11-29)
+
+### Features
+
+- render the justfile for every project (#48)
+- add the agent guide to rendered projects (#55)
+- clean language folders on every system (#59)
+
+### Fixes
+
+- list the justfile in the licence file for every project (#54)
+
 ## 0.0.2 (2026-11-29)
 
 ### Features
