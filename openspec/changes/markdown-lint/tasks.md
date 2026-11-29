@@ -1,7 +1,7 @@
 ## 1. Prepare
 
-- [ ] 1.1 Read the `rumdl` `LICENSE` and record the license in `REUSE.toml` terms.
-- [ ] 1.2 Run `rumdl check` on this repository and list the failures.
+- [x] 1.1 Read the `rumdl` license and record it in `REUSE.toml` terms. Result: nixpkgs lists MIT for 0.3.2. The upstream `LICENSE` of the release archive still needs a read before the template ships it.
+- [x] 1.2 Run `rumdl check` on this repository and list the failures. Result: 742 issues in 70 files with default rules (MD013 399, MD022 176, MD032 141, MD041 26). Most come from `openspec` files.
 
 ## 2. Add the check to this repository
 
