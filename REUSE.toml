@@ -60,6 +60,8 @@ path = [
   "template/mise.toml.jinja",
   "template/justfile.jinja",
   "template/tracker.just.jinja",
+  "template/AGENTS.md.jinja",
+  "parts/contributing/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"

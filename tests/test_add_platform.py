@@ -9,6 +9,8 @@ ALLOWED = {
     ".gitignore",
     "REUSE.toml",
     "devenv.nix",
+    "AGENTS.md",
+    ".github/CONTRIBUTING.md",
     "justfile",
     "mise.toml",
 }

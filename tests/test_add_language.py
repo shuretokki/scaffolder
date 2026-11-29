@@ -2,7 +2,13 @@
 
 from conftest import TAG, commit_all, git, update_project
 
-ALLOWED = {".copier-answers.yml", ".gitattributes", ".gitignore"}
+ALLOWED = {
+    ".copier-answers.yml",
+    ".gitattributes",
+    ".gitignore",
+    "AGENTS.md",
+    ".github/CONTRIBUTING.md",
+}
 
 
 def test_add_python(copie, scratch_template, answers):

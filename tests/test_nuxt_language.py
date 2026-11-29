@@ -10,6 +10,8 @@ NUXT_FILES = {
     ".typos.toml",
     ".yamllint.yaml",
     "devenv.nix",
+    "AGENTS.md",
+    ".github/CONTRIBUTING.md",
 }
 
 
