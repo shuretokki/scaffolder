@@ -73,7 +73,7 @@ Edits made by hand conflict like any other template file, and the README says so
 
 ## Open Questions
 
-- Today `justfile` renders only when `windows` is on. Recipes belong in `just` for every project. A separate change must render it for all answers, and this change assumes that one merges first.
+- None. Change `enforce-just` now renders `justfile` for every answer, and recipes belong in `just` for every project.
 
 ## Resolved Questions
 
