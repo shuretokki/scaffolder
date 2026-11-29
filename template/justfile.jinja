@@ -64,7 +64,7 @@ pinact:
 links mode="--offline" *args:
     {{ require("lychee") }} {{ mode }} --no-progress {{ args }} .
 
-# Check licence headers. Windows has no build of `reuse`. CI runs it there.
+# Check licence headers.
 [group("checks")]
 [unix]
 reuse:
@@ -82,13 +82,6 @@ pin:
 [unix]
 clean:
     rm -rf .devenv .direnv
-
-# Delete devenv and direnv caches.
-[confirm("Delete .devenv and .direnv?")]
-[group("fixes")]
-[windows]
-clean:
-    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue .devenv, .direnv
 
 # Any hook that it did not write stays untouched.
 # Install a pre-commit hook that runs the fast checks. Devenv installs its own hook.
@@ -119,7 +112,7 @@ doctor:
     {{ require("lychee") }} --version
 {% endraw %}{% if 'windows' in platforms %}{% raw %}
 # Patch mismatches only warn, because nixpkgs trails each release by days.
-# Compare each installed tool with its pin in mise.toml. Minor mismatches fail.
+# Compare each installed tool with its pin in mise.toml.
 [group("info")]
 [script("bash")]
 [unix]
