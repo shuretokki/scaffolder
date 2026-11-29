@@ -18,6 +18,12 @@ ready:
 ready:
     br --no-db ready
 
+# Write the OpenSpec skills and commands for your agent tools. Git ignores the output.
+[arg("tools", help="Comma-separated OpenSpec tool ids, or all")]
+[group("management")]
+skills tools="agents,claude":
+    openspec init --tools {{ tools }}
+
 # Export issues to the JSONL file.
 [group("management")]
 sync:

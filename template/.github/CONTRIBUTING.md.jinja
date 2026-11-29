@@ -51,6 +51,7 @@ Windows contributors install the tools with `mise install`. Pins live in `.confi
 {%- if management_tools %}
 - `just management ready` lists issues that are ready to start.
 - `just management changes` lists the open changes.
+- `just management skills` writes the OpenSpec skills into `.agents/` (read by most agents) and `.claude/`. Pass tool ids to choose others.
 {%- endif %}
 {%- if release %}
 - `knope document-change` adds a change file in `.changeset/` for the next release notes.
