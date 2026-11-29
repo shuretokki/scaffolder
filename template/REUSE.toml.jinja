@@ -34,12 +34,12 @@ path = [
   ".gitleaks.toml",
   ".github/workflows/**",
   "flake.nix",
+  "justfile",
 {%- if 'windows' in platforms %}
   "mise.toml",
-  "justfile",
+{%- endif %}
 {%- if tracker_tools %}
   "tracker.just",
-{%- endif %}
 {%- endif %}
   "{{ _copier_conf.answers_file }}",
 {%- if tracker_tools %}
