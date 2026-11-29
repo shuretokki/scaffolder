@@ -25,5 +25,5 @@ This change plans the switch only. No work starts until research closes the open
 
 - Files: `template/devenv.nix.jinja`, `template/mise.toml.jinja`, `template/management.just.jinja`, `copier.yml`, `devenv.nix`, `devenv.yaml`, `mise.toml`, `mise.lock` and tests.
 - Existing `.beads` data in this repository and in Musubi needs a one-time import.
-- Dolt stores `bd` data, so the rendered `.gitignore` and `REUSE.toml` need entries for the Dolt folder.
+- Rendered `.gitignore` and `REUSE.toml` need entries for the Dolt folder that holds `bd` data.
 - Work starts after `rename-tracker-to-management` merges, because both touch the same module and answer.
