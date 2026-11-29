@@ -19,7 +19,7 @@ Rendered projects SHALL install the task tool from a pinned release archive with
 - **THEN** `mise.toml` pins the same version.
 
 ### Requirement: Initialization leaves agent files alone
-The init recipe SHALL leave agent instruction files and hooks unwritten.
+Init recipes SHALL leave agent instruction files and hooks unwritten.
 
 #### Scenario: Fresh project
 - **WHEN** a contributor runs the init recipe.
