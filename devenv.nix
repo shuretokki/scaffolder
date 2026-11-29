@@ -44,6 +44,7 @@ in
     pkgs.pinact
     pkgs.yamllint
     pkgs.lychee
+    pkgs.rumdl
   ];
 
   # https://devenv.sh/languages/
@@ -92,6 +93,7 @@ in
     typos.enable = true;
     actionlint.enable = true;
     yamllint.enable = true;
+    rumdl.enable = true;
   };
 
   # See full reference at https://devenv.sh/reference/options/

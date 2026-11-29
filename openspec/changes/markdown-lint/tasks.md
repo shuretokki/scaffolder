@@ -5,9 +5,9 @@
 
 ## 2. Add the check to this repository
 
-- [ ] 2.1 Add `rumdl` from the pinned release archive to `devenv.nix`, and add a `rumdl` git hook.
-- [ ] 2.2 Add `.rumdl.toml`, with a reason for each disabled rule.
-- [ ] 2.3 Add a `rumdl` job to the root checks workflow, then run `zizmor` and `pinact`.
+- [x] 2.1 Add `rumdl` from the pinned release archive to `devenv.nix`, and add a `rumdl` git hook.
+- [x] 2.2 Add `.rumdl.toml`, with a reason for each disabled rule.
+- [x] 2.3 Add a `rumdl` job to the root checks workflow, then run `zizmor` and `pinact`.
 
 ## 3. Add the check to the template
 

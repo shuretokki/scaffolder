@@ -38,6 +38,7 @@ path = [
   ".envrc",
   "okf.toml",
   ".yamllint.yaml",
+  ".rumdl.toml",
   "renovate.json",
   "knope.toml",
   ".github/workflows/**",
