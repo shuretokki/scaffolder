@@ -87,6 +87,7 @@ in
     pkgs.pinact
     pkgs.yamllint
     pkgs.rumdl
+    pkgs.gitleaks
     pkgs.lychee
 {%- if tracker_tools %}
     pkgs.openspec
@@ -142,6 +143,7 @@ in
     actionlint.enable = true;
     yamllint.enable = true;
     rumdl.enable = true;
+    gitleaks.enable = true;
   };
 
   # See full reference at https://devenv.sh/reference/options/

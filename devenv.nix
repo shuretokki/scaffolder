@@ -45,6 +45,7 @@ in
     pkgs.yamllint
     pkgs.lychee
     pkgs.rumdl
+    pkgs.gitleaks
   ];
 
   # https://devenv.sh/languages/
@@ -94,6 +95,7 @@ in
     actionlint.enable = true;
     yamllint.enable = true;
     rumdl.enable = true;
+    gitleaks.enable = true;
   };
 
   # See full reference at https://devenv.sh/reference/options/
