@@ -27,6 +27,6 @@ Secrets live in SecretSpec and Bitwarden. Scanning only has to catch mistakes.
 
 - Checked on 2026-11-29: devenv git-hooks ships a `gitleaks` hook that scans staged changes. No custom entry is needed.
 - Checked on 2026-11-29: nixpkgs holds `gitleaks` 8.30.1 under the MIT license. Devenv and CI both take it from nixpkgs, as for `rumdl`.
-- Unchecked so far: the Windows route. The `windows-route` change decides how that platform installs the tool.
+- Unchecked so far: the Windows route. Change `windows-route` decides how that platform installs the tool.
 - Entropy rules can flag lock files and hashes. List real false positives in the allowlist, each with a reason.
 - Release archives pin a version. Each new release needs a new version and checksum.
