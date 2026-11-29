@@ -43,3 +43,11 @@ def test_recipes_are_listed_and_formatted(copie, scratch_template, answers):
         cwd=project, capture_output=True, text=True, check=False,
     )
     assert fmt.returncode == 0, fmt.stdout + fmt.stderr
+
+
+@pytest.mark.parametrize("agent_setup", [False, True])
+def test_linters_skip_installed_skills(copie, scratch_template, answers, agent_setup):
+    """Skill files that dotagents installs stay out of the yaml and spelling checks."""
+    project = render(copie, scratch_template, answers, agent_setup)
+    assert (".agents/" in (project / ".config/yamllint.yaml").read_text()) is agent_setup
+    assert (".agents/" in (project / ".config/typos.toml").read_text()) is agent_setup

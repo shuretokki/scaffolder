@@ -5,6 +5,10 @@ ignore: |
   .pre-commit-config.yaml
   .devenv/
   .mise/
+{%- if agent_setup %}
+  .agents/
+  .claude/
+{%- endif %}
 {%- if 'nuxt' in languages %}
   node_modules/
   .nuxt/
