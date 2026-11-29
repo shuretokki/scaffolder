@@ -26,8 +26,6 @@ in
   # https://devenv.sh/basics/
   env.GREET = "devenv";
   # This keeps the test environment in .venv instead of .devenv/state/venv.
-  # The docs check skips .venv, and it flags the license files of installed packages elsewhere.
-  # To undo, remove this line and let uv use the devenv environment.
   env.UV_PROJECT_ENVIRONMENT = lib.mkForce "${config.devenv.root}/.venv";
 
   # https://devenv.sh/packages/
@@ -46,6 +44,7 @@ in
     pkgs.lychee
     pkgs.rumdl
     pkgs.gitleaks
+    pkgs.just
   ];
 
   # https://devenv.sh/languages/
@@ -67,6 +66,12 @@ in
   '';
   scripts.test-update.exec = ''
     uv run --project "$DEVENV_ROOT/tests" pytest "$DEVENV_ROOT/tests" "$@"
+  '';
+  scripts.check.exec = ''
+    just check "$@"
+  '';
+  scripts.lint.exec = ''
+    just lint "$@"
   '';
 
   # https://devenv.sh/basics/

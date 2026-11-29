@@ -34,6 +34,13 @@ path = [
   ".gitleaks.toml",
   ".github/workflows/**",
   "flake.nix",
+{%- if 'windows' in platforms %}
+  "mise.toml",
+  "justfile",
+{%- if tracker_tools %}
+  "tracker.just",
+{%- endif %}
+{%- endif %}
   "{{ _copier_conf.answers_file }}",
 {%- if tracker_tools %}
   "okf.toml",
@@ -53,6 +60,10 @@ path = [
   "flake.lock",
 {%- if renovate %}
   "renovate.json",
+{%- endif %}
+{%- if 'windows' in platforms %}
+  "mise.lock",
+  ".mise/locks/**",
 {%- endif %}
 {%- if tracker_tools %}
   ".beads/**",

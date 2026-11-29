@@ -2,7 +2,16 @@
 
 from conftest import TAG, commit_all, git, update_project
 
-ALLOWED = {".copier-answers.yml", ".gitattributes", ".gitignore"}
+ALLOWED = {
+    ".copier-answers.yml",
+    ".gitattributes",
+    ".github/workflows/checks.yml",
+    ".gitignore",
+    "REUSE.toml",
+    "devenv.nix",
+    "justfile",
+    "mise.toml",
+}
 
 
 def test_add_windows(copie, scratch_template, answers):

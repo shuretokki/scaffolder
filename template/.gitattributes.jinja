@@ -3,6 +3,9 @@
 
 # Lock files are generated, so GitHub hides them in diffs and language statistics.
 *.lock linguist-generated=true
+{%- if 'windows' in platforms %}
+.mise/locks/** linguist-generated=true
+{%- endif %}
 
 # Common settings that generally should always be used with your language specific settings
 # Source: github.com/gitattributes/gitattributes, Common.gitattributes (MIT).
