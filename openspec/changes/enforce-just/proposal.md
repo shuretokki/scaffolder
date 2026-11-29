@@ -25,5 +25,5 @@ Rendering the file for every answer gives each project the same recipe home.
 
 - Files: `copier.yml`, `template/justfile.jinja`, `template/devenv.nix.jinja` and the tests under `tests/`.
 - Linux-only projects gain `justfile` and, with the tracker, `tracker.just` on their next `copier update`.
-- Change `add-agent-guide` names `justfile` as the recipe home, so this change merges first.
+- Change `add-agent-guide` names `justfile` as the recipe home. This change merges first.
 - Out of scope: removing `mise.toml` from the Windows route.
