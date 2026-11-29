@@ -31,8 +31,8 @@ Copier renders the files from one source. Run `copier update` to bring later cha
 
 You can install the tools in 2 ways:
 
-- Nix route: `devenv` provides every tool. On Windows, use WSL2
-- non-Nix route: `mise` and `just` provide the tools on native Windows and on systems without Nix
+- Nix route: `devenv` provides every tool. On Windows, use WSL2.
+- Non-Nix route: `mise` and `just` provide the tools on native Windows and on systems without Nix.
 
 ## Install
 
@@ -88,10 +88,10 @@ copier update --trust
 
 These limits apply to the current release. Check them before you depend on the template.
 
-- `br` stores data in SQLite and needs a Linux filesystem. Keep the repository under `~/`, not under `/mnt`
-- on native Windows, only `br --no-db ready` is tested, and write commands are untested
-- you must create the GitHub App for Renovate by hand
-- only Python and Nuxt have language checks
+- `br` stores data in SQLite and needs a Linux filesystem. Keep the repository under `~/`, not under `/mnt`.
+- On native Windows, only `br --no-db ready` is tested, and write commands are untested.
+- You must create the GitHub App for Renovate by hand.
+- Only Python and Nuxt have language checks.
 
 ## Contributing
 
