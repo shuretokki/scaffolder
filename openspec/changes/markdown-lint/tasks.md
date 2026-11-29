@@ -11,6 +11,6 @@
 
 ## 3. Add the check to the template
 
-- [ ] 3.1 Mirror the tool, hook and config into `template/`.
-- [ ] 3.2 Add the `rumdl` job to `checks.yml.jinja`.
-- [ ] 3.3 Render with trackers on and off, and run `rumdl check` in each result.
+- [x] 3.1 Mirror the tool, hook and config into `template/`.
+- [x] 3.2 Add the `rumdl` job to `checks.yml.jinja`.
+- [x] 3.3 Render with trackers on and off, and run `rumdl check` in each result.
