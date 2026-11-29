@@ -7,7 +7,7 @@ Rendered projects with management tools use one task tool that the template pins
 ## ADDED Requirements
 
 ### Requirement: The task tool is pinned
-The rendered project SHALL install the task tool from a pinned release archive with a checksum.
+Rendered projects SHALL install the task tool from a pinned release archive with a checksum.
 
 #### Scenario: Linux render
 - **WHEN** a project renders with management tools on.
@@ -19,7 +19,7 @@ The rendered project SHALL install the task tool from a pinned release archive w
 - **THEN** `mise.toml` pins the same version.
 
 ### Requirement: Initialization leaves agent files alone
-The init recipe SHALL NOT write agent instruction files or hooks.
+The init recipe SHALL leave agent instruction files and hooks unwritten.
 
 #### Scenario: Fresh project
 - **WHEN** a contributor runs the init recipe.
@@ -27,7 +27,7 @@ The init recipe SHALL NOT write agent instruction files or hooks.
 - **AND** the root holds no agent file beyond the one the template wrote.
 
 ### Requirement: Existing issues survive the switch
-The switch SHALL keep every issue, dependency and comment of a project that used `br`.
+Every issue, dependency and comment of a project that used `br` SHALL survive the switch.
 
 #### Scenario: Import comparison
 - **WHEN** a test imports an exported `br` issue file into the new tool.
