@@ -26,12 +26,11 @@ alias l := lint
 [parallel]
 check: lint actions links
 
-# Run the text and YAML linters.
+# Run text and YAML linters.
 [group("checks")]
 [parallel]
 lint: typos yamllint
 
-# Find typos in all text files.
 [group("checks")]
 typos *args:
     {{ require("typos") }} {{ args }}
@@ -41,17 +40,16 @@ typos *args:
 yamllint *paths=".":
     {{ require("yamllint") }} --strict {{ paths }}
 
-# Check the workflows with actionlint, zizmor and pinact.
+# Check workflows with actionlint, zizmor and pinact.
 [group("checks")]
 [parallel]
 actions: actionlint zizmor pinact
 
-# Lint the workflow syntax.
 [group("checks")]
 actionlint:
     {{ require("actionlint") }}
 
-# Audit the workflows for insecure patterns.
+# Audit workflows for insecure patterns.
 [group("checks")]
 zizmor:
     {{ require("zizmor") }} .github/workflows
@@ -61,52 +59,52 @@ zizmor:
 pinact:
     {{ require("pinact") }} run --check
 
-# Check links. The default mode needs no network.
+# Check links, offline by default.
 [group("checks")]
 links mode="--offline" *args:
     {{ require("lychee") }} {{ mode }} --no-progress {{ args }} .
 
-# Check licence headers. The `reuse` tool has no Windows build. CI runs it there.
+# Check licence headers. Windows has no build of `reuse`. CI runs it there.
 [group("checks")]
 [unix]
 reuse:
     reuse lint
 
-# Pin every action to a commit SHA. This edits the workflows.
+# Pin every action to a commit SHA. This rewrites workflow files.
 [confirm("Rewrite the workflows to pin every action?")]
 [group("fixes")]
 pin:
     {{ require("pinact") }} run
 
-# Delete caches that devenv and direnv create.
+# Delete devenv and direnv caches.
 [confirm("Delete .devenv and .direnv?")]
 [group("fixes")]
 [unix]
 clean:
     rm -rf .devenv .direnv
 
-# Delete caches that devenv and direnv create.
+# Delete devenv and direnv caches.
 [confirm("Delete .devenv and .direnv?")]
 [group("fixes")]
 [windows]
 clean:
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue .devenv, .direnv
 
-# The recipe keeps any hook that it did not write.
+# Any hook that it did not write stays untouched.
 # Install a pre-commit hook that runs the fast checks. Devenv installs its own hook.
 [group("fixes")]
 [unix]
 hooks:
     hook="$(git rev-parse --git-path hooks/pre-commit)"; if [ -e "$hook" ] && ! grep -q "written by just hooks" "$hook"; then echo "$hook exists and was not written by just hooks."; exit 1; fi; printf '#!/bin/sh\n# written by just hooks\nexec just lint actionlint\n' > "$hook"; chmod +x "$hook"
 
-# The recipe keeps any hook that it did not write.
+# Any hook that it did not write stays untouched.
 # Install a pre-commit hook that runs the fast checks.
 [group("fixes")]
 [windows]
 hooks:
     $hook = git rev-parse --git-path hooks/pre-commit; if ((Test-Path $hook) -and -not (Select-String -Quiet 'written by just hooks' $hook)) { Write-Error "$hook exists and was not written by just hooks."; exit 1 }; Set-Content -NoNewline -Encoding ascii $hook "#!/bin/sh`n# written by just hooks`nexec just lint actionlint`n"
 
-# Print the platform, the project root and the version of each tool.
+# Print platform, project root and tool versions.
 [group("info")]
 [no-cd]
 doctor:
@@ -151,7 +149,6 @@ drift:
     done < mise.toml
     exit "$failed"
 {% endraw %}{% endif %}{% raw %}
-# Check that this justfile is formatted.
 [group("info")]
 fmt-check:
     just --unstable --fmt --check
