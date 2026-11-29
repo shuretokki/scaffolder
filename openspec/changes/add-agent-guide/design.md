@@ -30,12 +30,25 @@ Research on 2026-11-29 compared five candidates. Share figures come from a censu
 `AGENTS.md` wins on adoption and on reach. Older Claude Code versions need a one-line `CLAUDE.md` that holds `@AGENTS.md`. Personal `CLAUDE.local.md` files switch off the `AGENTS.md` fallback.
 
 ### Sections
+`AGENTS.md` carries sections 1 to 6 and the routing table. `CONTRIBUTING.md` carries the longer rules named above.
+
 1. Project summary from `project_name` and `description`.
 2. Tools, grouped by route: devenv, and `mise` when `windows` is on.
 3. Commands: `check`, `lint`, the tracker recipes, and the update command.
 4. Workflow: branch names `type/short-topic`, Conventional Commits, one change per branch, squash merges, and the `lint` required check.
 5. Tracker: `br` for tasks and `openspec` for changes, only with `tracker_tools`.
 6. Languages: one short block per entry of `languages`.
+
+### Where static rules live
+Agents read a file only when they open it, so each rule sits where its reader looks.
+- **`AGENTS.md` holds a routing table.** Each line maps a task to its file, such as "add a package" to `devenv.nix`, and to `mise.toml` when `windows` is on. An agent that must pick the file first needs this before it opens anything.
+- **Comments in generated files hold the detail.** `devenv.nix`, `justfile` and `mise.toml` say how to extend themselves. An agent that edits the file reads them at the moment they matter.
+- **`CONTRIBUTING.md` holds the shared prose.** It covers adding a recipe, adding a dependency per route, the cross-platform rules and the branch workflow. Humans and agents read it, and GitHub links it on pull requests.
+- **Parts files fill per-answer blocks.** Files such as `parts/contributing/windows.md` and `parts/contributing/nuxt.md` are included by one Jinja line, as `parts/gitignore/*` is.
+- **Tests enforce what prose cannot.** The drift test resolves every routed file and command.
+
+Cross-platform rules for `CONTRIBUTING.md` come from earlier findings: `just` on PowerShell cannot use `set positional-arguments`, Windows checkouts turn into CRLF so `.gitattributes` stays, and `mise` npm tools need mise 2026.11.3 or newer.
+Python packages go through `uv` and Nuxt packages through `bun`. Nothing installs globally.
 
 ### Generation
 Jinja conditionals write the guide, as `devenv.nix.jinja` does.

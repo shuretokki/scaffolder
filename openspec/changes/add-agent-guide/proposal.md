@@ -9,6 +9,9 @@ Writing a guide at render time states these facts once, from the answers the pro
 
 - Add one agent guide to the template. It lists the tools of the project, the daily commands, the branch and commit rules, and the tracker workflow.
 - Fill each section from the copier answers. Projects without `windows` or `tracker_tools` get no text about them.
+- Add a routing table that maps each common task to the file to edit.
+- Add a `CONTRIBUTING.md` that holds the extension steps and cross-platform rules, built from parts files per answer.
+- Add a short how-to-extend comment to the generated `devenv.nix`, `justfile` and `mise.toml`.
 - Keep the guide free of personal paths, private notes and tool names that belong to one contributor.
 - Add a render test that fails when the guide names a recipe or script that the project does not have.
 - Add a README line that says where the guide lives and how to refresh it with `copier update`.

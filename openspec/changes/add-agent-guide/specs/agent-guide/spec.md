@@ -32,6 +32,24 @@ Each command that the guide names SHALL exist in the rendered project.
 - **WHEN** the test suite renders the template with every answer combination.
 - **THEN** each recipe, script and tool named in the guide resolves in `justfile`, `devenv.nix` or `mise.toml`.
 
+### Requirement: The guide routes tasks to files
+The guide SHALL list the file to edit for adding a recipe, a package and a language dependency.
+
+#### Scenario: Windows project
+- **WHEN** a project renders with `windows` in `platforms`.
+- **THEN** the routing table names `mise.toml` and `justfile` next to `devenv.nix`.
+
+#### Scenario: Linux-only project
+- **WHEN** a project renders without `windows`.
+- **THEN** the routing table names no `mise.toml` and no `justfile`.
+
+### Requirement: Contribution rules ship with the project
+Rendering SHALL write a `CONTRIBUTING.md` that holds the extension steps and the cross-platform rules for the enabled answers.
+
+#### Scenario: Nuxt project
+- **WHEN** a project renders with `nuxt` in `languages`.
+- **THEN** `CONTRIBUTING.md` explains adding a package with `bun`.
+
 ### Requirement: The guide stays pushable
 Guide text SHALL contain no local path, no private note and no name of a contributor tool setting.
 
