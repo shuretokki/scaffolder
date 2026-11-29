@@ -10,6 +10,7 @@
 - [x] 2.3 Extend `template/.github/CONTRIBUTING.md.jinja` with a project section, and add parts files for `windows` and `nuxt`.
 - [x] 2.4 Add a how-to-extend comment to the generated `devenv.nix`, `justfile` and `mise.toml`.
 - [x] 2.5 Add the REUSE entries for the new files.
+- [x] 2.7 Cut `AGENTS.md` to a pointer, move the commands, routing table and tracker rules into `.github/CONTRIBUTING.md`, and word the tools section for users without Nix.
 - [ ] 2.6 Add a README line that names both files and the `copier update` refresh.
 
 ## 3. Test it

@@ -38,25 +38,29 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
     guide = (project / "AGENTS.md").read_text()
     contributing = (project / ".github" / "CONTRIBUTING.md").read_text()
 
-    assert "just check" in guide
-    assert "type/short-topic" in guide
-    assert ("mise" in guide) is ("windows" in platforms)
-    assert ("## Tracker" in guide) is tracker
-    assert ("bun add" in guide) is ("nuxt" in languages)
+    assert ".github/CONTRIBUTING.md" in guide
+    assert len(guide.splitlines()) <= 8
+    assert ("openspec/" in guide) is tracker
+    assert "just check" in contributing
+    assert "fix/broken-link" in contributing
+    assert "devenv shell" in contributing
+    assert ("mise.toml" in contributing) is ("windows" in platforms)
+    assert ("### Tracker" in contributing) is tracker
+    assert ("bun add" in contributing) is ("nuxt" in languages)
     assert ("### Windows" in contributing) is ("windows" in platforms)
     assert ("### Nuxt" in contributing) is ("nuxt" in languages)
     assert "\n\n\n" not in contributing
 
     main = recipes(project / "justfile")
     sub = recipes(project / "tracker.just") if tracker else set()
-    for command in re.findall(r"`just ([a-z][\w -]*?)(?: <\w+>)?`", guide):
+    for command in re.findall(r"`just ([a-z][\w -]*?)(?: <\w+>)?`", contributing):
         words = command.split()
         if words[0] == "tracker":
             assert words[1] in sub, command
         else:
             assert words[0] in main, command
 
-    for token in re.findall(r"`([^`\s]+)`", guide):
+    for token in re.findall(r"`([^`\s]+)`", guide + contributing):
         if FILE_TOKEN.match(token) and token != ".copier-answers.yml":
             assert (project / token).exists(), token
 

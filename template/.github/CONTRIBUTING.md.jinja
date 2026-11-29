@@ -35,6 +35,45 @@ A pull request merges as one squashed commit once the required checks pass.
 
 ## Working on the project
 
+### Tools
+
+With Nix, run commands inside `devenv shell`. Direnv enters it when you open this folder.
+Without Nix, install the tools that `devenv.nix` lists. Never install them globally.
+{%- if 'windows' in platforms %}
+Windows contributors install the tools with `mise install`. Pins live in `mise.toml`.
+{%- endif %}
+
+### Commands
+
+- `just --list` shows every recipe.
+- `just check` runs every check in parallel.
+- `just lint` runs the text and YAML linters.
+{%- if tracker_tools %}
+- `just tracker ready` lists issues that are ready to start.
+- `just tracker changes` lists the open changes.
+{%- endif %}
+- `copier update` pulls template changes into this project.
+
+### Where to edit
+
+| Task | Edit |
+| --- | --- |
+| Add a recipe | `justfile`{% if tracker_tools %}, or `tracker.just` for tracker recipes{% endif %} |
+| Add a tool or package | `devenv.nix`{% if 'windows' in platforms %} and `mise.toml`{% endif %} |
+| Change a check | `justfile` and `.github/workflows/checks.yml` |
+{%- if 'nuxt' in languages %}
+| Add a Nuxt package | `bun add <package>` |
+{%- endif %}
+| Pull template changes | `copier update` |
+{%- if tracker_tools %}
+
+### Tracker
+
+- `br` holds tasks and issues in `.beads`. Run `br ready` to find work and `br close` when a task is done.
+- `openspec` holds change specs in `openspec/`. Write a change before work that alters tools, recipes or checks.
+- Run `just tracker validate <name>` on a change before you open its pull request.
+{%- endif %}
+
 ### Add a recipe
 
 Recipes live in `justfile`. Give each recipe a `[group]`, and put a one-line summary on the last comment line above it.

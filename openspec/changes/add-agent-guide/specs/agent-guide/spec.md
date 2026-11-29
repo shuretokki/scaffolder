@@ -12,14 +12,14 @@ Rendering SHALL write the agent guide at the project root.
 #### Scenario: Default render
 - **WHEN** a project renders with the default answers.
 - **THEN** the root holds the guide.
-- **AND** the guide names the check command and the branch rules.
+- **AND** the guide points to `.github/CONTRIBUTING.md`, which names the check command and the branch rules.
 
 ### Requirement: Sections follow the answers
 Each section about a platform, a language or the tracker SHALL appear only when the matching answer is on.
 
 #### Scenario: Linux-only project without the tracker
 - **WHEN** a project renders with `platforms` set to `linux` and `tracker_tools` off.
-- **THEN** the guide has no text about `mise`, `just::tracker` or `br`.
+- **THEN** the guide and `.github/CONTRIBUTING.md` have no text about `mise`, `just tracker` or `br`.
 
 #### Scenario: Tracker added later
 - **WHEN** `copier update` turns `tracker_tools` on.
@@ -32,8 +32,8 @@ Each command that the guide names SHALL exist in the rendered project.
 - **WHEN** the test suite renders the template with every answer combination.
 - **THEN** each recipe, script and tool named in the guide resolves in `justfile`, `devenv.nix` or `mise.toml`.
 
-### Requirement: The guide routes tasks to files
-Rendered guides SHALL list the file to edit for adding a recipe, a package and a language dependency.
+### Requirement: The contributing file routes tasks to files
+Rendered `.github/CONTRIBUTING.md` SHALL list the file to edit for adding a recipe, a package and a language dependency.
 
 #### Scenario: Windows project
 - **WHEN** a project renders with `windows` in `platforms`.
