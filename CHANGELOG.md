@@ -3,6 +3,17 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.0.2 (2026-11-29)
+
+### Features
+
+- add the web language (#38)
+- add the renovate question (#40)
+- add the markdown lint (#42)
+- add the secret scan (#43)
+- add the windows route (#36)
+- rename the web language to nuxt (#44)
+
 ## 0.0.1 (2026-11-28)
 
 ### Features
