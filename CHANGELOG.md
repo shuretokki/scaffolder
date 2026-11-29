@@ -1,3 +1,8 @@
+# Changelog
+
+All notable changes to this project are listed in this file.
+Versions follow [Semantic Versioning](https://semver.org/).
+
 ## 0.0.1 (2026-11-28)
 
 ### Features

@@ -10,8 +10,3 @@ Report a vulnerability in private. Do not open a public issue or pull request fo
 
 Maintainers read each report and reply in the same thread.
 Please keep the details private until a fix is released.
-
-## Maintainers
-
-Private reporting is off on a new repository.
-Turn it on under **Settings**, then **Advanced Security**, then **Private vulnerability reporting**.
