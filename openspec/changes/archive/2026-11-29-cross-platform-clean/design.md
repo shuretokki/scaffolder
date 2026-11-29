@@ -14,7 +14,7 @@ Language folders are not covered on any system.
 
 ## Risks / Trade-offs
 
-- Deleting `node_modules` and `.venv` forces a reinstall. The prompt warns about it.
+- Deleting `node_modules` and `.venv` forces a reinstall. Each confirm prompt warns about it.
 - Projects with Windows and no language get no `clean` recipe at all.
 
 ## Open Questions
