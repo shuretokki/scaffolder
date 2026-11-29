@@ -8,7 +8,7 @@ Knope ran end to end in a scratch repository during the release trial. It opened
 ## What Changes
 
 - Add `knope.toml`, a `version.txt` file and two workflows to this repository. One workflow opens the release pull request after each push to `main`. Its twin creates the tag and the GitHub release when that pull request merges.
-- Add the same files to the template under a new copier question `release`. Rendered projects then get them.
+- Add the same files to the template under a new copier question `release` that defaults to no, with a `github_repo` question that Knope needs. Rendered projects then get them.
 - Use the GitHub App token from `actions/create-github-app-token`, which also serves `add-renovate`.
 - Document the change file format. Change files live in `.changeset/` with random names, and a README stays outside that folder.
 

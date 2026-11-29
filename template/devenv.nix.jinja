@@ -94,6 +94,9 @@ in
 {%- if agent_setup %}
     pkgs.dotagents
 {%- endif %}
+{%- if release %}
+    pkgs.knope
+{%- endif %}
 {%- if management_tools %}
     pkgs.openspec
     br

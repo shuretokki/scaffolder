@@ -48,6 +48,9 @@ path = [
 {%- if management_tools %}
   "management.just",
 {%- endif %}
+{%- if release %}
+  "knope.toml",
+{%- endif %}
   "{{ _copier_conf.answers_file }}",
 {%- if management_tools %}
   "okf.toml",
@@ -67,6 +70,9 @@ path = [
   "flake.lock",
 {%- if renovate %}
   "renovate.json",
+{%- endif %}
+{%- if release %}
+  "version.txt",
 {%- endif %}
 {%- if 'windows' in platforms %}
   "mise.lock",
