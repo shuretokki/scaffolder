@@ -27,9 +27,12 @@ Use `dotagents` from nixpkgs. Rule 16 allows tools from nixpkgs through `devenv.
 Commit `agents.toml`, `.mcp.json` and the agent folders that dotagents writes. Ignore `.agents/skills/` and `agents.lock`, as dotagents does itself.
 
 ### Recipes
+Copier runs `dotagents --project init --agents claude` once on copy, and the generator writes `agents.toml`.
 - `just agents install` runs `dotagents --project install`.
 - `just agents list` shows declared skills and servers.
-- `just agents doctor` runs `dotagents --project doctor`.
+- `just agents skill <source> [names]` adds skills, and `just agents mcp <name> <url>` adds a server.
+- `just agents remove <name>` removes a skill, and `just agents mcp-remove <name>` removes a server.
+- `just agents doctor` runs `dotagents --project doctor --fix`.
 
 ### Pinning
 Document `source@ref` for every skill in the rendered contributing file, because the lock file stays out of git.
@@ -45,6 +48,7 @@ Keep the default trust prompt. Teams add trusted sources with `dotagents trust a
 
 ## Open Questions
 
-- Does `dotagents --project init` append to or replace an existing `.gitignore`?
+- Tested: `init` appends to an existing `.gitignore` and adds no duplicate on a second run.
+- Tested: `mcp remove` leaves the old entry in `.mcp.json`, and the recipe comment tells contributors to edit it by hand.
 - Does `mise` install `dotagents` on Windows through the npm backend?
 - Which agents does the answer enable by default?

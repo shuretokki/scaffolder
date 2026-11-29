@@ -6,7 +6,7 @@ Teams that share a project need one committed list that each person installs wit
 ## What Changes
 
 - Add an optional answer `agent_setup`, off by default.
-- Render `agents.toml` and an `agents` module with install, list and doctor recipes.
+- Render an `agents` module with install, list, skill, mcp, remove and doctor recipes, and let copier run `dotagents init` to write `agents.toml`.
 - Install `dotagents` from nixpkgs through `devenv.nix`.
 - Add a short section to the rendered contributing file.
 - Test the install flow in a scratch clone before the build.
@@ -21,6 +21,6 @@ Teams that share a project need one committed list that each person installs wit
 
 ## Impact
 
-- Files: `copier.yml`, `template/devenv.nix.jinja`, `template/agents.toml.jinja`, `template/agents.just.jinja`, `template/justfile.jinja`, `template/.github/CONTRIBUTING.md.jinja`, `template/REUSE.toml.jinja` and tests.
+- Files: `copier.yml`, `template/devenv.nix.jinja`, `template/agents.just.jinja`, `template/justfile.jinja`, `template/.github/CONTRIBUTING.md.jinja`, `template/REUSE.toml.jinja` and tests.
 - Rendered projects commit `agents.toml`, `.mcp.json` and the files that dotagents writes for each agent.
 - Skills install into `.agents/skills/` and stay out of git.

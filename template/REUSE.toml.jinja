@@ -28,6 +28,11 @@ SPDX-License-Identifier = "MIT"
 path = [
   "AGENTS.md",
   "README.md",
+{%- if agent_setup %}
+  "agents.just",
+  "agents.toml",
+  ".mcp.json",
+{%- endif %}
   "devenv.nix",
   "devenv.yaml",
   ".envrc",
