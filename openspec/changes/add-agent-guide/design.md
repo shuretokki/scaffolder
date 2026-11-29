@@ -54,7 +54,7 @@ Edits made by hand conflict like any other template file, and the README says so
 - Guides go stale when the project changes without an update. Drift tests cover the template only.
 - Agents differ in which file they read. Whether to add a one-line pointer file stays an open question below.
 
-## Open Questions
+## Resolved Questions
 
-- Does the owner want a pointer file for agents that read another name?
-- Does the guide also carry the docs and comment style rules, or only the project facts?
+- Pointer file: none. Recent Claude Code reads `AGENTS.md` when no `CLAUDE.md` exists. The owner decided this on 2026-11-29.
+- Scope: project facts only. Docs and comment style rules stay in each contributor's own config. The owner decided this on 2026-11-29.
