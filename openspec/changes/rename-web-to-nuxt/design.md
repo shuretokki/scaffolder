@@ -15,4 +15,4 @@ Nothing in those files fits a stack other than Nuxt. Generic names would force a
 
 - Projects with `web` in their answers file lose the Nuxt parts on the next `copier update`, because copier drops the unknown answer. Fix: set `languages` to `nuxt` before updating.
 - Searches for `web` in old notes find the earlier name. Archived changes stay as written.
-- This rename lands after PR #38 shipped. A release note should mention it, and Knope builds that note from the commit.
+- This rename lands after PR #38 shipped. Release notes should mention it, and Knope builds them from the commit.
