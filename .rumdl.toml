@@ -9,7 +9,7 @@
 # MD013 stays off because docs use one sentence per line, and paragraphs run long.
 disable = ["MD013"]
 
-# List of rules to enable exclusively (replaces defaults; only these rules will run)
+# List of rules to enable exclusively (replaces the defaults and limits the run to these rules)
 # enable = ["MD001", "MD003", "MD004"]
 
 # Additional rules to enable on top of defaults (additive, does not replace)
