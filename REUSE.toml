@@ -49,6 +49,7 @@ path = [
   "template/devenv.yaml",
   "template/.envrc",
   "template/.yamllint.yaml.jinja",
+  "template/.rumdl.toml.jinja",
   "template/{% if renovate %}renovate.json{% endif %}.jinja",
 ]
 precedence = "aggregate"
