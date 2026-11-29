@@ -1,7 +1,5 @@
 # scaffolder
 
-[![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
-
 Copier template for new projects: checks, CI, and community files.
 
 ## Table of Contents
@@ -107,6 +105,9 @@ Plan each change to the template with `openspec` before you build it.
 
 ## License
 
-MIT, Apache-2.0 or CC0-1.0, code of conduct is CC-BY-SA-4.0. `REUSE.toml` lists the licence of every path, and `LICENSES/` holds the texts.
+This project is licensed under the **MIT**, **Apache-2.0**, or **CC0-1.0** license, depending on the file. The Code of Conduct is licensed under **CC-BY-SA-4.0**.
 
-Copyright 2026 Tri Rianto Utomo.
+- See [`REUSE.toml`](./REUSE.toml) for the exact license mapping of every file path.
+- See the [`LICENSES/`](./LICENSES/) directory for the full text of each license.
+
+Copyright © 2026 Tri Rianto Utomo
