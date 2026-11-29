@@ -4,9 +4,6 @@
 
 Copier template for new projects: checks, CI, and community files.
 
-Use this template to start a project that already has a pinned toolchain, a `justfile` of recipes, GitHub workflows, licence and secret checks, and community files. It works on Linux, macOS and Windows.
-You can also add Python or Nuxt checks, the management tools (`openspec`, `br` and `okf-rs`) and Renovate.
-
 ## Table of Contents
 
 - [Security](#security)
