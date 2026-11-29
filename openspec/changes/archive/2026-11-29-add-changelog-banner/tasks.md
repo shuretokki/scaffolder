@@ -10,4 +10,4 @@
 
 ## 3. Check the work
 
-- [ ] 3.1 Run the render test and the repository checks.
+- [x] 3.1 Run the render test and the repository checks.
