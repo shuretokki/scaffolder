@@ -17,7 +17,7 @@
 - [ ] 3.1 Add a render test for the default answers and for each section toggle.
 - [ ] 3.2 Add the drift test that resolves each named command in the rendered project.
 - [ ] 3.3 Add the scan test for local paths and `.local.` names.
-- [ ] 3.4 Extend the drift test to the routing table, so each routed file exists in the render.
+- [ ] 3.4 Extend the drift test to the routing table. It checks that each routed file exists in the render.
 
 ## 4. Check the work
 

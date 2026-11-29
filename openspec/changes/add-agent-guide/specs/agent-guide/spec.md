@@ -33,7 +33,7 @@ Each command that the guide names SHALL exist in the rendered project.
 - **THEN** each recipe, script and tool named in the guide resolves in `justfile`, `devenv.nix` or `mise.toml`.
 
 ### Requirement: The guide routes tasks to files
-The guide SHALL list the file to edit for adding a recipe, a package and a language dependency.
+Rendered guides SHALL list the file to edit for adding a recipe, a package and a language dependency.
 
 #### Scenario: Windows project
 - **WHEN** a project renders with `windows` in `platforms`.

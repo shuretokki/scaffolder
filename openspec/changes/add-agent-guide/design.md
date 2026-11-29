@@ -40,14 +40,17 @@ Research on 2026-11-29 compared five candidates. Share figures come from a censu
 6. Languages: one short block per entry of `languages`.
 
 ### Where static rules live
-Agents read a file only when they open it, so each rule sits where its reader looks.
-- **`AGENTS.md` holds a routing table.** Each line maps a task to its file, such as "add a package" to `devenv.nix`, and to `mise.toml` when `windows` is on. An agent that must pick the file first needs this before it opens anything.
-- **Comments in generated files hold the detail.** `devenv.nix`, `justfile` and `mise.toml` say how to extend themselves. An agent that edits the file reads them at the moment they matter.
+Agents read a file only when they open it. Each rule therefore sits where its reader looks.
+- **`AGENTS.md` holds a routing table.** Each line maps a task to its file. Adding a package points to `devenv.nix`, and to `mise.toml` when `windows` is on. Agents that must pick the file first need this before they open anything.
+- **Comments in generated files hold the detail.** `devenv.nix`, `justfile` and `mise.toml` say how to extend themselves. Agents that edit the file read them at the moment they matter.
 - **`CONTRIBUTING.md` holds the shared prose.** It covers adding a recipe, adding a dependency per route, the cross-platform rules and the branch workflow. Humans and agents read it, and GitHub links it on pull requests.
 - **Parts files fill per-answer blocks.** Files such as `parts/contributing/windows.md` and `parts/contributing/nuxt.md` are included by one Jinja line, as `parts/gitignore/*` is.
 - **Tests enforce what prose cannot.** The drift test resolves every routed file and command.
 
-Cross-platform rules for `CONTRIBUTING.md` come from earlier findings: `just` on PowerShell cannot use `set positional-arguments`, Windows checkouts turn into CRLF so `.gitattributes` stays, and `mise` npm tools need mise 2026.11.3 or newer.
+Cross-platform rules for `CONTRIBUTING.md` come from earlier findings.
+- `just` on PowerShell cannot use `set positional-arguments`.
+- Windows checkouts turn into CRLF. Keep `.gitattributes`.
+- `mise` npm tools need mise 2026.11.3 or newer.
 Python packages go through `uv` and Nuxt packages through `bun`. Nothing installs globally.
 
 ### Generation
