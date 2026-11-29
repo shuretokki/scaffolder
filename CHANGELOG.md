@@ -3,6 +3,20 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.0.4 (2026-11-29)
+
+### Features
+
+- render a readme from the upstream template (#70)
+- add the question line to the rendered readme (#74)
+- add a table of contents to the rendered readme (#75)
+- add agent skills and mcp recipes (#77)
+- add the release question with knope (#79)
+
+### Fixes
+
+- allow the justfile change in the nuxt update test (#78)
+
 ## 0.0.3 (2026-11-29)
 
 ### Features
