@@ -14,4 +14,4 @@
 ## 3. Check the work
 
 - [x] 3.1 Render with `nuxt`, and run `yamllint --strict`, `actionlint` and `rumdl check` in the result.
-- [ ] 3.2 Run the pre-merge docs check, then merge on the owner's word.
+- [x] 3.2 Run the pre-merge docs check, then merge on the owner's word.
