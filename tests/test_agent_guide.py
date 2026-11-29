@@ -1,6 +1,7 @@
 """The rendered agent guide follows the answers and names only commands and files that exist."""
 
 import re
+import subprocess
 
 import pytest
 
@@ -58,6 +59,19 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
     for token in re.findall(r"`([^`\s]+)`", guide):
         if FILE_TOKEN.match(token) and token != ".copier-answers.yml":
             assert (project / token).exists(), token
+
+
+@pytest.mark.parametrize(("platforms", "languages", "tracker"), COMBOS)
+def test_guide_passes_markdown_lint(copie, scratch_template, answers, platforms, languages, tracker):
+    """Both files pass rumdl with the project's own config and end with one newline."""
+    project = render(copie, scratch_template, answers, platforms, languages, tracker)
+    for name in ("AGENTS.md", ".github/CONTRIBUTING.md"):
+        assert (project / name).read_text().endswith("\n"), name
+    run = subprocess.run(
+        ["rumdl", "check", "AGENTS.md", ".github/CONTRIBUTING.md"],
+        cwd=project, capture_output=True, text=True, check=False,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
 
 
 @pytest.mark.parametrize(("platforms", "languages", "tracker"), COMBOS)
