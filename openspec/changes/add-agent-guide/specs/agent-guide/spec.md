@@ -37,11 +37,12 @@ Rendered guides SHALL list the file to edit for adding a recipe, a package and a
 
 #### Scenario: Windows project
 - **WHEN** a project renders with `windows` in `platforms`.
-- **THEN** the routing table names `mise.toml` and `justfile` next to `devenv.nix`.
+- **THEN** the routing table names `justfile` for recipes and `mise.toml` next to `devenv.nix` for packages.
 
 #### Scenario: Linux-only project
 - **WHEN** a project renders without `windows`.
-- **THEN** the routing table names no `mise.toml` and no `justfile`.
+- **THEN** the routing table names `justfile` for recipes and `devenv.nix` for packages.
+- **AND** it names no `mise.toml`.
 
 ### Requirement: Contribution rules ship with the project
 Rendering SHALL write a `CONTRIBUTING.md` that holds the extension steps and the cross-platform rules for the enabled answers.
