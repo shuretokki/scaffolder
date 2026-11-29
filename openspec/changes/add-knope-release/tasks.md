@@ -14,9 +14,9 @@
 
 ## 3. Ship it in the template
 
-- [ ] 3.1 Move the shared files into `parts/` and add the `release` question to `copier.yml`.
-- [ ] 3.2 Render with both answers and confirm the files appear and disappear.
-- [ ] 3.3 Extend the update tests so a project without the question still updates.
+- [x] 3.1 Move the shared files into `parts/` and add the `release` question to `copier.yml`.
+- [x] 3.2 Render with both answers and confirm the files appear and disappear.
+- [x] 3.3 Extend the update tests so a project without the question still updates.
 - [ ] 3.4 Document the change file format and the pre-1.0 bump rule in the README.
 
 ## 4. Close out

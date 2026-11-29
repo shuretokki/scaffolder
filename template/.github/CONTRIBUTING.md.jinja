@@ -52,6 +52,9 @@ Windows contributors install the tools with `mise install`. Pins live in `mise.t
 - `just management ready` lists issues that are ready to start.
 - `just management changes` lists the open changes.
 {%- endif %}
+{%- if release %}
+- `knope document-change` adds a change file in `.changeset/` for the next release notes.
+{%- endif %}
 {%- if agent_setup %}
 - `just agents install` installs the skills and MCP servers that `agents.toml` lists.
 - `just agents skill <source> [names]` adds skills, and `just agents mcp <name> <url>` adds an MCP server.

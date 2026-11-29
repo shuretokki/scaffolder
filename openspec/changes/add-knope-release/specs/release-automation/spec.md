@@ -29,8 +29,8 @@ Each file in `.changeset/` SHALL reach the changelog with its header and body. I
 - **THEN** the next release pull request prints its header and body under the matching heading.
 
 ### Requirement: Rendered projects can opt in
-Template users SHALL receive the release files through a copier question that defaults to yes.
+Template users SHALL receive the release files through a copier question that defaults to no, because the files need a GitHub App.
 
 #### Scenario: Project answers no
-- **WHEN** the owner answers no to the `release` question.
+- **WHEN** the owner keeps the default of the `release` question.
 - **THEN** the rendered project holds no `knope.toml`, no `version.txt` and no release workflows.

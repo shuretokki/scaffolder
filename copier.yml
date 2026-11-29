@@ -11,6 +11,10 @@ _exclude:
     - "{% if not agent_setup %}/agents.just{% endif %}"
     - "{% if not renovate %}/renovate.json{% endif %}"
     - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
+    - "{% if not release %}/knope.toml{% endif %}"
+    - "{% if not release %}/version.txt{% endif %}"
+    - "{% if not release %}/.github/workflows/prepare-release.yml{% endif %}"
+    - "{% if not release %}/.github/workflows/release.yml{% endif %}"
 
 _skip_if_exists:
     - README.md
@@ -75,6 +79,18 @@ renovate:
     type: bool
     help: Add Renovate with a config and a weekly workflow. Needs a GitHub App with APP_CLIENT_ID and APP_PRIVATE_KEY.
     default: false
+
+release:
+    type: bool
+    help: Add Knope with a release pull request and a tag workflow. Needs a GitHub App and APP_CLIENT_ID.
+    default: false
+
+github_repo:
+    type: str
+    help: GitHub repository as owner/name. Knope uses it to open the release pull request.
+    placeholder: owner/name
+    when: "{{ release }}"
+    validator: "{% if github_repo.count('/') != 1 %}Use the form owner/name.{% endif %}"
 
 copyright_holder:
     type: str
