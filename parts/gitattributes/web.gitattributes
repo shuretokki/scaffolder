@@ -1,0 +1,22 @@
+# Web sources and assets for a Nuxt project.
+
+# Source files
+# ============
+*.vue    text
+*.ts     text
+*.tsx    text
+*.js     text
+*.mjs    text
+*.cjs    text
+*.css    text
+*.scss   text
+*.html   text
+
+# Binary files
+# ============
+*.woff   binary
+*.woff2  binary
+*.ttf    binary
+*.otf    binary
+*.webp   binary
+*.avif   binary

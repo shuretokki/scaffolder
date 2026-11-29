@@ -99,3 +99,7 @@
 
 {% include 'parts/gitattributes/python.gitattributes' -%}
 {%- endif %}
+{%- if 'web' in languages %}
+
+{% include 'parts/gitattributes/web.gitattributes' -%}
+{%- endif %}

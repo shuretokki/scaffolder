@@ -1,0 +1,24 @@
+###-------------------------###
+###  Web: Nuxt, bun, node   ###
+###-------------------------###
+
+# Dependencies
+node_modules/
+
+# Nuxt build output and generated types
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Local environment files
+.env
+.env.*
+!.env.example

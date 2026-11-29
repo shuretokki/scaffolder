@@ -4,6 +4,11 @@ ignore: |
   .copier-answers.yml
   .pre-commit-config.yaml
   .devenv/
+{%- if 'web' in languages %}
+  node_modules/
+  .nuxt/
+  .output/
+{%- endif %}
 
 rules:
   line-length:
