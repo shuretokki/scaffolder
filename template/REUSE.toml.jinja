@@ -49,6 +49,9 @@ path = [
   ".gitignore",
   "devenv.lock",
   "flake.lock",
+{%- if renovate %}
+  "renovate.json",
+{%- endif %}
 {%- if tracker_tools %}
   ".beads/**",
 {%- endif %}
