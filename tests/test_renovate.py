@@ -17,15 +17,15 @@ def render(copie, scratch_template, answers, renovate):
 def test_render_with_renovate(copie, scratch_template, answers):
     """A project with the answer on gets the config and the workflow."""
     project = render(copie, scratch_template, answers, True)
-    assert "config:recommended" in (project / "renovate.json").read_text()
+    assert "config:recommended" in (project / ".github/renovate.json").read_text()
     workflow = (project / ".github/workflows/renovate.yml").read_text()
     assert "${{ vars.APP_CLIENT_ID }}" in workflow
-    assert "renovate.json" in (project / "REUSE.toml").read_text()
+    assert ".github/renovate.json" in (project / "REUSE.toml").read_text()
 
 
 def test_render_without_renovate(copie, scratch_template, answers):
     """A project with the answer off gets neither file."""
     project = render(copie, scratch_template, answers, False)
-    assert not (project / "renovate.json").exists()
+    assert not (project / ".github/renovate.json").exists()
     assert not (project / ".github/workflows/renovate.yml").exists()
-    assert "renovate.json" not in (project / "REUSE.toml").read_text()
+    assert ".github/renovate.json" not in (project / "REUSE.toml").read_text()

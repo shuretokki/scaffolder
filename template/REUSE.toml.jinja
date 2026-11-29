@@ -36,14 +36,14 @@ path = [
   "devenv.nix",
   "devenv.yaml",
   ".envrc",
-  ".yamllint.yaml",
-  ".rumdl.toml",
-  ".gitleaks.toml",
+  ".config/yamllint.yaml",
+  ".config/rumdl.toml",
+  ".config/gitleaks.toml",
   ".github/workflows/**",
   "flake.nix",
   "justfile",
 {%- if 'windows' in platforms %}
-  "mise.toml",
+  ".config/mise.toml",
 {%- endif %}
 {%- if management_tools %}
   "management.just",
@@ -64,18 +64,18 @@ SPDX-License-Identifier = "Apache-2.0"
 [[annotations]]
 path = [
   "REUSE.toml",
-  ".typos.toml",
+  ".config/typos.toml",
   ".gitignore",
   "devenv.lock",
   "flake.lock",
 {%- if renovate %}
-  "renovate.json",
+  ".github/renovate.json",
 {%- endif %}
 {%- if release %}
   "version.txt",
 {%- endif %}
 {%- if 'windows' in platforms %}
-  "mise.lock",
+  ".config/mise.lock",
   ".mise/locks/**",
 {%- endif %}
 {%- if management_tools %}

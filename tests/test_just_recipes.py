@@ -27,16 +27,16 @@ def test_linux_only_has_justfile(copie, scratch_template, answers, management):
     reuse = (project / "REUSE.toml").read_text()
     assert '"justfile"' in reuse
     assert ('"management.just"' in reuse) is management
-    assert '"mise.toml"' not in reuse
-    assert not (project / "mise.toml").exists()
+    assert '".config/mise.toml"' not in reuse
+    assert not (project / ".config/mise.toml").exists()
     assert "drift" not in justfile
-    assert "mise.toml" not in justfile
+    assert ".config/mise.toml" not in justfile
 
 
 def test_windows_keeps_drift(copie, scratch_template, answers):
     """A project with windows keeps mise.toml and the drift recipe."""
     project = render(copie, scratch_template, answers, platforms=["linux", "windows"])
-    assert (project / "mise.toml").exists()
+    assert (project / ".config/mise.toml").exists()
     assert "drift:" in (project / "justfile").read_text()
 
 

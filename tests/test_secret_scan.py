@@ -14,8 +14,9 @@ def test_render_has_secret_scan(copie, scratch_template, answers):
     project = result.project_dir
     devenv = (project / "devenv.nix").read_text()
     assert "pkgs.gitleaks" in devenv
-    assert "gitleaks.enable = true" in devenv
-    assert "useDefault = true" in (project / ".gitleaks.toml").read_text()
+    assert "gitleaks = {" in devenv
+    assert "--config .config/gitleaks.toml" in devenv
+    assert "useDefault = true" in (project / ".config/gitleaks.toml").read_text()
     workflow = (project / ".github/workflows/checks.yml").read_text()
-    assert "gitleaks git --redact" in workflow
+    assert "gitleaks git --config .config/gitleaks.toml --redact" in workflow
     assert "fetch-depth: 0" in workflow

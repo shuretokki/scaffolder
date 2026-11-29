@@ -77,7 +77,7 @@ in
   env.GREET = "devenv";
 
   # https://devenv.sh/packages/
-  # Add each tool of this project here.{% if 'windows' in platforms %} Pin the same tool in mise.toml.{% endif %}
+  # Add each tool of this project here.{% if 'windows' in platforms %} Pin the same tool in .config/mise.toml.{% endif %}
   packages = [
     pkgs.git
     pkgs.copier
@@ -153,11 +153,20 @@ in
   # git-hooks.hooks.shellcheck.enable = true;
   git-hooks.hooks = {
     reuse.enable = true;
-    typos.enable = true;
+    typos = {
+      enable = true;
+      settings.configPath = ".config/typos.toml";
+    };
     actionlint.enable = true;
-    yamllint.enable = true;
+    yamllint = {
+      enable = true;
+      settings.configPath = ".config/yamllint.yaml";
+    };
     rumdl.enable = true;
-    gitleaks.enable = true;
+    gitleaks = {
+      enable = true;
+      entry = "${pkgs.gitleaks}/bin/gitleaks git --config .config/gitleaks.toml --pre-commit --redact --staged --verbose";
+    };
   };
 
   # See full reference at https://devenv.sh/reference/options/

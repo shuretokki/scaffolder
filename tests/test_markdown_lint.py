@@ -19,11 +19,11 @@ def test_lint_with_management(copie, scratch_template, answers):
     project = render(copie, scratch_template, answers, True)
     assert "rumdl.enable = true" in (project / "devenv.nix").read_text()
     assert "rumdl check ." in (project / ".github/workflows/checks.yml").read_text()
-    assert '"openspec/**"' in (project / ".rumdl.toml").read_text()
+    assert '"openspec/**"' in (project / ".config/rumdl.toml").read_text()
 
 
 def test_lint_without_management(copie, scratch_template, answers):
     """Projects without management tools keep the lint and drop the OpenSpec ignores."""
     project = render(copie, scratch_template, answers, False)
     assert "rumdl.enable = true" in (project / "devenv.nix").read_text()
-    assert "openspec" not in (project / ".rumdl.toml").read_text()
+    assert "openspec" not in (project / ".config/rumdl.toml").read_text()
