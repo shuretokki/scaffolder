@@ -54,7 +54,11 @@ jobs:
           persist-credentials: false
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --accept '200..=299,429' '**/*.md'
+          args: >-
+            --no-progress
+            {% endraw %}{% if 'web' in languages %}--exclude-path node_modules --exclude-path '\.nuxt'
+            --exclude-path '\.output'
+            {% endif %}{% raw %}--accept '200..=299,429' '**/*.md'
 
   lint:
     runs-on: ubuntu-latest
@@ -68,3 +72,24 @@ jobs:
       - name: Lint workflows and YAML
         run: nix shell nixpkgs#actionlint nixpkgs#yamllint --command sh -c 'actionlint && yamllint --strict .'
 {%- endraw %}
+{%- if 'web' in languages %}
+
+  web:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - name: Check the web app
+        run: |
+          if [ ! -f package.json ]; then echo "No package.json yet."; exit 0; fi
+          nix shell nixpkgs#bun nixpkgs#nodejs-slim --command sh -ec '
+            bun install --frozen-lockfile
+            bun nuxt prepare
+            bun run --if-present lint
+            bun run --if-present typecheck
+          '
+{%- endif %}

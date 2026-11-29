@@ -11,8 +11,6 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 
   # These two tools come from upstream release archives.
-  # A source build of beads_rust takes long and can fail on small machines, and okf-rs ships no flake.
-  # To undo, add the beads_rust flake input and build okf-rs with buildRustPackage.
   brAssets = {
     x86_64-linux = {
       name = "linux_musl_amd64";
@@ -99,6 +97,12 @@ in
 
   # https://devenv.sh/languages/
   # languages.rust.enable = true;
+{%- if 'web' in languages %}
+  languages.javascript = {
+    enable = true;
+    bun.enable = true;
+  };
+{%- endif %}
 
   # https://devenv.sh/processes/
   # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";

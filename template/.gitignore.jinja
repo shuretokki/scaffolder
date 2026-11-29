@@ -24,3 +24,7 @@ devenv.local.yaml
 
 {% include 'parts/gitignore/python.gitignore' -%}
 {%- endif %}
+{%- if 'web' in languages %}
+
+{% include 'parts/gitignore/web.gitignore' -%}
+{%- endif %}

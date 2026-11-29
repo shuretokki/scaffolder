@@ -1,2 +1,2 @@
 [files]
-extend-exclude = ["devenv.lock", "flake.lock"{% if tracker_tools %}, ".beads/"{% endif %}]
+extend-exclude = ["devenv.lock", "flake.lock"{% if tracker_tools %}, ".beads/"{% endif %}{% if 'web' in languages %}, "bun.lock", "node_modules/", ".nuxt/", ".output/"{% endif %}]

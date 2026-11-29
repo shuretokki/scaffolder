@@ -47,7 +47,7 @@ path = [
   "template/devenv.nix.jinja",
   "template/devenv.yaml",
   "template/.envrc",
-  "template/.yamllint.yaml",
+  "template/.yamllint.yaml.jinja",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
