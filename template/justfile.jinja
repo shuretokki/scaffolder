@@ -119,7 +119,7 @@ doctor:
     {{ require("zizmor") }} --version
     {{ require("pinact") }} --version
     {{ require("lychee") }} --version
-
+{% endraw %}{% if 'windows' in platforms %}{% raw %}
 # Patch mismatches only warn, because nixpkgs trails each release by days.
 # Compare each installed tool with its pin in mise.toml. Minor mismatches fail.
 [group("info")]
@@ -150,7 +150,7 @@ drift:
         fi
     done < mise.toml
     exit "$failed"
-
+{% endraw %}{% endif %}{% raw %}
 # Check that this justfile is formatted.
 [group("info")]
 fmt-check:
