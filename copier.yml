@@ -50,7 +50,7 @@ languages:
     help: Languages to prepare checks for. Nix, YAML, Markdown and Actions are always on.
     choices:
         Python: python
-        Web (Nuxt, bun): web
+        Nuxt (bun): nuxt
     default: []
 
 tracker_tools:
