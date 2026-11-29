@@ -30,7 +30,7 @@ Research on 2026-11-29 compared five candidates. Share figures come from a censu
 `AGENTS.md` wins on adoption and on reach. Older Claude Code versions need a one-line `CLAUDE.md` that holds `@AGENTS.md`. Personal `CLAUDE.local.md` files switch off the `AGENTS.md` fallback.
 
 ### Sections
-`AGENTS.md` is a pointer of about six lines: the project summary, a link to `.github/CONTRIBUTING.md`, and a note on `openspec/` and `.beads` with `tracker_tools`. Decided by the owner on 2026-11-29, so each rule appears once.
+`AGENTS.md` is a pointer of about six lines: the project summary, a link to `.github/CONTRIBUTING.md`, and a note on `openspec/` and `.beads` with `tracker_tools`. The owner decided this on 2026-11-29. Each rule now appears once.
 `.github/CONTRIBUTING.md` carries the rest, in a "Working on the project" section.
 
 1. Tools: `devenv shell` with Nix, the tools that `devenv.nix` lists without Nix, and `mise` when `windows` is on.
