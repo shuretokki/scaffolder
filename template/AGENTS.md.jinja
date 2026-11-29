@@ -45,18 +45,17 @@ Read `.github/CONTRIBUTING.md` before you change tools, recipes or checks.
 ## Tracker
 
 - `br` holds tasks and issues in `.beads`. Run `br ready` to find work and `br close` when a task is done.
-- `openspec` holds change specs in `openspec/`. Write a change before work that touches the template or the CI.
+- `openspec` holds change specs in `openspec/`. Write a change before work that alters tools, recipes or checks.
 - Run `just tracker validate <name>` on a change before you open its pull request.
 {%- endif %}
 {%- if languages %}
 
 ## Languages
-{%- if 'python' in languages %}
 
+{%- if 'python' in languages %}
 - Python: add packages through `devenv.nix`, and keep virtual environments out of git.
 {%- endif %}
 {%- if 'nuxt' in languages %}
-
 - Nuxt: `bun` runs the scripts. Add packages with `bun add <package>`.
 {%- endif %}
 {%- endif %}

@@ -1,0 +1,70 @@
+"""The rendered agent guide follows the answers and names only commands and files that exist."""
+
+import re
+
+import pytest
+
+FILE_TOKEN = re.compile(r"^(justfile|[\w./-]+\.(just|nix|toml|yml|md))$")
+RECIPE_LINE = re.compile(r"^([a-z][\w-]*)\b[^\n]*:\s*(?:[^=\n]*)$", re.M)
+
+COMBOS = [
+    (["linux"], [], False),
+    (["linux"], ["nuxt"], True),
+    (["linux", "windows"], [], False),
+    (["linux", "windows"], ["nuxt", "python"], True),
+]
+
+
+def render(copie, scratch_template, answers, platforms, languages, tracker):
+    """Render the scratch template and return the project folder."""
+    result = copie.copy(
+        extra_answers={**answers, "platforms": platforms, "languages": languages, "tracker_tools": tracker},
+        template_dir=scratch_template,
+    )
+    assert result.exit_code == 0, result.exception
+    return result.project_dir
+
+
+def recipes(path):
+    """Return the recipe names that a just file defines."""
+    return set(RECIPE_LINE.findall(path.read_text()))
+
+
+@pytest.mark.parametrize(("platforms", "languages", "tracker"), COMBOS)
+def test_guide_matches_the_render(copie, scratch_template, answers, platforms, languages, tracker):
+    """Each named recipe and file exists, and sections follow the answers."""
+    project = render(copie, scratch_template, answers, platforms, languages, tracker)
+    guide = (project / "AGENTS.md").read_text()
+    contributing = (project / ".github" / "CONTRIBUTING.md").read_text()
+
+    assert "just check" in guide
+    assert "type/short-topic" in guide
+    assert ("mise" in guide) is ("windows" in platforms)
+    assert ("## Tracker" in guide) is tracker
+    assert ("bun add" in guide) is ("nuxt" in languages)
+    assert ("### Windows" in contributing) is ("windows" in platforms)
+    assert ("### Nuxt" in contributing) is ("nuxt" in languages)
+    assert "\n\n\n" not in contributing
+
+    main = recipes(project / "justfile")
+    sub = recipes(project / "tracker.just") if tracker else set()
+    for command in re.findall(r"`just ([a-z][\w -]*?)(?: <\w+>)?`", guide):
+        words = command.split()
+        if words[0] == "tracker":
+            assert words[1] in sub, command
+        else:
+            assert words[0] in main, command
+
+    for token in re.findall(r"`([^`\s]+)`", guide):
+        if FILE_TOKEN.match(token) and token != ".copier-answers.yml":
+            assert (project / token).exists(), token
+
+
+@pytest.mark.parametrize(("platforms", "languages", "tracker"), COMBOS)
+def test_guide_stays_pushable(copie, scratch_template, answers, platforms, languages, tracker):
+    """The guide and the contributing file hold no local path and no local file name."""
+    project = render(copie, scratch_template, answers, platforms, languages, tracker)
+    for name in ("AGENTS.md", ".github/CONTRIBUTING.md"):
+        text = (project / name).read_text()
+        assert "/home/" not in text, name
+        assert ".local." not in text, name

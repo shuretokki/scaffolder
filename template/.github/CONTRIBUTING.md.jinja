@@ -51,11 +51,11 @@ Add each tool to the package list in `devenv.nix`{% if 'windows' in platforms %}
 Run `copier update` to pull template changes. Hand edits to generated files conflict like any other change, so resolve them in the diff.
 {%- if 'windows' in platforms %}
 
-{% include 'parts/contributing/windows.md' -%}
+{% filter trim %}{% include 'parts/contributing/windows.md' %}{% endfilter %}
 {%- endif %}
 {%- if 'nuxt' in languages %}
 
-{% include 'parts/contributing/nuxt.md' -%}
+{% filter trim %}{% include 'parts/contributing/nuxt.md' %}{% endfilter %}
 {%- endif %}
 
 ## Licence
