@@ -18,28 +18,28 @@ Research on 2026-11-29 compared `bd` and `br` from their READMEs and the `bd` re
 ## Decisions
 
 ### Gate first
-The change starts with research tasks. Implementation tasks stay blocked until the owner reads the result and agrees.
+Research tasks come first. Implementation tasks stay blocked until the owner reads the result and agrees.
 
 ### Install route
-Rule 16 needs pinned release archives with a checksum, never a source build.
-The route copies the current `br` derivation: a `fetchurl` per platform with its checksum, and a `mise` pin for Windows.
+Rule 16 requires pinned release archives with a checksum and forbids a source build.
+This route copies the current `br` derivation: a `fetchurl` per platform with its checksum, and a `mise` pin for Windows.
 
 ### Data route
 Export the existing issues to JSONL, run a `bd` import on a copy, and compare issue counts, dependencies and comments.
-The switch happens only if the comparison shows no loss.
+Switch only when the comparison shows no loss.
 
 ### Sync route
-`bd dolt push` stores data under `refs/dolt/data` in the git remote. The design must choose between that and a plain JSONL export committed to git.
-The template needs one rule that a contributor can follow without learning Dolt.
+`bd dolt push` stores data under `refs/dolt/data` in the git remote. This design must choose between that route and a plain JSONL export committed to git.
+Contributors need one rule they can follow without learning Dolt.
 
 ### Agent files
-`bd init` writes `AGENTS.md` and agent integrations. The template passes `--skip-agents`, so the guide from `add-agent-guide` stays the only agent file.
+`bd init` writes `AGENTS.md` and agent integrations. Passing `--skip-agents` keeps the guide from `add-agent-guide` as the only agent file.
 
 ## Risks / Trade-offs
 
-- Dolt adds a second storage format and a larger binary. The recipes and docs must hide it.
-- The upstream release history shows rolled-back releases. Pin one tested version and bump it by hand.
-- The switch touches every project that has `br` data. Only this repository and Musubi qualify today.
+- Dolt adds a second storage format and a larger binary. Recipes and docs must hide it.
+- Upstream rolled back releases before. Pin one tested version and bump it by hand.
+- Every project that has `br` data needs the switch. Only this repository and Musubi qualify today.
 
 ## Open Questions
 
