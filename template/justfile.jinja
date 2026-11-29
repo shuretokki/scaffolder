@@ -77,13 +77,20 @@ reuse:
 pin:
     {{ require("pinact") }} run
 
-# Delete devenv and direnv caches.
-[confirm("Delete .devenv and .direnv?")]
+{% endraw %}{% set lang_dirs = (['.venv', '.pytest_cache', '.ruff_cache'] if 'python' in languages else []) + (['.nuxt', '.output', 'node_modules'] if 'nuxt' in languages else []) %}{% set unix_dirs = ['.devenv', '.direnv'] + lang_dirs %}# Delete caches and build folders.
+[confirm("Delete {{ unix_dirs | join(' ') }}?")]
 [group("fixes")]
 [unix]
 clean:
-    rm -rf .devenv .direnv
-
+    rm -rf {{ unix_dirs | join(' ') }}
+{% if lang_dirs %}
+# Delete build folders.
+[confirm("Delete {{ lang_dirs | join(' ') }}?")]
+[group("fixes")]
+[windows]
+clean:
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue {{ lang_dirs | join(', ') }}
+{% endif %}{% raw %}
 # Any hook that it did not write stays untouched.
 # Install a pre-commit hook that runs the fast checks. Devenv installs its own hook.
 [group("fixes")]

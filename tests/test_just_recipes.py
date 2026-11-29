@@ -1,5 +1,8 @@
 """Every rendered project carries a justfile, and the mise recipe follows the Windows route."""
 
+import shutil
+import subprocess
+
 import pytest
 
 
@@ -43,3 +46,32 @@ def test_devenv_always_installs_just(copie, scratch_template, answers):
     devenv = (project / "devenv.nix").read_text()
     assert "pkgs.just" in devenv
     assert "scripts.check.exec" in devenv
+
+
+CLEAN_CASES = [
+    (["linux"], [], ".devenv .direnv", None),
+    (["linux", "windows"], [], ".devenv .direnv", None),
+    (["linux"], ["python"], ".devenv .direnv .venv .pytest_cache .ruff_cache", ".venv, .pytest_cache, .ruff_cache"),
+    (["linux", "windows"], ["nuxt"], ".devenv .direnv .nuxt .output node_modules", ".nuxt, .output, node_modules"),
+    (["linux", "windows"], ["python", "nuxt"],
+     ".devenv .direnv .venv .pytest_cache .ruff_cache .nuxt .output node_modules",
+     ".venv, .pytest_cache, .ruff_cache, .nuxt, .output, node_modules"),
+]
+
+
+@pytest.mark.parametrize(("platforms", "languages", "unix_dirs", "windows_dirs"), CLEAN_CASES)
+def test_clean_follows_platform_and_languages(copie, scratch_template, answers, platforms, languages, unix_dirs, windows_dirs):
+    """The unix clean names the devenv and language folders, and a windows clean exists only with a language."""
+    project = render(copie, scratch_template, answers, platforms=platforms, languages=languages)
+    justfile = (project / "justfile").read_text()
+    assert f"rm -rf {unix_dirs}" in justfile
+    assert f'[confirm("Delete {unix_dirs}?")]' in justfile
+    assert justfile.count("\nclean:") == (1 if windows_dirs is None else 2)
+    if windows_dirs:
+        assert f"Remove-Item -Recurse -Force -ErrorAction SilentlyContinue {windows_dirs}" in justfile
+    assert "\n\n\n" not in justfile
+    if shutil.which("just"):
+        run = subprocess.run(
+            ["just", "--unstable", "--fmt", "--check"], cwd=project, capture_output=True, text=True, check=False,
+        )
+        assert run.returncode == 0, run.stdout + run.stderr
