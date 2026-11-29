@@ -19,8 +19,8 @@ Markdown prose has the `docs-guard` hook, which only binds Claude Code.
 
 - **`rumdl` over `markdownlint-cli2`.** It is one native binary with a TOML config, 90 rules, and Windows and macOS archives. `markdownlint-cli2` needs Node.
   Alternative: `mdformat` formats but does not lint.
-- **Prebuilt archives, as for `br`.** Nixpkgs holds 0.3.2 while upstream releases 0.3.8 (checked 2026-11-28). Release archives with a checksum give one version everywhere.
-  Alternative: nixpkgs `rumdl`, which works but lags.
+- **Nixpkgs `rumdl`.** The owner chose this on 2026-11-29. Pins follow `flake.lock`, and Renovate refreshes them with the lock file. Version 0.3.3 sits in the devenv package set, and 0.3.2 sits in nixpkgs.
+  Alternative: release archives with a checksum, as for `br`. Those give the newest version but need hand-made hashes on each bump.
 - **Line length rule off.** Docs use one sentence per line. Paragraphs run long, which a length limit would flag.
 - **Rule set starts from the defaults.** Each disabled rule needs a reason in `.rumdl.toml`.
 
