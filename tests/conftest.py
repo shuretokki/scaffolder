@@ -16,7 +16,7 @@ ANSWERS = {
     "description": "A project that tests the update flows.",
     "conduct_contact": "conduct@example.org",
     "copyright_holder": "Test Owner",
-    "tracker_tools": False,
+    "management_tools": False,
 }
 
 GIT_ENV = {

@@ -143,9 +143,9 @@ jobs:
       - name: Install the commit hook
         run: just hooks
 {%- endraw %}
-{%- if tracker_tools %}{% raw %}
-      - name: Run the tracker recipes
-        run: just tracker::ready
+{%- if management_tools %}{% raw %}
+      - name: Run the management recipes
+        run: just management ready
 {%- endraw %}
 {%- endif %}
 {%- endif %}

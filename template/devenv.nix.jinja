@@ -5,7 +5,7 @@
   inputs,
   ...
 }:
-{%- if tracker_tools %}
+{%- if management_tools %}
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -91,7 +91,7 @@ in
     pkgs.gitleaks
     pkgs.lychee
     pkgs.just
-{%- if tracker_tools %}
+{%- if management_tools %}
     pkgs.openspec
     br
   ] ++ lib.optional (okfAssets ? ${system}) okf-rs;

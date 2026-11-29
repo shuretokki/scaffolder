@@ -1,36 +1,35 @@
-{% raw %}# Create the tracker folders in a fresh project.
-[group("tracker")]
+# Create management folders in a fresh project.
+[group("management")]
 init:
     br init
     openspec init --tools none
     okf-rs init --no-agent-files
 
 # List issues that are ready to start.
-[group("tracker")]
+[group("management")]
 [unix]
 ready:
     br ready
 
 # On Windows, br 0.7.6 overflows its stack while it creates its database.
 # List issues that are ready to start, from JSONL only.
-[group("tracker")]
+[group("management")]
 [windows]
 ready:
     br --no-db ready
 
 # Export issues to the JSONL file.
-[group("tracker")]
+[group("management")]
 sync:
     br sync --flush-only
 
 # Validate one change in strict mode.
 [arg("name", pattern="[a-z0-9-]+", help="Change name in kebab case")]
-[group("tracker")]
+[group("management")]
 validate name:
     openspec validate {{ name }} --strict
 
 # List open changes.
-[group("tracker")]
+[group("management")]
 changes:
     openspec list
-{% endraw %}
