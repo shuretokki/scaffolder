@@ -2,7 +2,7 @@
 
 ## Why
 
-A rendered project keeps many tool configs in its root. Each one adds clutter that readers must skip.
+Rendered projects keep many tool configs in the root. Each one adds clutter that readers must skip.
 
 ## What Changes
 
@@ -21,6 +21,6 @@ A rendered project keeps many tool configs in its root. Each one adds clutter th
 
 ## Impact
 
-- Existing projects: `copier update` adds the new files and leaves the old ones, so owners delete the old root files by hand.
-- The Windows job reads `.config/mise.toml`. Only CI shows whether `mise.lock` follows it.
+- Existing projects: `copier update` adds the new files and leaves the old ones. Owners delete those root files by hand.
+- Windows CI reads `.config/mise.toml`. Only CI shows whether `mise.lock` follows it.
 - This repository keeps its own root configs.
