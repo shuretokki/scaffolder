@@ -2,8 +2,8 @@
 
 ## Why
 
-The `languages` choice `web` suggests any web stack. It adds Nuxt and bun only. Names must match behavior before more web choices arrive, such as a plain Vue or an Astro stack.
-The owner raised this on 2026-11-29, one day after the choice shipped in PR #38.
+Value `web` in `languages` suggests any web stack. It adds Nuxt and bun only. Names must match behavior before more web choices arrive, such as a plain Vue or an Astro stack.
+Owner feedback on 2026-11-29 raised this one day after the choice shipped in PR #38.
 
 ## What Changes
 
@@ -26,5 +26,5 @@ The owner raised this on 2026-11-29, one day after the choice shipped in PR #38.
 
 - Files: `copier.yml`, two parts files, six template files and `tests/test_web_language.py`.
 - Projects rendered with `languages=[web]` hold an invalid answer after this change. Only Musubi used it, and Musubi has no commit yet. No migration is planned.
-- The job id `nuxt` replaces `web`. A project that listed `web` as a required check must list `nuxt` after its next update.
+- Job id `nuxt` replaces `web`. Projects that listed `web` as a required check must list `nuxt` after their next update.
 - Archived changes keep the old name, because the archive records history.
