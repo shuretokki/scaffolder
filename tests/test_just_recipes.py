@@ -21,6 +21,10 @@ def test_linux_only_has_justfile(copie, scratch_template, answers, tracker):
     assert "check:" in justfile
     assert (project / "tracker.just").exists() is tracker
     assert ("mod tracker" in justfile) is tracker
+    reuse = (project / "REUSE.toml").read_text()
+    assert '"justfile"' in reuse
+    assert ('"tracker.just"' in reuse) is tracker
+    assert '"mise.toml"' not in reuse
     assert not (project / "mise.toml").exists()
     assert "drift" not in justfile
     assert "mise.toml" not in justfile
