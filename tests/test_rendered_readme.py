@@ -24,7 +24,7 @@ def test_readme_follows_the_answers(copie, scratch_template, answers):
     assert answers["description"] in text
     assert f"© {answers['copyright_holder']}" in text
     assert "Open an issue to ask a question." in text
-    for section in ("## Install", "## Usage", "## Contributing", "## License"):
+    for section in ("## Table of Contents", "## Install", "## Usage", "## Contributing", "## License"):
         assert section in text, section
 
 

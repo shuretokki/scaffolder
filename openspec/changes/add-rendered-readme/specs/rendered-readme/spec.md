@@ -5,7 +5,7 @@ Rendered projects SHALL contain a `README.md` in the standard-readme section ord
 
 #### Scenario: Fresh render
 - **WHEN** a project renders with any answers.
-- **THEN** the root holds `README.md` with the title, the short description, Install, Usage, Contributing and License sections.
+- **THEN** the root holds `README.md` with the title, the short description, Table of Contents, Install, Usage, Contributing and License sections.
 - **AND** the title equals `project_name` and the short description equals `description`.
 
 ### Requirement: Updates keep the README
