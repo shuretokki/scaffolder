@@ -7,18 +7,18 @@ _answers_file: .copier-answers.yml
 # Copier 9.17 reads one pattern per entry. Each file therefore gets its own line.
 _exclude:
     - "{% if 'windows' not in platforms %}/mise.toml{% endif %}"
-    - "{% if not tracker_tools %}/tracker.just{% endif %}"
+    - "{% if not management_tools %}/management.just{% endif %}"
     - "{% if not renovate %}/renovate.json{% endif %}"
     - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
 
 _tasks:
     - command: devenv shell -- reuse download --all
     - command: devenv shell -- br init
-      when: "{{ tracker_tools and _copier_operation == 'copy' }}"
+      when: "{{ management_tools and _copier_operation == 'copy' }}"
     - command: devenv shell -- openspec init --tools none
-      when: "{{ tracker_tools and _copier_operation == 'copy' }}"
+      when: "{{ management_tools and _copier_operation == 'copy' }}"
     - command: devenv shell -- okf-rs init --no-agent-files
-      when: "{{ tracker_tools and _copier_operation == 'copy' }}"
+      when: "{{ management_tools and _copier_operation == 'copy' }}"
 
 project_name:
     type: str
@@ -54,7 +54,7 @@ languages:
         Nuxt (bun): nuxt
     default: []
 
-tracker_tools:
+management_tools:
     type: bool
     help: Add openspec (change specs), br (issue tracker) and okf-rs (code knowledge base) to the project.
     default: true

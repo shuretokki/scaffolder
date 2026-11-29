@@ -6,6 +6,7 @@ ALLOWED = {
     ".copier-answers.yml",
     ".gitattributes",
     ".gitignore",
+    "justfile",
     "AGENTS.md",
     ".github/CONTRIBUTING.md",
 }

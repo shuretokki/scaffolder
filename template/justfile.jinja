@@ -11,9 +11,9 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 [windows]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
-{% endraw %}{% if tracker_tools %}
-[group("tracker")]
-mod tracker
+{% endraw %}{% if management_tools %}
+[group("management")]
+mod management
 {% endif %}{% raw %}
 root := justfile_directory()
 system := os() + "/" + arch()

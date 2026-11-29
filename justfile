@@ -11,8 +11,8 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 [windows]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 
-[group("tracker")]
-mod tracker
+[group("management")]
+mod management
 
 root := justfile_directory()
 system := os() + "/" + arch()

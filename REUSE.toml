@@ -45,7 +45,7 @@ path = [
   "knope.toml",
   "mise.toml",
   "justfile",
-  "tracker.just",
+  "management.just",
   ".github/workflows/**",
   "flake.nix",
   "template/flake.nix.jinja",
@@ -59,7 +59,7 @@ path = [
   "template/renovate.json",
   "template/mise.toml.jinja",
   "template/justfile.jinja",
-  "template/tracker.just.jinja",
+  "template/management.just.jinja",
   "template/AGENTS.md.jinja",
   "parts/contributing/**",
 ]

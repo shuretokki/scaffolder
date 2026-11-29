@@ -16,17 +16,17 @@ def render(copie, scratch_template, answers, **extra):
     return result.project_dir
 
 
-@pytest.mark.parametrize("tracker", [False, True])
-def test_linux_only_has_justfile(copie, scratch_template, answers, tracker):
-    """A Linux-only project holds justfile, and tracker.just only with the tracker."""
-    project = render(copie, scratch_template, answers, platforms=["linux"], tracker_tools=tracker)
+@pytest.mark.parametrize("management", [False, True])
+def test_linux_only_has_justfile(copie, scratch_template, answers, management):
+    """A Linux-only project holds justfile, and management.just only with the management tools."""
+    project = render(copie, scratch_template, answers, platforms=["linux"], management_tools=management)
     justfile = (project / "justfile").read_text()
     assert "check:" in justfile
-    assert (project / "tracker.just").exists() is tracker
-    assert ("mod tracker" in justfile) is tracker
+    assert (project / "management.just").exists() is management
+    assert ("mod management" in justfile) is management
     reuse = (project / "REUSE.toml").read_text()
     assert '"justfile"' in reuse
-    assert ('"tracker.just"' in reuse) is tracker
+    assert ('"management.just"' in reuse) is management
     assert '"mise.toml"' not in reuse
     assert not (project / "mise.toml").exists()
     assert "drift" not in justfile

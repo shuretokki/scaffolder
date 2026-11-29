@@ -118,5 +118,5 @@ jobs:
         run: just check
       - name: Install the commit hook
         run: just hooks
-      - name: Run the tracker recipes
-        run: just tracker::ready
+      - name: Run the management recipes
+        run: just management ready
