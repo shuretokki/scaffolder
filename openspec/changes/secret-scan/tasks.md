@@ -1,13 +1,13 @@
 ## 1. Prepare
 
-- [ ] 1.1 Check the devenv git-hooks option for `gitleaks`, and read the release assets and license.
-- [ ] 1.2 Run `gitleaks` on this repository and list the findings.
+- [x] 1.1 Check the devenv git-hooks option for `gitleaks`, and read the release assets and license. Result: devenv ships a `gitleaks` hook that scans staged changes. nixpkgs holds 8.30.1 under the MIT license.
+- [x] 1.2 Run `gitleaks` on this repository and list the findings. Result: 166 commits scanned, no leaks found.
 
 ## 2. Add the scan to this repository
 
-- [ ] 2.1 Add `gitleaks` to `devenv.nix` with a staged-changes git hook.
-- [ ] 2.2 Add `.gitleaks.toml` with a reason for each allowlist entry.
-- [ ] 2.3 Add a `gitleaks` job to the root checks workflow, then run `zizmor` and `pinact`.
+- [x] 2.1 Add `gitleaks` to `devenv.nix` with a staged-changes git hook.
+- [x] 2.2 Add `.gitleaks.toml` with a reason for each allowlist entry.
+- [x] 2.3 Add a `gitleaks` job to the root checks workflow, then run `zizmor` and `pinact`.
 
 ## 3. Add the scan to the template
 

@@ -39,6 +39,7 @@ path = [
   "okf.toml",
   ".yamllint.yaml",
   ".rumdl.toml",
+  ".gitleaks.toml",
   "renovate.json",
   "knope.toml",
   ".github/workflows/**",
@@ -50,6 +51,7 @@ path = [
   "template/.envrc",
   "template/.yamllint.yaml.jinja",
   "template/.rumdl.toml.jinja",
+  "template/.gitleaks.toml",
   "template/{% if renovate %}renovate.json{% endif %}.jinja",
 ]
 precedence = "aggregate"
