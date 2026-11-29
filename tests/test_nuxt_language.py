@@ -11,6 +11,7 @@ NUXT_FILES = {
     ".yamllint.yaml",
     "devenv.nix",
     "AGENTS.md",
+    "justfile",
     ".github/CONTRIBUTING.md",
 }
 
