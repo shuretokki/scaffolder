@@ -5,7 +5,7 @@ This repository README already follows the upstream standard-readme template. Re
 
 ## What Changes
 
-- Add `template/README.md.jinja`, copied from the upstream standard-readme minimal template and filled from the answers.
+- Add `template/README.md.jinja`, copied from the upstream standard-readme minimal template with three values filled from the answers.
 - Render the file once. Copier keeps an existing README on update through `_skip_if_exists`.
 - Annotate `README.md` in `template/REUSE.toml.jinja`.
 - Add tests that check the render, the lint result and the update behaviour.

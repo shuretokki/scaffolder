@@ -11,6 +11,9 @@ _exclude:
     - "{% if not renovate %}/renovate.json{% endif %}"
     - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
 
+_skip_if_exists:
+    - README.md
+
 _tasks:
     - command: devenv shell -- reuse download --all
     - command: devenv shell -- br init
@@ -27,7 +30,8 @@ project_name:
 
 description:
     type: str
-    help: One sentence that says what the project does.
+    help: One sentence that says what the project does. Use 120 characters or fewer.
+    validator: "{% if description.strip() | length > 120 %}Use 120 characters or fewer.{% endif %}"
 
 conduct_contact:
     type: str
