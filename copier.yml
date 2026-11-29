@@ -6,10 +6,10 @@ _answers_file: .copier-answers.yml
 # An empty result excludes nothing.
 # Copier 9.17 reads one pattern per entry. Each file therefore gets its own line.
 _exclude:
-    - "{% if 'windows' not in platforms %}/mise.toml{% endif %}"
+    - "{% if 'windows' not in platforms %}/.config/mise.toml{% endif %}"
     - "{% if not management_tools %}/management.just{% endif %}"
     - "{% if not agent_setup %}/agents.just{% endif %}"
-    - "{% if not renovate %}/renovate.json{% endif %}"
+    - "{% if not renovate %}/.github/renovate.json{% endif %}"
     - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
     - "{% if not release %}/knope.toml{% endif %}"
     - "{% if not release %}/version.txt{% endif %}"

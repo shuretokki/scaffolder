@@ -12,7 +12,7 @@ ALLOWED = {
     "AGENTS.md",
     ".github/CONTRIBUTING.md",
     "justfile",
-    "mise.toml",
+    ".config/mise.toml",
 }
 
 

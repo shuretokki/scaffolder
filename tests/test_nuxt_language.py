@@ -7,8 +7,8 @@ NUXT_FILES = {
     ".gitattributes",
     ".gitignore",
     ".github/workflows/checks.yml",
-    ".typos.toml",
-    ".yamllint.yaml",
+    ".config/typos.toml",
+    ".config/yamllint.yaml",
     "devenv.nix",
     "AGENTS.md",
     "justfile",
@@ -33,8 +33,8 @@ def test_render_with_nuxt(copie, scratch_template, answers):
     assert "bun.enable = true" in (project / "devenv.nix").read_text()
     assert "node_modules/" in (project / ".gitignore").read_text()
     assert "*.vue" in (project / ".gitattributes").read_text()
-    assert ".nuxt/" in (project / ".typos.toml").read_text()
-    assert ".nuxt/" in (project / ".yamllint.yaml").read_text()
+    assert ".nuxt/" in (project / ".config/typos.toml").read_text()
+    assert ".nuxt/" in (project / ".config/yamllint.yaml").read_text()
     workflow = (project / ".github/workflows/checks.yml").read_text()
     assert "  nuxt:" in workflow
     assert "--exclude-path node_modules" in workflow
