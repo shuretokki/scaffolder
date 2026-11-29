@@ -14,7 +14,6 @@ set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 [group("tracker")]
 mod tracker
 {% endif %}{% raw %}
-# Constants and tools
 root := justfile_directory()
 system := os() + "/" + arch()
 in_ci := env("CI", "false")
@@ -93,23 +92,19 @@ clean:
 clean:
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue .devenv, .direnv
 
-# Install a pre-commit hook that runs the fast checks. Devenv installs its own hook.
 # The recipe keeps any hook that it did not write.
+# Install a pre-commit hook that runs the fast checks. Devenv installs its own hook.
 [group("fixes")]
 [unix]
 hooks:
     hook="$(git rev-parse --git-path hooks/pre-commit)"; if [ -e "$hook" ] && ! grep -q "written by just hooks" "$hook"; then echo "$hook exists and was not written by just hooks."; exit 1; fi; printf '#!/bin/sh\n# written by just hooks\nexec just lint actionlint\n' > "$hook"; chmod +x "$hook"
 
-# Install a pre-commit hook that runs the fast checks.
 # The recipe keeps any hook that it did not write.
+# Install a pre-commit hook that runs the fast checks.
 [group("fixes")]
 [windows]
 hooks:
     $hook = git rev-parse --git-path hooks/pre-commit; if ((Test-Path $hook) -and -not (Select-String -Quiet 'written by just hooks' $hook)) { Write-Error "$hook exists and was not written by just hooks."; exit 1 }; Set-Content -NoNewline -Encoding ascii $hook "#!/bin/sh`n# written by just hooks`nexec just lint actionlint`n"
-
-# ----------------------------------------------------------------------------
-# Information
-# ----------------------------------------------------------------------------
 
 # Print the platform, the project root and the version of each tool.
 [group("info")]
@@ -125,8 +120,8 @@ doctor:
     {{ require("pinact") }} --version
     {{ require("lychee") }} --version
 
-# Compare each installed tool with its pin in mise.toml. Minor mismatches fail.
 # Patch mismatches only warn, because nixpkgs trails each release by days.
+# Compare each installed tool with its pin in mise.toml. Minor mismatches fail.
 [group("info")]
 [script("bash")]
 [unix]

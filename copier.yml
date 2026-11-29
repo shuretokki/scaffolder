@@ -9,6 +9,8 @@ _exclude:
     - "{% if 'windows' not in platforms %}/mise.toml{% endif %}"
     - "{% if 'windows' not in platforms %}/justfile{% endif %}"
     - "{% if 'windows' not in platforms or not tracker_tools %}/tracker.just{% endif %}"
+    - "{% if not renovate %}/renovate.json{% endif %}"
+    - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
 
 _tasks:
     - command: devenv shell -- reuse download --all

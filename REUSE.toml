@@ -56,7 +56,7 @@ path = [
   "template/.yamllint.yaml.jinja",
   "template/.rumdl.toml.jinja",
   "template/.gitleaks.toml",
-  "template/{% if renovate %}renovate.json{% endif %}.jinja",
+  "template/renovate.json",
   "template/mise.toml.jinja",
   "template/justfile.jinja",
   "template/tracker.just.jinja",
