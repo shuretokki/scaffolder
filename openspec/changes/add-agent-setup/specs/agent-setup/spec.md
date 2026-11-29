@@ -5,7 +5,7 @@ Rendered projects SHALL contain the agent setup files only when `agent_setup` is
 
 #### Scenario: Answer on
 - **WHEN** a project renders with `agent_setup` on.
-- **THEN** the root holds `agents.toml` and `agents.just`.
+- **THEN** the root holds `agents.just`, and the copy task writes `agents.toml`.
 - **AND** `devenv.nix` installs `dotagents`.
 
 #### Scenario: Answer off

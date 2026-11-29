@@ -91,6 +91,9 @@ in
     pkgs.gitleaks
     pkgs.lychee
     pkgs.just
+{%- if agent_setup %}
+    pkgs.dotagents
+{%- endif %}
 {%- if management_tools %}
     pkgs.openspec
     br

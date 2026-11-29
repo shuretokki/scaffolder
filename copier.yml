@@ -8,6 +8,7 @@ _answers_file: .copier-answers.yml
 _exclude:
     - "{% if 'windows' not in platforms %}/mise.toml{% endif %}"
     - "{% if not management_tools %}/management.just{% endif %}"
+    - "{% if not agent_setup %}/agents.just{% endif %}"
     - "{% if not renovate %}/renovate.json{% endif %}"
     - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
 
@@ -22,6 +23,8 @@ _tasks:
       when: "{{ management_tools and _copier_operation == 'copy' }}"
     - command: devenv shell -- okf-rs init --no-agent-files
       when: "{{ management_tools and _copier_operation == 'copy' }}"
+    - command: devenv shell -- dotagents --project init --agents claude
+      when: "{{ agent_setup and _copier_operation == 'copy' }}"
 
 project_name:
     type: str
@@ -62,6 +65,11 @@ management_tools:
     type: bool
     help: Add openspec (change specs), br (issue tracker) and okf-rs (code knowledge base) to the project.
     default: true
+
+agent_setup:
+    type: bool
+    help: Add dotagents and a just module that shares agent skills and MCP servers through agents.toml.
+    default: false
 
 renovate:
     type: bool

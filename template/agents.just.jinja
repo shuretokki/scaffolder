@@ -1,0 +1,38 @@
+{% raw %}# Install the skills and MCP servers that agents.toml lists.
+[group("agents")]
+install:
+    dotagents --project install
+
+# Show the declared skills and MCP servers.
+[group("agents")]
+list:
+    dotagents --project list
+    dotagents --project mcp list
+
+# Add skills from a source, for example `just agents skill owner/repo name`.
+[arg("source", help="GitHub owner/repo, a git URL or a path:./dir")]
+[group("agents")]
+skill source *names:
+    dotagents --project add {{ source }} {{ names }}
+
+# Add an MCP server by URL.
+[arg("name", pattern="[A-Za-z0-9_-]+", help="Server name")]
+[group("agents")]
+mcp name url:
+    dotagents --project mcp add {{ name }} --url {{ url }}
+
+# Remove an MCP server from agents.toml. Edit .mcp.json by hand, because dotagents keeps old entries there.
+[group("agents")]
+mcp-remove name:
+    dotagents --project mcp remove {{ name }}
+
+# Remove a skill, a plugin or every dependency from a source.
+[group("agents")]
+remove name:
+    dotagents --project remove {{ name }} -y
+
+# Check the agent setup and repair what it can.
+[group("agents")]
+doctor:
+    dotagents --project doctor --fix
+{%- endraw %}

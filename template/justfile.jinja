@@ -14,6 +14,9 @@ set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 {% endraw %}{% if management_tools %}
 [group("management")]
 mod management
+{% endif %}{% if agent_setup %}
+[group("agents")]
+mod agents
 {% endif %}{% raw %}
 root := justfile_directory()
 system := os() + "/" + arch()
