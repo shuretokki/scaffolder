@@ -16,6 +16,15 @@ SPDX-FileCopyrightText = "2026 Organization for Ethical Source"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 [[annotations]]
+path = ["template/README.md.jinja"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "2017-2025 Richard Littauer",
+  "2026 Tri Rianto Utomo",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
 path = ["template/.gitattributes.jinja", "parts/gitattributes/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [

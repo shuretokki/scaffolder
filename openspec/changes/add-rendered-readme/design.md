@@ -19,13 +19,9 @@ Rendered projects have different needs. They are new, they hold no API and they 
 Copy `example-readmes/minimal-readme.md` from the upstream repository. It holds the title, the short description, Install, Usage, Contributing and License.
 Standard-readme requires only those sections for a small project.
 
-### Filled sections
-- Title: `project_name`.
-- Short description: `description`.
-- Install: the `devenv shell` route, and the `mise` route when `windows` is in `platforms`.
-- Usage: `just --list` and `just check`.
-- Contributing: a link to `.github/CONTRIBUTING.md` and `.github/CODE_OF_CONDUCT.md`.
-- License: the Apache-2.0 identifier and `copyright_holder`, with a link to `REUSE.toml`.
+### Filled values
+Keep the upstream text. Fill only three values: the title from `project_name`, the short description from `description` and the licence line from `copyright_holder`.
+Give the two empty code fences the `sh` language, because the rendered lint rejects a fence without one.
 
 ### Keep on update
 Add `README.md` to `_skip_if_exists` in `copier.yml`. Copier renders the file when it is absent and leaves it alone afterwards.
