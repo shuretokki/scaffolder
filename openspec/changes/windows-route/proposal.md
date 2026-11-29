@@ -11,7 +11,7 @@ Contributors on Windows have no way to install the check tools, run the checks o
 - Add a Windows job to `checks.yml` that installs the tools from `mise.toml` and runs `just check`.
 - Render the Windows files only when `windows` is in `platforms`.
 - Add a README section that names WSL2 with devenv as the first choice on Windows and the `mise` route as the native one.
-- Add a `prek` hook file so the same checks run before each commit without Nix.
+- Add a `just hooks` recipe so the same fast checks run before each commit without Nix.
 
 ## Capabilities
 
@@ -23,7 +23,7 @@ Contributors on Windows have no way to install the check tools, run the checks o
 
 ## Impact
 
-- New files at the root and in `template/`: `mise.toml`, `justfile` and `.pre-commit-config.yaml`.
+- New files at the root and in `template/`: `mise.toml` and `justfile`.
 - `template/.github/workflows/checks.yml.jinja` gains one conditional job.
 - `copier.yml` gains no question, because `platforms` already exists.
 - Group 4 of `roadmap` (the README) documents both routes.

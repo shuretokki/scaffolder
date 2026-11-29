@@ -8,6 +8,11 @@ devenv.local.yaml
 
 # pre-commit
 .pre-commit-config.yaml
+{%- if 'windows' in platforms %}
+
+# mise
+mise.local.toml
+{%- endif %}
 {%- if 'linux' in platforms %}
 
 {% include 'parts/gitignore/linux.gitignore' -%}

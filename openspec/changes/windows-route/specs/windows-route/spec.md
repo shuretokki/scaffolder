@@ -32,6 +32,25 @@ Each recipe in the `justfile` SHALL run in PowerShell and in a POSIX shell.
 - **WHEN** a contributor runs `just check` on Linux, macOS or Windows.
 - **THEN** the same tools run in the same order.
 
+### Requirement: Justfile uses the native features
+Rendered `justfile` files SHALL use groups, docs, aliases, OS attributes, native tool checks, confirmation on destructive recipes, and a module for tracker recipes.
+
+#### Scenario: List the recipes
+- **WHEN** a contributor runs `just` with no arguments.
+- **THEN** the output lists recipes by group, each with a doc line.
+
+#### Scenario: Missing tool
+- **WHEN** a recipe needs a tool that is not on `PATH`.
+- **THEN** `just` stops with a message that names the tool and the install route.
+
+#### Scenario: Destructive recipe
+- **WHEN** a contributor runs a recipe that deletes files.
+- **THEN** `just` asks for confirmation first.
+
+#### Scenario: Tracker module off
+- **WHEN** `tracker_tools` is false.
+- **THEN** the rendered project has no tracker module and no recipe that calls `br`, `openspec` or `okf-rs`.
+
 ### Requirement: CI proves the route
 CI SHALL run `just check` on `windows-latest`, with each action pinned to a full SHA and `permissions` granted per job.
 

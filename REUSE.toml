@@ -40,8 +40,12 @@ path = [
   ".yamllint.yaml",
   ".rumdl.toml",
   ".gitleaks.toml",
+  ".gitattributes",
   "renovate.json",
   "knope.toml",
+  "mise.toml",
+  "justfile",
+  "tracker.just",
   ".github/workflows/**",
   "flake.nix",
   "template/flake.nix.jinja",
@@ -53,6 +57,9 @@ path = [
   "template/.rumdl.toml.jinja",
   "template/.gitleaks.toml",
   "template/{% if renovate %}renovate.json{% endif %}.jinja",
+  "template/mise.toml.jinja",
+  "template/justfile.jinja",
+  "template/tracker.just.jinja",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
@@ -99,6 +106,8 @@ path = [
   "devenv.lock",
   "flake.lock",
   "version.txt",
+  "mise.lock",
+  ".mise/locks/**",
   "CHANGELOG.md",
   ".changeset/**",
 ]

@@ -89,6 +89,9 @@ in
     pkgs.rumdl
     pkgs.gitleaks
     pkgs.lychee
+{%- if 'windows' in platforms %}
+    pkgs.just
+{%- endif %}
 {%- if tracker_tools %}
     pkgs.openspec
     br
@@ -116,6 +119,14 @@ in
   scripts.hello.exec = ''
     echo hello from $GREET
   '';
+{%- if 'windows' in platforms %}
+  scripts.check.exec = ''
+    just check "$@"
+  '';
+  scripts.lint.exec = ''
+    just lint "$@"
+  '';
+{%- endif %}
 
   # https://devenv.sh/basics/
   enterShell = ''
