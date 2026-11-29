@@ -1,6 +1,6 @@
 ## 1. Choose the format
 
-- [ ] 1.1 Research the guide file names that agents read today, and compare at least three on adoption and upkeep.
+- [x] 1.1 Research the guide file names that agents read today, and compare at least three on adoption and upkeep. Result: see the file name section of the design.
 - [ ] 1.2 Record the choice in `design.md` and close the open questions with the owner.
 
 ## 2. Write the template
