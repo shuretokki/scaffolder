@@ -42,7 +42,7 @@ Research on 2026-11-29 compared five candidates. Share figures come from a censu
 ### Where static rules live
 Agents read a file only when they open it. Each rule therefore sits where its reader looks.
 - **`AGENTS.md` holds a routing table.** Each line maps a task to its file. Adding a recipe points to `justfile`. Adding a package points to `devenv.nix`, and to `mise.toml` when `windows` is on. Agents that must pick the file first need this before they open anything.
-- **Agents load `AGENTS.md` on their own.** They open `CONTRIBUTING.md` only when a line in `AGENTS.md` sends them there. The table holds each rule in one line and ends with a link to the long file.
+- **Agents load `AGENTS.md` on their own.** They open `CONTRIBUTING.md` only when a line in `AGENTS.md` sends them there. Each table line holds one rule, and the table ends with a link to the long file.
 - **Comments in generated files hold the detail.** `devenv.nix`, `justfile` and `mise.toml` say how to extend themselves. Agents that edit the file read them at the moment they matter.
 - **`CONTRIBUTING.md` holds the shared prose.** It covers adding a recipe, adding a dependency per route, the cross-platform rules and the branch workflow. Humans and agents read it, and GitHub links it on pull requests.
 - **Parts files fill per-answer blocks.** Files such as `parts/contributing/windows.md` and `parts/contributing/nuxt.md` are included by one Jinja line, as `parts/gitignore/*` is.
@@ -73,9 +73,9 @@ Edits made by hand conflict like any other template file, and the README says so
 
 ## Open Questions
 
-- The `justfile` renders only when `windows` is on today. Recipes belong in `just` for every project, so a separate change must render it for all answers. This change assumes that change merges first.
+- Today `justfile` renders only when `windows` is on. Recipes belong in `just` for every project. A separate change must render it for all answers, and this change assumes that one merges first.
 
 ## Resolved Questions
 
-- Pointer file: none. Recent Claude Code reads `AGENTS.md` when no `CLAUDE.md` exists. The owner decided this on 2026-11-29.
-- Scope: project facts only. Docs and comment style rules stay in each contributor's own config. The owner decided this on 2026-11-29.
+- Pointer file: none. Recent Claude Code reads `AGENTS.md` when no `CLAUDE.md` exists. Decided by the owner on 2026-11-29.
+- Scope: project facts only. Docs and comment style rules stay in each contributor's own config. Decided by the owner on 2026-11-29.
