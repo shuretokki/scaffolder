@@ -13,10 +13,10 @@
 
 ## 3. Ship it in the template
 
-- [ ] 3.1 Move the shared files into `parts/` and add the `renovate` question to `copier.yml`.
-- [ ] 3.2 Render with both answers and confirm the files appear and disappear.
-- [ ] 3.3 Extend the update tests so a project without the question still updates.
-- [ ] 3.4 Check whether the `nix` manager updates `flake.lock` and `devenv.lock`, and record the result.
+- [x] 3.1 Move the shared files into `parts/` and add the `renovate` question to `copier.yml`.
+- [x] 3.2 Render with both answers and confirm the files appear and disappear.
+- [x] 3.3 Extend the update tests so a project without the question still updates.
+- [x] 3.4 Check whether the `nix` manager updates `flake.lock` and `devenv.lock`, and record the result. Result: the manager updates `flake.lock` only. Support for `devenv.lock` is an open Renovate request. Updates of `devenv.lock` stay manual until then.
 
 ## 4. Close out
 

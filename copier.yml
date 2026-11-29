@@ -50,6 +50,11 @@ tracker_tools:
     help: Add openspec (change specs), br (issue tracker) and okf-rs (code knowledge base) to the project.
     default: true
 
+renovate:
+    type: bool
+    help: Add Renovate with a config and a weekly workflow. Needs a GitHub App with APP_CLIENT_ID and APP_PRIVATE_KEY.
+    default: false
+
 copyright_holder:
     type: str
     help: Name for the copyright line in REUSE.toml.
