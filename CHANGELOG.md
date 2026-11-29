@@ -3,6 +3,16 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.0.5 (2026-11-29)
+
+### Features
+
+- add a recipe that writes the openspec skills (#83)
+
+### Fixes
+
+- skip installed agent skills in the yaml and spelling checks (#81)
+
 ## 0.0.4 (2026-11-29)
 
 ### Features
