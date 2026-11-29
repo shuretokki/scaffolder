@@ -27,6 +27,8 @@ def test_linux_only_has_justfile(copie, scratch_template, answers, management):
     reuse = (project / "REUSE.toml").read_text()
     assert '"justfile"' in reuse
     assert ('"management.just"' in reuse) is management
+    if management:
+        assert 'skills tools="agents,claude":' in (project / "management.just").read_text()
     assert '".config/mise.toml"' not in reuse
     assert not (project / ".config/mise.toml").exists()
     assert "drift" not in justfile
