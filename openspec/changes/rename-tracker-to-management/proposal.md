@@ -1,7 +1,7 @@
 ## Why
 
 Name `tracker` describes `br` only. Answer `tracker_tools` also switches on `openspec` and `okf-rs`, which hold specs and a code knowledge base.
-Only Musubi uses this answer today, so the rename costs least now. Owner request of 2026-11-29: use `management`.
+Only Musubi uses this answer today. Renaming costs least now. Owner request of 2026-11-29: use `management`.
 
 ## What Changes
 

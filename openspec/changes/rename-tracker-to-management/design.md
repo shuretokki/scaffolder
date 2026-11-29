@@ -35,7 +35,7 @@ Rename in one commit per layer: `copier.yml` and templates first, then tests, th
 ## Risks / Trade-offs
 
 - Any missed `tracker` in a conditional leaves a section out of a render. Tests render both answer values and scan for the old word.
-- Projects that skip the answer reset keep tools they turned off. The impact section names this.
+- Projects that skip the answer reset keep tools they turned off. Impact lists this.
 
 ## Open Questions
 
