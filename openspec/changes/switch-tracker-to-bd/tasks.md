@@ -18,6 +18,10 @@
 
 - [x] 3b.1 Pin `mise.toml` and `mise.toml.jinja` to the version of `pkgs.beads`, and refresh `mise.lock`.
 
+## 3c. Rebuild the database after a clone
+
+- [x] 3c.1 Add a `bootstrap` management recipe that runs `bd bootstrap --yes`, and name it in the contributing guide.
+
 ## 4. Check the work
 
 - [x] 4.1 Run the render tests, `reuse lint`, `typos`, `yamllint` and `rumdl`.

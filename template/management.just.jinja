@@ -6,6 +6,11 @@ init:
     openspec init --tools none
     okf-rs init --no-agent-files
 
+[doc("Rebuild the issue database from .beads/issues.jsonl after a clone.")]
+[group("management")]
+bootstrap:
+    bd bootstrap --yes
+
 # List issues that are ready to start.
 [group("management")]
 ready:
