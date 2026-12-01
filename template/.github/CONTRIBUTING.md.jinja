@@ -77,7 +77,8 @@ Windows contributors install the tools with `mise install`. Pins live in `.confi
 
 ### Management
 
-- `br` holds tasks and issues in `.beads`. Run `br ready` to find work and `br close` when a task is done.
+- `bd` holds tasks and issues in `.beads`. Run `bd ready` to find work and `bd close` when a task is done.
+- On a fresh clone, run `just management bootstrap` once. It rebuilds the issue database from `.beads/issues.jsonl`.
 - `openspec` holds change specs in `openspec/`. Write a change before work that alters tools, recipes or checks.
 - Run `just management validate <name>` on a change before you open its pull request.
 {%- endif %}

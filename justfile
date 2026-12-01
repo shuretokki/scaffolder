@@ -118,7 +118,7 @@ doctor:
 [unix]
 drift:
     set -euo pipefail
-    declare -A command_of=([beads_rust]=br)
+    declare -A command_of=([beads]=bd)
     pattern='^"([^"]+)" = "([^"]+)"'
     failed=0
     while IFS= read -r line; do

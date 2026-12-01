@@ -10,7 +10,7 @@ Owner rule 8 names release-please as the default release tool. Release-please di
 **Goals:**
 - Open a release pull request after each push to `main`.
 - Create the tag and the GitHub release when it merges.
-- Carry `br` ids through optional change files.
+- Carry `bd` ids through optional change files.
 
 **Non-Goals:**
 - Publishing to a package registry.

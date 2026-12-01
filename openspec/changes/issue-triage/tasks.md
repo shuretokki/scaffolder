@@ -13,7 +13,7 @@
 
 - [ ] 3.1 Add the read-only `gh issue list --label accepted` call to `tracker-start.py` in the `.claude` repository.
 - [ ] 3.2 Compare the numbers with `external_ref` in `.beads/issues.jsonl` and list the unmapped ones.
-- [ ] 3.3 Test with a scratch repository that has an accepted issue and no `br` issue.
+- [ ] 3.3 Test with a scratch repository that has an accepted issue and no `bd` issue.
 
 ## 4. Keep automation out
 

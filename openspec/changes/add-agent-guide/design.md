@@ -36,7 +36,7 @@ Research on 2026-11-29 compared five candidates. Share figures come from a censu
 1. Tools: `devenv shell` with Nix, the tools that `devenv.nix` lists without Nix, and `mise` when `windows` is on.
 2. Commands: `check`, `lint`, the tracker recipes, and the update command.
 3. Where to edit: a table that maps each task to its file.
-4. Tracker: `br` for tasks and `openspec` for changes, only with `tracker_tools`.
+4. Tracker: `bd` for tasks and `openspec` for changes, only with `tracker_tools`.
 5. Per-answer blocks for `windows` and `nuxt`, from the parts files.
 6. Branch names, Conventional Commits and review rules sit in the existing sections.
 

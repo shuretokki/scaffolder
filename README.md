@@ -61,7 +61,7 @@ Copier will asks some questions:
 | `conduct_contact`  | Address or link for conduct reports. It must receive mail                                     |
 | `platforms`        | `linux`, `macos` and `windows`. Default: `linux`                                              |
 | `languages`        | `python` or `nuxt` (bun). Default: none                                                       |
-| `management_tools` | Adds `openspec`, `br` and `okf-rs`. Default: on                                               |
+| `management_tools` | Adds `openspec`, `bd` and `okf-rs`. Default: on                                               |
 | `renovate`         | Adds Renovate. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
 | `copyright_holder` | Name for the copyright line in `REUSE.toml`                                                   |
 
@@ -86,8 +86,8 @@ copier update --trust
 
 These limits apply to the current release. Check them before you depend on the template.
 
-- `br` stores data in SQLite and needs a Linux filesystem. Keep the repository under `~/`, not under `/mnt`.
-- On native Windows, only `br --no-db ready` is tested, and write commands are untested.
+- `bd` stores data in an embedded Dolt database. Keep the repository on the Linux filesystem, such as under `~/`, not under `/mnt`.
+- On native Windows, `mise` installs the `bd` pin, and the `bd` commands are untested.
 - You must create the GitHub App for Renovate by hand.
 - Only Python and Nuxt have language checks.
 
