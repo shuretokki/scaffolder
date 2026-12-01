@@ -10,26 +10,7 @@
 let
   system = pkgs.stdenv.hostPlatform.system;
 
-  # These two tools come from upstream release archives.
-  brAssets = {
-    x86_64-linux = {
-      name = "linux_musl_amd64";
-      sha256 = "28b89f8f26540a4c9e6242b3c9fc93bcdd89f4ec0b9c9792895028c53f5bf2bd";
-    };
-    aarch64-linux = {
-      name = "linux_musl_arm64";
-      sha256 = "7b6ea53d1b3b835115074e18bf6794caaf335bbe5b4f45fdb8091a9cf67c633a";
-    };
-    x86_64-darwin = {
-      name = "darwin_amd64";
-      sha256 = "7732a5bfa954f559bf0822ada071f32416b8a46e32ad33819c07d5942b29c46e";
-    };
-    aarch64-darwin = {
-      name = "darwin_arm64";
-      sha256 = "d01a4ef66aa5cd40152fc6481b78def7b6dfefd56da1b26dd1c84b38603de6f6";
-    };
-  };
-
+  # This tool comes from an upstream release archive.
   okfAssets = {
     x86_64-linux = {
       name = "x86_64-unknown-linux-musl";
@@ -43,19 +24,6 @@ let
       name = "aarch64-apple-darwin";
       sha256 = "c4f49d78c9e9fb21f2aa1d650dd1a66976747c48eb2499f7f6eedb8e423ba32d";
     };
-  };
-
-  br = pkgs.stdenvNoCC.mkDerivation rec {
-    pname = "br";
-    version = "0.7.6";
-    src = pkgs.fetchurl {
-      url = "https://github.com/Dicklesworthstone/beads_rust/releases/download/v${version}/br-${version}-${brAssets.${system}.name}.tar.gz";
-      sha256 = brAssets.${system}.sha256;
-    };
-    sourceRoot = ".";
-    installPhase = ''
-      install -Dm755 br $out/bin/br
-    '';
   };
 
   okf-rs = pkgs.stdenvNoCC.mkDerivation rec {
@@ -99,7 +67,7 @@ in
 {%- endif %}
 {%- if management_tools %}
     pkgs.openspec
-    br
+    pkgs.beads
   ] ++ lib.optional (okfAssets ? ${system}) okf-rs;
 {%- else %}
   ];

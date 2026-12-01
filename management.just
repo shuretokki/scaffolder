@@ -1,22 +1,15 @@
 # Create management folders in a fresh project.
 [group("management")]
 init:
-    br init
+    bd init --skip-agents --skip-hooks
+    bd config set export.auto true
     openspec init --tools none
     okf-rs init --no-agent-files
 
 # List issues that are ready to start.
 [group("management")]
-[unix]
 ready:
-    br ready
-
-# On Windows, br 0.7.6 overflows its stack while it creates its database.
-# List issues that are ready to start, from JSONL only.
-[group("management")]
-[windows]
-ready:
-    br --no-db ready
+    bd ready
 
 # Write OpenSpec skills and commands for your agent tools. Git ignores this output.
 [arg("tools", help="Comma-separated OpenSpec tool ids, or all")]
@@ -27,7 +20,7 @@ skills tools="agents,claude":
 # Export issues to the JSONL file.
 [group("management")]
 sync:
-    br sync --flush-only
+    bd export -o .beads/issues.jsonl
 
 # Validate one change in strict mode.
 [arg("name", pattern="[a-z0-9-]+", help="Change name in kebab case")]
