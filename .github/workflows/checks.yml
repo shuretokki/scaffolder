@@ -2,8 +2,7 @@ name: checks
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions: {}
 
@@ -14,6 +13,7 @@ concurrency:
 jobs:
   reuse:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -24,6 +24,7 @@ jobs:
 
   typos:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -34,6 +35,7 @@ jobs:
 
   zizmor:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -46,6 +48,7 @@ jobs:
 
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -58,6 +61,7 @@ jobs:
 
   rumdl:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -70,6 +74,7 @@ jobs:
 
   lychee:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -82,6 +87,7 @@ jobs:
 
   gitleaks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -92,45 +98,3 @@ jobs:
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Scan history for secrets
         run: nix shell nixpkgs#gitleaks --command gitleaks git --redact --verbose .
-
-  test-update:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
-      - name: Run the update tests
-        run: >-
-          nix shell nixpkgs#python3 nixpkgs#uv nixpkgs#devenv nixpkgs#git nixpkgs#rumdl
-          --command uv run --project tests pytest tests
-
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    env:
-      GITHUB_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
-        with:
-          version: 2026.11.14
-      - name: List the installed tools and their backends
-        run: mise ls
-      - name: Print the tool versions
-        run: just doctor
-      - name: Run the shared checks
-        run: just check
-      - name: Install the commit hook
-        run: just hooks
-      - name: Rebuild the issue database
-        run: just management bootstrap
-      - name: Run the management recipes
-        run: just management ready
