@@ -1,7 +1,7 @@
 ## 1. Migrate the data
 
-- [ ] 1.1 Move `.beads/` aside, run `bd init` with prefix `sc`, and import the old `issues.jsonl`.
-- [ ] 1.2 Compare issue counts and dependency edges before and after the import.
+- [x] 1.1 Move `.beads/` aside, run `bd init` with prefix `sc`, and import the old `issues.jsonl`.
+- [x] 1.2 Compare issue counts and dependency edges before and after the import.
 
 ## 2. Switch this repository
 
