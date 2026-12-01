@@ -14,7 +14,11 @@
 - [x] 3.1 Update `devenv.nix.jinja`, `management.just.jinja`, `mise.toml.jinja` and `justfile.jinja`.
 - [x] 3.2 Update `copier.yml` and the contributing guide.
 
+## 3b. Align the version pins
+
+- [x] 3b.1 Pin `mise.toml` and `mise.toml.jinja` to the version of `pkgs.beads`, and refresh `mise.lock`.
+
 ## 4. Check the work
 
-- [ ] 4.1 Run the render tests, `reuse lint`, `typos`, `yamllint` and `rumdl`.
-- [ ] 4.2 Validate this change in strict mode.
+- [x] 4.1 Run the render tests, `reuse lint`, `typos`, `yamllint` and `rumdl`.
+- [x] 4.2 Validate this change in strict mode.
