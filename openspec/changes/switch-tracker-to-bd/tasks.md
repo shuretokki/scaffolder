@@ -17,6 +17,7 @@
 - [x] 3.4 Add a `bootstrap` management recipe that runs `bd bootstrap --yes`, and name it in the contributing guide.
 - [x] 3.5 Exclude the generated `.beads` README from the Markdown lint, here and in the template.
 - [x] 3.6 Rebuild the issue database before the Windows job runs the management recipes.
+- [x] 3.7 Exclude the generated `.beads` files from the typos commit hook, here and in the template.
 
 ## 4. Check the work
 

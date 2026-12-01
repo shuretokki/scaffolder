@@ -94,7 +94,10 @@ in
   # git-hooks.hooks.shellcheck.enable = true;
   git-hooks.hooks = {
     reuse.enable = true;
-    typos.enable = true;
+    typos = {
+      enable = true;
+      excludes = [ "^\\.beads/" ];
+    };
     actionlint.enable = true;
     yamllint.enable = true;
     rumdl.enable = true;
