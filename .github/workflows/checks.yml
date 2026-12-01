@@ -130,5 +130,7 @@ jobs:
         run: just check
       - name: Install the commit hook
         run: just hooks
+      - name: Rebuild the issue database
+        run: just management bootstrap
       - name: Run the management recipes
         run: just management ready

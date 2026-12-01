@@ -15,6 +15,8 @@
 - [x] 3.2 Update `copier.yml` and the contributing guide.
 - [x] 3.3 Pin `mise.toml` and `mise.toml.jinja` to the version of `pkgs.beads`, and refresh `mise.lock`.
 - [x] 3.4 Add a `bootstrap` management recipe that runs `bd bootstrap --yes`, and name it in the contributing guide.
+- [x] 3.5 Exclude the generated `.beads` README from the Markdown lint, here and in the template.
+- [x] 3.6 Rebuild the issue database before the Windows job runs the management recipes.
 
 ## 4. Check the work
 
