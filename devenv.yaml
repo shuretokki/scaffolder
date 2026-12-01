@@ -1,7 +1,5 @@
 # yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
 inputs:
-  beads_rust:
-    url: github:Dicklesworthstone/beads_rust
   git-hooks:
     url: github:cachix/git-hooks.nix
     inputs:
@@ -12,9 +10,6 @@ inputs:
 
 # If you're using non-OSS software, you can set allow_unfree to true.
 # allow_unfree: true
-nixpkgs:
-  permitted_unfree_packages:
-    - beads_rust
 
 # If you're not willing to allow unsupported packages:
 # allow_unsupported_system: false

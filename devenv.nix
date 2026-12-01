@@ -7,8 +7,6 @@
 }:
 
 let
-  # This package comes from the flake input, reusing the build that beads_rust ships.
-  br = inputs.beads_rust.packages.${pkgs.stdenv.hostPlatform.system}.default;
   okf-rs = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "okf-rs";
     version = "0.8.0";
@@ -35,7 +33,7 @@ in
     pkgs.reuse
     pkgs.typos
     pkgs.openspec
-    br
+    pkgs.beads
     okf-rs
     pkgs.actionlint
     pkgs.zizmor
