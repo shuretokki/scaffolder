@@ -19,7 +19,7 @@ Each section about a platform, a language or the tracker SHALL appear only when 
 
 #### Scenario: Linux-only project without the tracker
 - **WHEN** a project renders with `platforms` set to `linux` and `tracker_tools` off.
-- **THEN** the guide and `.github/CONTRIBUTING.md` have no text about `mise`, `just tracker` or `br`.
+- **THEN** the guide and `.github/CONTRIBUTING.md` have no text about `mise`, `just tracker` or `bd`.
 
 #### Scenario: Tracker added later
 - **WHEN** `copier update` turns `tracker_tools` on.

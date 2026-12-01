@@ -12,11 +12,11 @@ Each new issue SHALL carry the label `triage` until the owner sets `accepted` or
 #### Scenario: Issue arrives
 - **WHEN** someone files an issue.
 - **THEN** it has the label `triage`.
-- **AND** no `br` issue exists for it.
+- **AND** no `bd` issue exists for it.
 
 #### Scenario: Owner accepts
 - **WHEN** the owner sets `accepted` and removes `triage`.
-- **THEN** a `br` issue exists with `--external-ref gh-<number>`.
+- **THEN** a `bd` issue exists with `--external-ref gh-<number>`.
 
 ### Requirement: Large requests become a change
 Any request that touches the template, the CI or a spec SHALL get an `openspec` change before any edit.
@@ -24,7 +24,7 @@ Any request that touches the template, the CI or a spec SHALL get an `openspec` 
 #### Scenario: Accepted request is large
 - **WHEN** an accepted issue touches the template.
 - **THEN** `openspec/changes/<name>/proposal.md` links the issue number.
-- **AND** the `br` issue stays open until the change archives.
+- **AND** the `bd` issue stays open until the change archives.
 
 ### Requirement: Automation never writes on untrusted input
 No workflow SHALL change files, labels or branches from issue text.
@@ -35,8 +35,8 @@ No workflow SHALL change files, labels or branches from issue text.
 - **AND** it passes issue text only through environment variables.
 
 ### Requirement: Session start lists unmapped issues
-Session start SHALL list `accepted` issues that lack a `br` issue.
+Session start SHALL list `accepted` issues that lack a `bd` issue.
 
-#### Scenario: Accepted issue without a `br` issue
+#### Scenario: Accepted issue without a `bd` issue
 - **WHEN** a session starts and issue 7 is `accepted` with no `gh-7` reference.
 - **THEN** the hook output names issue 7.

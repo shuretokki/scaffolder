@@ -2,27 +2,27 @@
 
 ## Context
 
-`br` has no GitHub sync, but it has an `--external-ref` field.
+`bd` has a GitHub sync (`bd github`) and an `--external-ref` field.
 `openspec` has no issue link at all.
-Rule 16 of the owner's guide makes `br` the backlog and `openspec` the change plan.
+Rule 16 of the owner's guide makes `bd` the backlog and `openspec` the change plan.
 
 ## Goals / Non-Goals
 
 **Goals:**
 - Give every outside request one visible state, set by the owner.
-- Keep the mapping from issue to `br` issue in one field.
+- Keep the mapping from issue to `bd` issue in one field.
 
 **Non-Goals:**
-- No bidirectional sync. `br` stays the source of truth for work in flight.
+- No bidirectional sync. `bd` stays the source of truth for work in flight.
 - No model that reads issue text and writes labels, comments or files.
 - No GitHub App for this change. Findings below explain why.
 
 ## Decisions
 
 - **Labels hold the state.** `triage`, `accepted` and `declined` need no tool, and GitHub shows them in the list.
-- **The owner maps an issue by hand.** `br create --external-ref gh-<number>` takes one command. Automation would add a write path for little gain.
+- **The owner maps an issue by hand.** `bd create --external-ref gh-<number>` takes one command. Automation would add a write path for little gain.
 - **The session hook only reads.** `gh issue list --label accepted --json number,title` runs at session start. Its numbers get compared with `external_ref` in `.beads/issues.jsonl`.
-  Alternative: `bd github sync` of the upstream tracker. It does not work with `br`.
+  Alternative: `bd github sync` of the upstream tracker. It exists now that the repository uses `bd`. Trying it comes later.
   Alternative: `specsync` projects a change into a GitHub issue and pulls an issue into a change. It is young and Go-only. Trying it comes later.
 - **Issue form in the template.** Fields are the goal, the current behavior and the files affected. This gives the owner the same shape every time.
 

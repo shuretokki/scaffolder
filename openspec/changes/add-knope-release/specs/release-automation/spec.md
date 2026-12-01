@@ -22,7 +22,7 @@ Merging the release pull request SHALL create a git tag and a GitHub release wit
 - **THEN** a tag and a GitHub release exist for the new version.
 
 ### Requirement: Change files carry tracker ids
-Each file in `.changeset/` SHALL reach the changelog with its header and body. Its body MAY name a `br` id and an archived change.
+Each file in `.changeset/` SHALL reach the changelog with its header and body. Its body MAY name a `bd` id and an archived change.
 
 #### Scenario: Change file merges
 - **WHEN** a pull request adds a file to `.changeset/`.
