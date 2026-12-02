@@ -1,0 +1,32 @@
+{% raw %}
+# Patch mismatches only warn, because nixpkgs trails each release by days.
+# Compare each installed tool with its pin in .config/mise.toml.
+[group("info")]
+[script("bash")]
+[unix]
+drift:
+    set -euo pipefail
+    declare -A command_of=([beads]=bd)
+    pattern='^"([^"]+)" = "([^"]+)"'
+    failed=0
+    while IFS= read -r line; do
+        [[ $line =~ $pattern ]] || continue
+        key="${BASH_REMATCH[1]}"
+        pin="${BASH_REMATCH[2]}"
+        name="${key##*[/:]}"
+        bin="${command_of[$name]:-$name}"
+        if ! command -v "$bin" > /dev/null; then
+            echo "missing: $bin (pin $pin)"
+            failed=1
+            continue
+        fi
+        have="$("$bin" --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
+        if [[ "${have%.*}" != "${pin%.*}" ]]; then
+            echo "drift: $bin is $have, .config/mise.toml pins $pin"
+            failed=1
+        elif [[ "$have" != "$pin" ]]; then
+            echo "warn: $bin is $have, .config/mise.toml pins $pin"
+        fi
+    done < .config/mise.toml
+    exit "$failed"
+{% endraw -%}

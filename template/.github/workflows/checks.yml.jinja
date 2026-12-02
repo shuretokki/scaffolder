@@ -103,54 +103,8 @@ jobs:
         run: nix shell nixpkgs#gitleaks --command gitleaks git --config .config/gitleaks.toml --redact --verbose .
 {%- endraw %}
 {%- if 'nuxt' in languages %}
-
-  nuxt:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
-      - name: Check the Nuxt app
-        run: |
-          if [ ! -f package.json ]; then echo "No package.json yet."; exit 0; fi
-          nix shell nixpkgs#bun nixpkgs#nodejs-slim --command sh -ec '
-            bun install --frozen-lockfile
-            bun nuxt prepare
-            bun run --if-present lint
-            bun run --if-present typecheck
-          '
+{%- include 'parts/languages/nuxt/checks-job.yml.jinja' %}
 {%- endif %}
-{%- if 'windows' in platforms %}{% raw %}
-
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    env:
-      GITHUB_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
-        with:
-          version: 2026.11.14
-      - name: List the installed tools and their backends
-        run: mise ls
-      - name: Print the tool versions
-        run: just doctor
-      - name: Run the shared checks
-        run: just check
-      - name: Install the commit hook
-        run: just hooks
-{%- endraw %}
-{%- if management_tools %}{% raw %}
-      - name: Run the management recipes
-        run: just management ready
-{%- endraw %}
-{%- endif %}
+{%- if 'windows' in platforms %}
+{%- include 'parts/platforms/windows/checks-job.yml.jinja' %}
 {%- endif %}

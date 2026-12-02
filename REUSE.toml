@@ -73,6 +73,9 @@ path = [
   "template/knope.toml.jinja",
   "template/AGENTS.md.jinja",
   "parts/contributing/**",
+  "parts/integrations/**",
+  "parts/languages/**",
+  "parts/platforms/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
