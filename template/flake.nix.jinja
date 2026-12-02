@@ -18,8 +18,7 @@
         "x86_64-linux"
         "aarch64-linux"
 {%- if 'macos' in platforms %}
-        "x86_64-darwin"
-        "aarch64-darwin"
+{%- include 'parts/platforms/macos/flake-systems.nix.jinja' %}
 {%- endif %}
       ];
 
