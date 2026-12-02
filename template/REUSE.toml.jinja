@@ -41,6 +41,9 @@ path = [
   ".config/gitleaks.toml",
   ".github/workflows/**",
   "flake.nix",
+{%- if docker_development %}
+  "nix/*.nix",
+{%- endif %}
   "justfile",
 {%- if 'windows' in platforms %}
   ".config/mise.toml",

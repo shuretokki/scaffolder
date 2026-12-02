@@ -9,6 +9,8 @@ _exclude:
     - "{% if 'windows' not in platforms %}/.config/mise.toml{% endif %}"
     - "{% if not management_tools %}/management.just{% endif %}"
     - "{% if not agent_setup %}/agents.just{% endif %}"
+    - "{% if not docker_development %}/nix{% endif %}"
+    - "{% if not docker_development %}/flake.lock{% endif %}"
     - "{% if not renovate %}/.github/renovate.json{% endif %}"
     - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
     - "{% if not release %}/knope.toml{% endif %}"
@@ -18,6 +20,7 @@ _exclude:
 
 _skip_if_exists:
     - README.md
+    - flake.lock
 
 _tasks:
     - command: devenv shell -- reuse download --all
@@ -75,6 +78,11 @@ management_tools:
 agent_setup:
     type: bool
     help: Add dotagents and a just module that shares agent skills and MCP servers through agents.toml.
+    default: false
+
+docker_development:
+    type: bool
+    help: Add a Nix-built Linux development image for running checks in Docker or Podman.
     default: false
 
 renovate:

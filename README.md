@@ -76,11 +76,81 @@ Then set up the rendered project:
 
 `.github/CONTRIBUTING.md` lists the commands and the file to edit for each task.
 
-To update a rendered project later, run:
+### Render without host Nix
+
+On Linux, use rootless Podman to run Copier and its setup tasks in a disposable
+Nix container. Start from a clean local Scaffolder clone at the revision you
+want to render. Run these commands from that clone in a POSIX shell:
+
+```sh
+source_dir=$(pwd -P)
+output_dir=$(mktemp -d "$HOME/scaffolder-output.XXXXXX")
+podman run --rm -it --userns=host \
+  --env 'NIX_CONFIG=sandbox = false' \
+  --env DEVENV_TUI=false \
+  --mount "type=bind,source=$source_dir,target=$source_dir,readonly" \
+  --mount "type=bind,source=$output_dir,target=/output" \
+  --workdir /output docker.io/nixos/nix:2.28.5 \
+  nix --extra-experimental-features 'nix-command flakes' develop \
+    --accept-flake-config --no-write-lock-file "path:$source_dir#copier-setup" \
+    --command copier copy --trust --vcs-ref=HEAD "$source_dir" my-project
+```
+
+Copier writes the project to `"$output_dir/my-project"`. Choose the Docker
+development option if you also want the generated Linux check image. Copier
+records your local clone's absolute path. Keep the clone at that path and mount
+it there again for future container runs that use that source.
+
+Setup needs network access and several GiB of free container storage. It uses
+the container's own Nix store without mounting host credentials or an engine
+socket. Use a clone without local secrets. `--trust` runs the template tasks,
+and `--accept-flake-config` accepts the clone's Nix cache configuration. Review
+both before running this command because Nix sandboxing is disabled in the
+container. Docker Engine is not verified for this setup command.
+
+To exercise default setup, optional setup, and a task-enabled update from this
+checkout, run the opt-in integration test:
+
+```sh
+TEST_CONTAINER_SETUP=1 uv run --project tests pytest tests/test_container_setup.py -n 0
+```
+
+### Update a project
+
+With Copier and devenv on the host, run this from the rendered project:
 
 ```sh
 copier update --trust
 ```
+
+#### Update without host Nix
+
+For a project rendered with the Podman command above, keep the Scaffolder
+clone at the absolute path saved as `_src_path` in `.copier-answers.yml`.
+Fetch the release tags in that clone and review the version and tasks before
+updating. Start in the rendered project's clean Git checkout with its `.git`
+directory in the project root.
+
+```sh
+source_dir=/absolute/path/to/scaffolder
+project_dir=$(pwd -P)
+podman run --rm -it --userns=host \
+  --env 'NIX_CONFIG=sandbox = false' \
+  --env DEVENV_TUI=false \
+  --env GIT_AUTHOR_NAME=Copier --env GIT_AUTHOR_EMAIL=copier@example.invalid \
+  --env GIT_COMMITTER_NAME=Copier --env GIT_COMMITTER_EMAIL=copier@example.invalid \
+  --mount "type=bind,source=$source_dir,target=$source_dir,readonly" \
+  --mount "type=bind,source=$project_dir,target=/project" \
+  --workdir /project docker.io/nixos/nix:2.28.5 \
+  nix --extra-experimental-features 'nix-command flakes' develop \
+    --accept-flake-config --no-write-lock-file "path:$source_dir#copier-setup" \
+    --command copier update --trust
+```
+
+This uses the same isolated builder and trust settings as the initial render.
+Use the supplied Git identity for temporary commits. Copier selects the latest
+release tag and runs the update tasks inside the container. Review the changes
+and resolve any conflicts on the host.
 
 ## Limitations
 
@@ -102,6 +172,70 @@ To contribute:
 3. Run `just check` before you push.
 
 Plan each change to the template with `openspec` before you build it.
+
+### Run Scaffolder checks in a Linux container
+
+This route runs `just check` on the Scaffolder checkout. Run these commands from
+its root in a POSIX shell with a container engine in Linux container mode.
+The build and check commands were verified on Linux x86-64 with rootless Podman.
+Docker, macOS, Windows, and ARM64 have not been verified.
+
+Choose your engine for the commands below:
+
+```sh
+engine=docker
+```
+
+Set `engine=podman` for rootless Podman.
+
+#### Build with host Nix (maintainers)
+
+On an x86-64 Linux host with Nix and flakes enabled, build the archive and load
+it into your engine:
+
+```sh
+archive=$(nix build --no-link --no-update-lock-file --print-out-paths .#development-image) &&
+  "$engine" load --input "$archive"
+```
+
+#### Build without host Nix (contributors)
+
+Use the official Nix builder image. The builder needs network access for the
+locked inputs and Nix binary cache. It gets a read-only copy of the build files
+and uses its own Nix store, without a host Nix mount or an engine socket. Nix
+sandboxing is disabled inside the disposable builder; use a checkout you trust.
+Allow several GiB of free space in container storage for the build.
+
+```sh
+(
+  set -eu
+  scratch=$(mktemp -d)
+  trap 'rm -rf "$scratch"' EXIT
+  mkdir "$scratch/source"
+  cp -R flake.nix flake.lock nix "$scratch/source/"
+  "$engine" run --rm \
+    --mount "type=bind,source=$scratch/source,target=/source,readonly" \
+    --workdir /source \
+    docker.io/nixos/nix:2.28.5 sh -eu -c '
+      archive=$(nix --extra-experimental-features "nix-command flakes" build \
+        --option sandbox false --no-link --no-update-lock-file --print-out-paths \
+        path:/source#development-image)
+      exec cat "$archive"
+    ' > "$scratch/image.tar.gz"
+  "$engine" load --input "$scratch/image.tar.gz"
+)
+```
+
+#### Run the checks
+
+Both builds load `scaffolder-development:local`. Run its default `just check`
+command with the checkout mounted read-only and networking disabled:
+
+```sh
+"$engine" run --rm --pull=never --network=none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  scaffolder-development:local
+```
 
 ## License
 

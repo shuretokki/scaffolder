@@ -23,11 +23,21 @@
       ];
 
       perSystem =
+{%- if docker_development %}
+        { inputs', lib, pkgs, ... }:
+{%- else %}
         { inputs', pkgs, ... }:
+{%- endif %}
         {
           devShells.default = pkgs.mkShell {
             packages = [ inputs'.devenv.packages.devenv ];
           };
+{%- if docker_development %}
+
+          packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+            development-image = import ./nix/development-image.nix pkgs;
+          };
+{%- endif %}
         };
     };
 }
