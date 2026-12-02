@@ -27,22 +27,15 @@ in
   env.UV_PROJECT_ENVIRONMENT = lib.mkForce "${config.devenv.root}/.venv";
 
   # https://devenv.sh/packages/
-  packages = [
+  packages = (import ./nix/check-tools.nix pkgs) ++ [
     pkgs.git
     pkgs.copier
     pkgs.reuse
-    pkgs.typos
     pkgs.openspec
     pkgs.beads
     okf-rs
-    pkgs.actionlint
-    pkgs.zizmor
-    pkgs.pinact
-    pkgs.yamllint
-    pkgs.lychee
     pkgs.rumdl
     pkgs.gitleaks
-    pkgs.just
   ];
 
   # https://devenv.sh/languages/

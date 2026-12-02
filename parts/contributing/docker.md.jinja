@@ -1,0 +1,85 @@
+### Run checks in a Linux container
+
+Use the development image to run `just check` without installing the check
+tools on the host. The image runs the Linux checks, not native Windows checks
+or language-specific build steps. Run these commands from the project root in
+a POSIX shell with a Linux container engine. Set `engine=podman` to use Podman.
+
+```sh
+engine=docker
+```
+
+Copier supplies `flake.lock` when you enable this module and preserves any
+existing lock. Commit the lock with your project to share the same image inputs.
+Build the archive on a Linux host with flakes enabled:
+
+```sh
+archive=$(nix build --no-link --no-update-lock-file --print-out-paths "path:$PWD#development-image") &&
+  "$engine" load --input "$archive"
+```
+
+Without host Nix, use the Nix builder image instead. This needs network access
+and a few GiB of free container storage. The builder reads only the flake and
+its Nix modules from a staging directory. It does not mount a host Nix store,
+credentials, or the container engine socket. Use a project you trust: Nix
+sandboxing is disabled inside the builder.
+
+```sh
+(
+  set -eu
+  scratch=$(mktemp -d)
+  trap 'rm -rf "$scratch"' EXIT
+  mkdir "$scratch/source"
+  cp -R flake.nix flake.lock nix "$scratch/source/"
+  "$engine" run --rm \
+    --mount "type=bind,source=$scratch/source,target=/source,readonly" \
+    --workdir /source \
+    docker.io/nixos/nix:2.28.5 sh -eu -c '
+      archive=$(nix --extra-experimental-features "nix-command flakes" build \
+        --option sandbox false --no-link --no-update-lock-file --print-out-paths \
+        path:/source#development-image)
+      exec cat "$archive"
+    ' > "$scratch/image.tar.gz"
+  "$engine" load --input "$scratch/image.tar.gz"
+)
+```
+
+Both routes load `project-development:local`. Reload your project's image
+after switching projects if another project uses the same local tag.
+Run checks with a read-only checkout and networking disabled:
+
+```sh
+"$engine" run --rm --pull=never --network=none \
+  --mount "type=bind,source=$PWD,target=/workspace,readonly" \
+  project-development:local
+```
+
+Add `--userns=keep-id` with rootless Podman on Linux to run as your host user.
+With rootful Docker on Linux, use `--user "$(id -u):$(id -g)"` instead.
+Edit files on the host and rerun the checks. `--rm` removes the container
+after it exits without deleting the checkout. For initial setup, follow
+Scaffolder's “Render without host Nix” instructions to run Copier and its tasks
+inside a separate container.
+{%- if management_tools %}
+
+#### Keep Beads data between runs
+
+The image includes `bd`. For embedded Dolt in a container, keep
+`.beads/embeddeddolt` on a Linux-backed volume or bind mount, separate from
+the checkout. For example, with rootless Podman on a Linux host:
+
+```sh
+state="$HOME/.local/state/my-project-beads"
+mkdir -p "$state" .beads/embeddeddolt
+podman run --rm --pull=never --network=none --userns=keep-id \
+  --mount "type=bind,source=$PWD,target=/workspace" \
+  --mount "type=bind,source=$state,target=/workspace/.beads/embeddeddolt" \
+  project-development:local bd bootstrap --yes
+```
+
+Choose a separate state path per checkout. Reuse the same mounts for other
+`bd` commands and keep the state directory when removing containers. This
+mount hides any host database at `.beads/embeddeddolt`. Export existing issues
+before you switch, and avoid running host and container Beads against the
+same checkout concurrently.
+{%- endif %}

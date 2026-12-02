@@ -18,10 +18,28 @@
       systems = import inputs.systems;
 
       perSystem =
-        { inputs', pkgs, ... }:
+        {
+          inputs',
+          lib,
+          pkgs,
+          system,
+          ...
+        }:
         {
           devShells.default = pkgs.mkShell {
             packages = [ inputs'.devenv.packages.devenv ];
+          };
+
+          devShells.copier-setup = pkgs.mkShell {
+            packages = [
+              pkgs.devenv
+              pkgs.copier
+              pkgs.git
+            ];
+          };
+
+          packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) {
+            development-image = import ./nix/development-image.nix pkgs;
           };
         };
     };
