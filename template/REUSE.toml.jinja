@@ -1,3 +1,4 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 version = 1
 
 [[annotations]]
@@ -27,12 +28,7 @@ SPDX-License-Identifier = "MIT"
 [[annotations]]
 path = [
   "AGENTS.md",
-  "README.md",
-{%- if agent_setup %}
-  ".config/just/agents.just",
-  "agents.toml",
-  ".mcp.json",
-{%- endif %}
+  "README.md",{{ modules.fragments('reuse-guide.toml.jinja') }}
   ".envrc",
   ".config/prek.yaml",
   ".config/yamllint.yaml",
@@ -40,24 +36,9 @@ path = [
   ".config/gitleaks.toml",
   ".github/workflows/**",
   "flake.nix",
-  "nix/packages.nix",
-{%- if docker_development %}
-  "nix/image.nix",
-{%- endif %}
-  "justfile",
-{%- if 'windows' in platforms %}
-  ".config/mise.toml",
-{%- endif %}
-{%- if management_tools %}
-  ".config/just/pm.just",
-{%- endif %}
-{%- if release %}
-  "knope.toml",
-{%- endif %}
-  "{{ _copier_conf.answers_file }}",
-{%- if management_tools %}
-  "openspec/**",
-{%- endif %}
+  "nix/packages.nix",{{ modules.fragments('reuse-nix.toml.jinja') }}
+  "justfile",{{ modules.fragments('reuse-tools.toml.jinja') }}
+  "{{ _copier_conf.answers_file }}",{{ modules.fragments('reuse-specs.toml.jinja') }}
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "{{ copyright_holder }}"
@@ -68,20 +49,7 @@ path = [
   "REUSE.toml",
   ".config/typos.toml",
   ".gitignore",
-  "flake.lock",
-{%- if renovate %}
-  ".github/renovate.json",
-{%- endif %}
-{%- if release %}
-  "version.txt",
-{%- endif %}
-{%- if 'windows' in platforms %}
-  ".config/mise.lock",
-  ".mise/locks/**",
-{%- endif %}
-{%- if management_tools %}
-  ".beads/**",
-{%- endif %}
+  "flake.lock",{{ modules.fragments('reuse-generated.toml.jinja') }}{{ modules.fragments('reuse-locks.toml.jinja') }}
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "{{ copyright_holder }}"

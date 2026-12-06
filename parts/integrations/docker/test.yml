@@ -1,0 +1,5 @@
+answers:
+  docker_development: true
+contains:
+  flake.nix: import ./nix/image.nix
+  justfile: 'image *args:'

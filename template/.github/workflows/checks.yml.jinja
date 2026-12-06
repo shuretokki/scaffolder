@@ -1,3 +1,4 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 {% raw %}name: checks
 
 on:
@@ -58,9 +59,7 @@ jobs:
         with:
           args: >-
             --no-progress
-            {% endraw %}{% if 'nuxt' in languages %}--exclude-path node_modules --exclude-path '\.nuxt'
-            --exclude-path '\.output'
-            {% endif %}{% raw %}--accept '200..=299,429' '**/*.md'
+            {% endraw %}{{ modules.fragments('checks-link-args.yml.jinja') }}{% raw %}--accept '200..=299,429' '**/*.md'
 
   lint:
     runs-on: ubuntu-latest
@@ -101,10 +100,4 @@ jobs:
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Scan history for secrets
         run: nix shell nixpkgs#gitleaks --command gitleaks git --config .config/gitleaks.toml --redact --verbose .
-{%- endraw %}
-{%- if 'nuxt' in languages %}
-{%- include 'parts/languages/nuxt/checks-job.yml.jinja' %}
-{%- endif %}
-{%- if 'windows' in platforms %}
-{%- include 'parts/platforms/windows/checks-job.yml.jinja' %}
-{%- endif %}
+{%- endraw %}{{ modules.fragments('checks-job.yml.jinja') }}{{ modules.fragments('checks-platform-job.yml.jinja') }}

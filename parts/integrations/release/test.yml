@@ -1,0 +1,6 @@
+answers:
+  release: true
+  github_repo: example/demo-project
+contains:
+  nix/packages.nix: pkgs.knope
+  REUSE.toml: knope.toml

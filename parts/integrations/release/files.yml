@@ -1,0 +1,4 @@
+knope.toml: files/knope.toml.jinja
+version.txt: files/version.txt
+.github/workflows/prepare-release.yml: files/.github/workflows/prepare-release.yml.jinja
+.github/workflows/release.yml: files/.github/workflows/release.yml.jinja

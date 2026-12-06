@@ -1,3 +1,4 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 {% raw %}# Shared recipes for this project.
 # Give each recipe a group, and put its summary on the last comment line.
 set minimum-version := "1.56.0"
@@ -11,11 +12,7 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 [windows]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
-{% endraw %}{% if management_tools %}
-{%- include 'parts/integrations/management/just-import.just.jinja' -%}
-{% endif %}{% if agent_setup %}
-{%- include 'parts/integrations/agents/just-import.just.jinja' -%}
-{% endif %}{% raw %}
+{% endraw %}{{ modules.fragments('just-import.just.jinja') }}{% raw %}
 root := justfile_directory()
 system := os() + "/" + arch()
 in_ci := env("CI", "false")
@@ -26,7 +23,7 @@ alias l := lint
 # Run every check in parallel.
 [group("checks")]
 [parallel]
-check: lint actions links
+check: lint actions links{% endraw %}{{ modules.fragments('just-check-deps.just.jinja') }}{% raw %}
 
 # Run text and YAML linters.
 [group("checks")]
@@ -83,7 +80,7 @@ reuse:
 pin:
     {{ require("pinact") }} run
 
-{% endraw %}{% set lang_dirs = (['.venv', '.pytest_cache', '.ruff_cache'] if 'python' in languages else []) + (['.nuxt', '.output', 'node_modules'] if 'nuxt' in languages else []) %}{% set clean_dirs = ['.direnv'] + lang_dirs %}# Delete caches and build folders.
+{% endraw %}{% set clean_dirs = ['.direnv'] + (modules.fragments('clean-dirs.yml.jinja') | from_yaml or []) %}# Delete caches and build folders.
 [confirm("Delete {{ clean_dirs | join(' ') }}?")]
 [group("fixes")]
 [script("uv", "run", "--no-project", "--script")]
@@ -127,11 +124,7 @@ doctor:
     {{ require("zizmor") }} --version
     {{ require("pinact") }} --version
     {{ require("lychee") }} --version
-{% endraw %}{% if 'windows' in platforms %}
-{%- include 'parts/platforms/windows/just-drift.just.jinja' %}
-{%- endif %}{% if docker_development %}
-{% include 'parts/docker/just-image.just.jinja' -%}
-{%- endif %}{% raw %}
+{% endraw %}{{ modules.fragments('just-recipes.just.jinja') }}{% raw %}
 [group("info")]
 fmt-check:
     just --unstable --fmt --check

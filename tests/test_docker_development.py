@@ -100,7 +100,7 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
     native_mise = mise.read_bytes()
     checks = project / ".github/workflows/checks.yml"
     native_checks = checks.read_bytes()
-    template_lock = (source / "template/flake.lock").read_bytes()
+    template_lock = (source / "parts/integrations/docker/files/flake.lock").read_bytes()
     downstream_lock = template_lock + b"\n"
     lock = project / "flake.lock"
     if existing_lock:
@@ -108,7 +108,7 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
     git(project, "init", "-q", "-b", "main")
     commit_all(project, "Customize the rendered flake")
 
-    (source / "template/version.txt").write_text("0.0.2\n")
+    (source / "parts/integrations/release/files/version.txt").write_text("0.0.2\n")
     commit_all(source, "Tag the next template version")
     git(source, "tag", NEXT_TAG)
     run_update(

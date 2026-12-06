@@ -1,0 +1,4 @@
+answers:
+  renovate: true
+contains:
+  REUSE.toml: .github/renovate.json

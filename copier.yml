@@ -1,22 +1,10 @@
-_min_copier_version: "9.0.0"
+_min_copier_version: "9.5.0"
 _subdirectory: template
 _answers_file: .copier-answers.yml
 
 # Each entry renders to one gitignore-style pattern for the generated project.
-# An empty result excludes nothing.
-# Copier 9.17 reads one pattern per entry. Each file therefore gets its own line.
 _exclude:
-    - "{% if 'windows' not in platforms %}/.config/mise.toml{% endif %}"
-    - "{% if not management_tools %}/.config/just/pm.just{% endif %}"
-    - "{% if not agent_setup %}/.config/just/agents.just{% endif %}"
-    - "{% if not docker_development %}/nix/image.nix{% endif %}"
-    - "{% if not docker_development %}/flake.lock{% endif %}"
-    - "{% if not renovate %}/.github/renovate.json{% endif %}"
-    - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
-    - "{% if not release %}/knope.toml{% endif %}"
-    - "{% if not release %}/version.txt{% endif %}"
-    - "{% if not release %}/.github/workflows/prepare-release.yml{% endif %}"
-    - "{% if not release %}/.github/workflows/release.yml{% endif %}"
+    - /.config/just/.gitkeep
 
 _skip_if_exists:
     - README.md
@@ -94,3 +82,28 @@ copyright_holder:
     help: Name for the copyright line in REUSE.toml.
     placeholder: Your Name
     validator: "{% if not copyright_holder.strip() %}Enter a name.{% endif %}"
+
+feature_modules:
+    type: yaml
+    when: false
+    default: |-
+        [
+          {% for platform in platforms | unique | sort %}"platforms/{{ platform }}",{% endfor %}
+          {% if management_tools %}"integrations/management",{% endif %}
+          {% if agent_setup %}"integrations/agents",{% endif %}
+          {% for language in languages | unique | sort(reverse=true) %}"languages/{{ language }}",{% endfor %}
+          {% if docker_development %}"integrations/docker",{% endif %}
+          {% if renovate %}"integrations/renovate",{% endif %}
+          {% if release %}"integrations/release",{% endif %}
+          {% for answer, enabled in _copier_answers | dictsort
+             if answer.startswith('integration_') and enabled is sameas true %}
+          "integrations/{{ answer.split('_', 1)[1] }}",
+          {% endfor %}
+        ]
+
+feature_files:
+    type: yaml
+    when: false
+    default: >-
+        {% import 'parts/modules.jinja' as modules with context %}
+        {{ modules.files() }}

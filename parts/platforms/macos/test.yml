@@ -1,0 +1,5 @@
+answers:
+  platforms: [macos]
+contains:
+  .gitignore: "GitHub Global: macOS"
+  flake.nix: aarch64-darwin

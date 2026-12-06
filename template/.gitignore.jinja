@@ -1,28 +1,3 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 # direnv
-.direnv
-
-{%- if 'windows' in platforms %}
-
-# mise
-mise.local.toml
-{%- endif %}
-{%- if 'linux' in platforms %}
-
-{% include 'parts/gitignore/linux.gitignore' -%}
-{%- endif %}
-{%- if 'macos' in platforms %}
-
-{% include 'parts/gitignore/macos.gitignore' -%}
-{%- endif %}
-{%- if 'windows' in platforms %}
-
-{% include 'parts/gitignore/windows.gitignore' -%}
-{%- endif %}
-{%- if 'python' in languages %}
-
-{% include 'parts/gitignore/python.gitignore' -%}
-{%- endif %}
-{%- if 'nuxt' in languages %}
-
-{% include 'parts/gitignore/nuxt.gitignore' -%}
-{%- endif %}
+.direnv{{ modules.fragments('gitignore-preamble.jinja') }}{{ modules.fragments('gitignore', '\n\n') }}

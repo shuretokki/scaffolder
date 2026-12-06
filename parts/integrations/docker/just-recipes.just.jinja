@@ -1,0 +1,51 @@
+
+# Build and load the contributor image on Linux or WSL.
+[group("development")]
+[positional-arguments]
+[script("sh")]
+[unix]
+image *args:
+    set -eu
+
+    fail() { printf '%s\n' "$*" >&2; exit 1; }
+
+    if [ "$#" -ne 0 ]; then
+        printf '%s\n' 'Usage: CONTAINER_ENGINE=podman|docker just image' >&2
+        case $1 in -h|--help) exit 0 ;; *) exit 2 ;; esac
+    fi
+
+    if [ "$(uname -s)" != Linux ]; then
+        fail 'Run this recipe on Linux or in WSL.'
+    fi
+    engine=${CONTAINER_ENGINE:-}
+    if [ -z "$engine" ]; then
+        if command -v podman >/dev/null 2>&1; then engine=podman; else engine=docker; fi
+    fi
+    case $engine in podman|docker) ;; *) fail 'CONTAINER_ENGINE must be podman or docker.' ;; esac
+    command -v "$engine" >/dev/null 2>&1 || fail "Install or enable $engine to build the image."
+
+    root=$(pwd -P)
+    [ ! -L "$root/nix" ] || fail 'Refusing a symlinked nix/ build context.'
+    [ -d "$root/nix" ] || fail 'Expected a nix/ build context.'
+    [ -z "$(find "$root/nix" ! -type d ! -type f -print -quit)" ] || fail 'Expected regular files in nix/.'
+    scratch=$(mktemp -d "${TMPDIR:-/tmp}/image.XXXXXXXX")
+    trap 'rm -rf -- "$scratch"' EXIT
+    trap 'exit 1' HUP INT TERM
+    context=$scratch/context
+    mkdir "$context"
+
+    for file in flake.nix flake.lock; do
+        [ -f "$root/$file" ] && [ ! -L "$root/$file" ] || fail "Expected a regular build input: $file"
+        cp "$root/$file" "$context/"
+    done
+    cp -R "$root/nix" "$context/"
+
+    "$engine" run --rm --pull=missing --security-opt=no-new-privileges \
+        --volume "$context:/build-context:ro,Z" \
+        docker.io/nixos/nix:2.28.5 sh -eu -c '
+            archive=$(nix --extra-experimental-features "nix-command flakes" \
+                --option sandbox false \
+                build --no-link --no-update-lock-file --print-out-paths path:/build-context#image)
+            exec cat "$archive"
+        ' > "$scratch/image.tar.gz"
+    "$engine" load -i "$scratch/image.tar.gz"

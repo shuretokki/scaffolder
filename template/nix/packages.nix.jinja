@@ -1,6 +1,7 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 pkgs:
 
-  # Add each tool of this project here.{% if 'windows' in platforms %} Pin the same tool in .config/mise.toml.{% endif %}
+  # Add each tool of this project here.{{ modules.fragments('nix-package-note.jinja') }}
 [
   pkgs.actionlint
   pkgs.copier
@@ -16,17 +17,5 @@ pkgs:
   pkgs.typos
   pkgs.uv
   pkgs.yamllint
-  pkgs.zizmor
-{%- if management_tools %}
-{%- include 'parts/integrations/management/nix-packages.nix.jinja' %}
-{%- endif %}
-{%- if 'nuxt' in languages %}
-{%- include 'parts/languages/nuxt/nix-packages.nix.jinja' %}
-{%- endif %}
-{%- if agent_setup %}
-  pkgs.dotagents
-{%- endif %}
-{%- if release %}
-  pkgs.knope
-{%- endif %}
+  pkgs.zizmor{{ modules.fragments('nix-packages.nix.jinja') }}{{ modules.fragments('nix-extra-packages.nix.jinja') }}
 ]
