@@ -6,7 +6,7 @@ Separate package lists let the development shell and contributor image drift. Th
 
 ## What Changes
 
-- Share the Nix package list and devenv package revisions between the shell and the image.
+- Share the Nix package list between the shell and the image. Build the image with the pins in `flake.lock`.
 - Build a non-root contributor image and provide `scripts/build-image` for hosts without Nix.
 - **BREAKING** Rename the image output to `image` and remove `okf-rs`, its package pins, and the setup step that created `okf.toml`. Keep Beads and OpenSpec available through `management_tools`.
 

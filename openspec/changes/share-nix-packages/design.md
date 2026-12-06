@@ -7,9 +7,8 @@ Copier's `docker_development` answer gates image files. Its management, agent, r
 ## Decisions
 
 - Always render `nix/packages.nix` and import it from devenv and the optional image. Keep the management package fragment and the existing language and platform fragments.
-- Resolve both package revisions through `devenv.lock`. Supply a starter lock with Docker-enabled renders and preserve a project's existing lock during updates.
-- After `devenv update` refreshes the root `devenv.lock`, copy it to `template/devenv.lock`. The template tests compare the two files byte for byte.
-- Keep a Linux-only flake output for hosts with Nix. The builder script uses a staged context with the lock and Nix modules so it can run before the checkout enters Git.
+- Pass the flake's package set into `nix/image.nix`. Use the locked wrapper and upstream flake inputs for the image's revision labels.
+- Keep a Linux-only flake output for hosts with Nix. The builder stages `flake.nix`, `flake.lock`, and `nix/`, then builds the output with `--no-update-lock-file`.
 - Use uid and gid 1000 for the default runtime, a writable `/tmp`, and a read-only checkout for offline checks.
 
 ## Migration Plan

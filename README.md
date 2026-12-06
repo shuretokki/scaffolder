@@ -211,8 +211,8 @@ archive=$(nix build --no-link --no-update-lock-file --print-out-paths "path:$PWD
 
 The script runs the official Nix builder image and loads the result into your
 engine. It needs network access and several GiB of container storage. It mounts
-only copies of the build files and uses a disposable Nix store. Use a checkout
-you trust because the builder runs with Nix sandboxing disabled.
+copies of `flake.nix`, `flake.lock`, and `nix/` and uses a disposable Nix store.
+Use a checkout you trust because the builder runs with Nix sandboxing disabled.
 
 ```sh
 CONTAINER_ENGINE="$engine" sh scripts/build-image
@@ -220,7 +220,7 @@ CONTAINER_ENGINE="$engine" sh scripts/build-image
 
 #### Run the checks
 
-Both builds use the package revisions in `devenv.lock` and load
+Both builds use the package revisions in `flake.lock` and load
 `scaffolder:contributor`. Run its default `just check` command with the checkout
 mounted read-only and networking disabled. The image defaults to uid and gid 1000.
 

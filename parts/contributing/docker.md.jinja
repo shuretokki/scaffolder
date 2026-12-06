@@ -9,9 +9,8 @@ a POSIX shell with a Linux container engine. Set `engine=podman` to use Podman.
 engine=docker
 ```
 
-Copier supplies `devenv.lock` and `flake.lock` when you enable this module and
-preserves existing locks. Commit both with your project. The image uses the
-package revisions from `devenv.lock`.
+Copier supplies `flake.lock` when you enable this module and preserves your
+existing flake lock. Commit it with your project to pin the image inputs.
 Build the archive on a Linux host with flakes enabled:
 
 ```sh
@@ -20,8 +19,8 @@ archive=$(nix build --no-link --no-update-lock-file --print-out-paths "path:$PWD
 ```
 
 Without host Nix, use the build script. It needs network access and several
-GiB of free container storage. The builder reads copies of the devenv lock
-and the Nix modules. Use a project you trust because the builder runs with
+GiB of free container storage. The builder reads copies of `flake.nix`,
+`flake.lock`, and `nix/`. Use a project you trust because the builder runs with
 Nix sandboxing disabled.
 
 ```sh

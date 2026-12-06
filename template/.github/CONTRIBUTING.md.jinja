@@ -94,7 +94,7 @@ Management recipes live in `management.just`.
 
 Add each tool to `nix/packages.nix`{% if 'windows' in platforms %} and pin it in `.config/mise.toml`{% endif %}. Never install tools globally.
 {%- if docker_development %}
-Devenv and the contributor image both use this package list.
+The contributor image uses this package list with the pins in `flake.lock`.
 {%- endif %}
 
 ### Update from the template

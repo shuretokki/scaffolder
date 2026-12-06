@@ -4,12 +4,13 @@
 
 ### Requirement: Contributor image shares the development package set
 
-The Linux contributor image SHALL share `nix/packages.nix` with devenv and use the package revisions from `devenv.lock`.
+The Linux contributor image SHALL share `nix/packages.nix` with devenv and use the package revisions from `flake.lock`.
 
 #### Scenario: Build a contributor image
 
 - **WHEN** the image is built from the `image` flake output or `scripts/build-image`
-- **THEN** its OCI labels record the wrapper and upstream nixpkgs revisions from `devenv.lock`
+- **THEN** its OCI labels record the wrapper and upstream nixpkgs revisions from the locked flake inputs
+- **AND** the build uses the existing lock without updating it
 
 ### Requirement: Contributor image runs checks as a regular user
 
