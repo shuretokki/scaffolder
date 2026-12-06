@@ -3,6 +3,20 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.0 (2026-12-06)
+
+### Breaking Changes
+
+- share contributor packages and drop okf (#101)
+
+### Features
+
+- move modules to .config/just, add image and close recipes (#108)
+
+### Fixes
+
+- run shared recipes on native Windows (#99)
+
 ## 0.0.6 (2026-12-02)
 
 ### Features
