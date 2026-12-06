@@ -49,7 +49,7 @@ def test_render_without_nuxt(copie, scratch_template, answers):
         assert "bun.enable" not in text, name
         assert "bun install" not in text, name
         assert "nuxt" not in text.lower(), name
-        assert "node_modules" not in text, name
+        assert ("node_modules" in text) is (name == ".config/yamllint.yaml"), name
 
 
 def test_add_nuxt(copie, scratch_template, answers):
