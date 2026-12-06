@@ -7,7 +7,7 @@ _answers_file: .copier-answers.yml
 # Copier 9.17 reads one pattern per entry. Each file therefore gets its own line.
 _exclude:
     - "{% if 'windows' not in platforms %}/.config/mise.toml{% endif %}"
-    - "{% if not management_tools %}/.config/just/management.just{% endif %}"
+    - "{% if not management_tools %}/.config/just/pm.just{% endif %}"
     - "{% if not agent_setup %}/.config/just/agents.just{% endif %}"
     - "{% if not docker_development %}/nix/image.nix{% endif %}"
     - "{% if not docker_development %}/flake.lock{% endif %}"
@@ -70,7 +70,7 @@ languages:
 
 management_tools:
     type: bool
-    help: Add openspec (change specs) and bd (issue tracker) to the project.
+    help: Add openspec (change specs), bd (issue tracker) and the pm just module.
     default: true
 
 agent_setup:

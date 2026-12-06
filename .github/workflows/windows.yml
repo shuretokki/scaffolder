@@ -57,6 +57,6 @@ jobs:
       - name: Install the commit hook
         run: mise exec -- just hooks
       - name: Rebuild the issue database
-        run: mise exec -- just management bootstrap
-      - name: Run the management recipes
-        run: mise exec -- just management ready
+        run: mise exec -- just pm bootstrap
+      - name: List ready issues
+        run: mise exec -- just pm ready

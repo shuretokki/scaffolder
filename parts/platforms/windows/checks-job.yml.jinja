@@ -24,7 +24,7 @@
         run: just hooks
 {%- endraw %}
 {%- if management_tools %}{% raw %}
-      - name: Run the management recipes
-        run: just management ready
+      - name: List ready issues
+        run: just pm ready
 {%- endraw %}
 {%- endif -%}
