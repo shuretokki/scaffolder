@@ -3,6 +3,13 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.1 (2026-12-06)
+
+### Features
+
+- add the strict language module (#120)
+- use specscore under docs (#122)
+
 ## 0.1.0 (2026-12-06)
 
 ### Breaking Changes
