@@ -11,16 +11,17 @@ from yaml import safe_load
 
 
 NEXT_TAG = "v0.0.2"
-MODULES = sorted(ROOT.glob("parts/*/*/test.yml"))
-OFF = {
-    "platforms": [],
-    "languages": [],
-    "management_tools": False,
-    "agent_setup": False,
-    "docker_development": False,
-    "renovate": False,
-    "release": False,
+MODULES = {
+    path: safe_load(path.read_text(encoding="utf-8"))
+    for path in sorted(ROOT.glob("parts/*/*/test.yml"))
 }
+OFF = {}
+for case in MODULES.values():
+    for key, value in case["answers"].items():
+        if isinstance(value, list):
+            OFF[key] = []
+        elif value is True:
+            OFF[key] = False
 
 
 def assert_module_output(project: Path, module: Path, enabled: bool) -> None:
@@ -28,7 +29,7 @@ def assert_module_output(project: Path, module: Path, enabled: bool) -> None:
     if manifest.is_file():
         for path in safe_load(manifest.read_text(encoding="utf-8")):
             assert (project / path).is_file() is enabled, path
-    for path, text in safe_load(module.read_text(encoding="utf-8"))["contains"].items():
+    for path, text in MODULES[module]["contains"].items():
         output = project / path
         present = output.is_file() and text in output.read_text(encoding="utf-8")
         assert present is enabled, (path, text)
@@ -36,7 +37,7 @@ def assert_module_output(project: Path, module: Path, enabled: bool) -> None:
 
 @pytest.mark.parametrize("module", MODULES, ids=lambda path: path.parent.name)
 def test_each_module_renders_alone(tmp_path, scratch_template, answers, module):
-    selected = safe_load(module.read_text(encoding="utf-8"))["answers"]
+    selected = MODULES[module]["answers"]
     run_copy(str(scratch_template), tmp_path, data={**answers, **OFF, **selected}, defaults=True)
     for candidate in MODULES:
         assert_module_output(tmp_path, candidate, enabled=candidate == module)
@@ -46,8 +47,8 @@ def test_each_module_renders_alone(tmp_path, scratch_template, answers, module):
 def test_modules_render_together(tmp_path, scratch_template, answers, enabled):
     selected = dict(OFF)
     if enabled:
-        for module in MODULES:
-            for key, value in safe_load(module.read_text(encoding="utf-8"))["answers"].items():
+        for case in MODULES.values():
+            for key, value in case["answers"].items():
                 selected[key] = selected[key] + value if isinstance(value, list) else value
     run_copy(str(scratch_template), tmp_path, data={**answers, **selected}, defaults=True)
     for module in MODULES:
