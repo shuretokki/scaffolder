@@ -3,7 +3,7 @@
 ### Management
 
 - `bd` holds tasks and issues in `.beads`. Pass multiple IDs to `just pm close` to close them together. Set `github.repository` in Beads to sync the closed issues to GitHub. The recipe uses `gh` to verify linked issues.
-- On a fresh clone, run `just pm bootstrap` once. It rebuilds the issue database from `.beads/issues.jsonl`.
+- On a fresh clone, run `just pm bootstrap` to rebuild the issue database from `.beads/issues.jsonl`. Then run `just pm ready` to list ready issues.
 - SpecScore holds change specs in `docs/spec/`. Use `docs/` as the project root and write a change before work that alters tools, recipes or checks.
 - Before creating a Feature, set `project.org` and `project.repo` in `docs/specscore.yaml` to your GitHub owner and repository if Copier left them incomplete.
 - Run `just pm validate` before opening a pull request that changes the specs.

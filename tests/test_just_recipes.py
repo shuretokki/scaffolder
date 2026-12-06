@@ -79,6 +79,45 @@ def test_windows_keeps_drift(render):
     assert "  node_modules/\n" in (project / ".config/yamllint.yaml").read_text()
 
 
+@pytest.mark.parametrize("platforms", [["linux"], ["windows"], ["linux", "windows"]])
+def test_modules_use_root_windows_shell(render, platforms):
+    project = render(platforms=platforms, management_tools=True, agent_setup=True)
+    shell = '[windows]\nset shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]'
+    assert shell in (project / "justfile").read_text()
+    modules = sorted((project / ".config/just").glob("*.just"))
+    assert {module.stem for module in modules} >= {"pm", "agents"}
+    for module in modules:
+        assert shell in module.read_text(), module
+
+
+@pytest.mark.parametrize("management", [False, True])
+def test_windows_ci_bootstraps_before_ready(render, management):
+    project = render(platforms=["windows"], management_tools=management)
+    workflow = safe_load((project / ".github/workflows/checks.yml").read_text())
+    commands = [step.get("run") for step in workflow["jobs"]["windows"]["steps"]]
+    if management:
+        ready = commands.index("just pm ready")
+        assert ready > 0 and commands[ready - 1] == "just pm bootstrap"
+    else:
+        assert "just pm bootstrap" not in commands
+        assert "just pm ready" not in commands
+
+
+@pytest.mark.parametrize("windows", [False, True])
+@pytest.mark.parametrize("management", [False, True])
+def test_contributing_documents_platform_and_clone_setup(render, windows, management):
+    project = render(platforms=["windows" if windows else "linux"], management_tools=management)
+    guide = (project / ".github/CONTRIBUTING.md").read_text()
+    assert ("Native Windows requires PowerShell 7" in guide) is windows
+    assert ("run recipes through `mise exec -- just`" in guide) is windows
+    if management:
+        fresh_clone = next(line for line in guide.splitlines() if "On a fresh clone" in line)
+        assert fresh_clone.index("`just pm bootstrap`") < fresh_clone.index("`just pm ready`")
+    else:
+        assert "`just pm bootstrap`" not in guide
+        assert "`just pm ready`" not in guide
+
+
 @pytest.mark.parametrize("platforms", [["linux"], ["linux", "macos", "windows"]])
 def test_flake_always_installs_just(render, platforms):
     project = render(platforms=platforms)
@@ -211,13 +250,21 @@ def test_clean_follows_languages(render, just, platforms, languages, language_di
     assert (project / "README.md").exists()
 
 
-def test_hooks_preserves_existing_custom_hook(render, just):
-    project = render(platforms=["linux", "windows"])
+@pytest.mark.parametrize(("platforms", "prek"), [
+    (["linux"], "prek"),
+    (["windows"], "mise exec -- prek"),
+    (["linux", "windows"], "mise exec -- prek"),
+])
+def test_hook_shims_follow_platform_and_preserve_custom_hooks(render, just, platforms, prek):
+    project = render(platforms=platforms, languages=["typescript"])
     git(project, "init", "-q")
     just(project, "hooks")
     hook = project / ".git/hooks/pre-commit"
-    installed = b"#!/bin/sh\n# written by just hooks\nexec prek run --config .config/prek.yaml --stage pre-commit\n"
+    header = "#!/bin/sh\n# written by just hooks\n"
+    installed = f"{header}exec {prek} run --config .config/prek.yaml --stage pre-commit\n".encode()
+    commit_msg = f'{header}exec {prek} hook-impl --config .config/prek.yaml --hook-type commit-msg -- "$@"\n'
     assert hook.read_bytes() == installed
+    assert (project / ".git/hooks/commit-msg").read_bytes() == commit_msg.encode()
     just(project, "hooks")
     assert hook.read_bytes() == installed
     custom = b"#!/bin/sh\nexit 0\n"

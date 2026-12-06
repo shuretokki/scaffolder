@@ -1,5 +1,8 @@
 {% raw %}set working-directory := "../.."
 
+[windows]
+set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
+
 # Create the management folders in a fresh project.
 [group("pm")]
 init:

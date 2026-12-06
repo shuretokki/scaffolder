@@ -1,5 +1,8 @@
 {% raw %}set working-directory := "../.."
 
+[windows]
+set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
+
 # Initialize agent setup for Claude Code.
 [group("agents")]
 init:
