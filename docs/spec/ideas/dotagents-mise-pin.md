@@ -52,7 +52,6 @@ A render with agent setup and Windows pins dotagents in mise, and one without ag
 | Must-be-true | mise installs the scoped npm package on Windows | Run `mise exec npm:@sentry/dotagents@3.5.0 -- dotagents --version` |
 | Should-be-true | The pin renders only with agent setup and Windows | Run `tests/test_agent_setup.py` |
 
-
 ## SpecScore Integration
 
 - **New Features this would create:** none
