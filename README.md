@@ -32,7 +32,7 @@ You can install the tools in 2 ways:
 
 ## Install
 
-You need `git` and [copier](https://copier.readthedocs.io) 9 or later.
+You need `git` and [Copier](https://copier.readthedocs.io) 9.5 or later.
 
 To work on the template itself, clone it and open the default shell. For a smaller shell with Copier and Git, run `nix develop .#copier`.
 
@@ -110,6 +110,7 @@ To contribute:
 3. Run `just check` before you push.
 
 Plan each change to the template with `openspec` before you build it.
+See [the contributor guide](.github/CONTRIBUTING.md) to add a template module.
 
 Run `just pm close <id>` to close a Beads issue and verify its state.
 Pass multiple IDs to close them together. With `github.repository` set in
