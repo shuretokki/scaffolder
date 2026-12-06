@@ -6,19 +6,13 @@ on:
       - "template/**"
       - "parts/**"
       - "tests/**"
-      - ".config/just/**"
+      - ".config/**"
       - ".github/workflows/**"
       - .beads/config.yaml
       - .beads/issues.jsonl
       - .beads/metadata.json
       - copier.yml
       - justfile
-      - mise.toml
-      - mise.lock
-      - ".mise/locks/**"
-      - .rumdl.toml
-      - .typos.toml
-      - .yamllint.yaml
   workflow_dispatch:
 
 permissions: {}

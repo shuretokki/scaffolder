@@ -124,7 +124,7 @@ mise exec -- uv run --project tests pytest tests
 With Nix, run `nix develop .#tests -c uv run --project tests pytest tests`.
 
 Add Nix packages to `nix/packages.nix`. Both the flake shell and the contributor image
-use that list. Add the corresponding native tool pin to `mise.toml` when needed.
+use that list. Add the corresponding native tool pin to `.config/mise.toml` when needed.
 
 ### Run Scaffolder checks in a Linux container
 

@@ -31,14 +31,15 @@ check: lint actions links
 [parallel]
 lint: typos yamllint
 
+# Check spelling with the repository dictionary.
 [group("checks")]
 typos *args:
-    {{ require("typos") }} {{ args }}
+    {{ require("typos") }} --config .config/typos.toml {{ args }}
 
 # Lint every YAML file in strict mode.
 [group("checks")]
 yamllint *paths=".":
-    {{ require("yamllint") }} --strict {{ paths }}
+    {{ require("yamllint") }} --strict --config-file .config/yamllint.yaml {{ paths }}
 
 # Check workflows with actionlint, zizmor and pinact.
 [group("checks")]
@@ -178,7 +179,6 @@ doctor:
     {{ require("pinact") }} --version
     {{ require("lychee") }} --version
 
-# Patch mismatches only warn, because nixpkgs trails each release by days.
 # Compare each installed tool with its pin in mise.toml.
 [group("info")]
 [script("bash")]
@@ -202,12 +202,12 @@ drift:
         fi
         have="$("$bin" "${version_arg[$bin]:---version}" 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
         if [[ "${have%.*}" != "${pin%.*}" ]]; then
-            echo "drift: $bin is $have, mise.toml pins $pin"
+            echo "drift: $bin is $have, .config/mise.toml pins $pin"
             failed=1
         elif [[ "$have" != "$pin" ]]; then
-            echo "warn: $bin is $have, mise.toml pins $pin"
+            echo "warn: $bin is $have, .config/mise.toml pins $pin"
         fi
-    done < mise.toml
+    done < .config/mise.toml
     exit "$failed"
 
 # Build and load the contributor image on Linux or WSL.
