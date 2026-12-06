@@ -222,7 +222,7 @@ url_api = "https://api.github.com/repos/simonwhitaker/gibo/releases/assets/41010
 
 [[tools."npm:@fission-ai/openspec"]]
 version = "1.16.0"
-aube = { path = ".mise/locks/npm-fission-ai-openspec/1.16.0", digest = "sha256:2dec81d1b0572cce18d982a411ee8778ab5c25a6e54f8f6a5fb8af96c166baa3" }
+aube = { path = "mise/locks/npm-fission-ai-openspec/1.16.0", digest = "sha256:2dec81d1b0572cce18d982a411ee8778ab5c25a6e54f8f6a5fb8af96c166baa3" }
 backend = "npm:@fission-ai/openspec"
 specifiers = ["1.16.0"]
 
@@ -230,4 +230,4 @@ specifiers = ["1.16.0"]
 version = "1.37.1"
 backend = "pipx:yamllint"
 specifiers = ["1.37.1"]
-uv = { path = ".mise/locks/pipx-yamllint/1.37.1", digest = "sha256:2ea1d610c40f70e5c2face676f980f3a6b97cca176f5a9b278d2cdab5e77ca56" }
+uv = { path = "mise/locks/pipx-yamllint/1.37.1", digest = "sha256:2ea1d610c40f70e5c2face676f980f3a6b97cca176f5a9b278d2cdab5e77ca56" }

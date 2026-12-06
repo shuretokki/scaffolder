@@ -43,13 +43,13 @@ SPDX-License-Identifier = "CC0-1.0"
 path = [
   "copier.yml",
   ".envrc",
-  ".yamllint.yaml",
-  ".rumdl.toml",
-  ".gitleaks.toml",
+  ".config/yamllint.yaml",
+  ".config/rumdl.toml",
+  ".config/gitleaks.toml",
   ".gitattributes",
-  "renovate.json",
+  ".github/renovate.json",
   "knope.toml",
-  "mise.toml",
+  ".config/mise.toml",
   "justfile",
   ".config/just/pm.just",
   ".github/workflows/**",
@@ -113,7 +113,7 @@ SPDX-License-Identifier = "CC0-1.0"
 [[annotations]]
 path = [
   "REUSE.toml",
-  ".typos.toml",
+  ".config/typos.toml",
   ".gitignore",
   "template/.gitignore.jinja",
   "template/REUSE.toml.jinja",
@@ -122,8 +122,8 @@ path = [
   "template/flake.lock",
   "version.txt",
   "template/version.txt",
-  "mise.lock",
-  ".mise/locks/**",
+  ".config/mise.lock",
+  ".config/mise/locks/**",
   "CHANGELOG.md",
   ".changeset/**",
 ]

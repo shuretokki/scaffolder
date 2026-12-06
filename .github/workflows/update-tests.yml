@@ -12,8 +12,9 @@ on:
       - flake.nix
       - flake.lock
       - justfile
-      - mise.toml
-      - mise.lock
+      - .config/mise.toml
+      - .config/mise.lock
+      - ".config/mise/locks/**"
       - .github/workflows/update-tests.yml
   workflow_dispatch:
 
