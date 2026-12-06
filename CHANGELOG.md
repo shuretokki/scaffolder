@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.0.6 (2026-12-02)
+
+### Features
+
+- add nix-built container development (#95)
+
 ## 0.0.5 (2026-11-29)
 
 ### Features
