@@ -38,7 +38,7 @@ A pull request merges as one squashed commit once the required checks pass.
 ### Tools
 
 With Nix, run commands inside `devenv shell`. Direnv enters it when you open this folder.
-Without Nix, install the tools that `devenv.nix` lists. Never install them globally.
+Without Nix, install the tools listed in `nix/packages.nix` for the project.
 {%- if 'windows' in platforms %}
 Windows contributors install the tools with `mise install`. Pins live in `.config/mise.toml`.
 {%- endif %}
@@ -67,7 +67,7 @@ Windows contributors install the tools with `mise install`. Pins live in `.confi
 | Task | Edit |
 | --- | --- |
 | Add a recipe | `justfile`{% if management_tools %}, or `management.just` for management recipes{% endif %}{% if agent_setup %}, or `agents.just` for agent recipes{% endif %} |
-| Add a tool or package | `devenv.nix`{% if 'windows' in platforms %} and `.config/mise.toml`{% endif %}{% if docker_development %}; use `nix/check-tools.nix` for shared check tools{% endif %} |
+| Add a tool or package | `nix/packages.nix`{% if 'windows' in platforms %} and `.config/mise.toml`{% endif %} |
 | Change a check | `justfile` and `.github/workflows/checks.yml` |
 {%- if 'nuxt' in languages %}
 | Add a Nuxt package | `bun add <package>` |
@@ -92,9 +92,9 @@ Management recipes live in `management.just`.
 
 ### Add a tool or package
 
-Add each tool to the package list in `devenv.nix`{% if 'windows' in platforms %} and pin it in `.config/mise.toml`{% endif %}. Never install tools globally.
+Add each tool to `nix/packages.nix`{% if 'windows' in platforms %} and pin it in `.config/mise.toml`{% endif %}. Never install tools globally.
 {%- if docker_development %}
-Put tools that both devenv and the container use for `just check` in `nix/check-tools.nix` instead.
+Devenv and the contributor image both use this package list.
 {%- endif %}
 
 ### Update from the template

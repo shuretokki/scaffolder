@@ -4,7 +4,6 @@ init:
     bd init --skip-agents --skip-hooks
     bd config set export.auto true
     openspec init --tools none
-    okf-rs init --no-agent-files
 
 [doc("Rebuild the issue database from .beads/issues.jsonl after a clone.")]
 [group("management")]

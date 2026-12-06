@@ -39,7 +39,7 @@
           };
 
           packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) {
-            development-image = import ./nix/development-image.nix pkgs;
+            image = import ./nix/image.nix { inherit system; };
           };
         };
     };

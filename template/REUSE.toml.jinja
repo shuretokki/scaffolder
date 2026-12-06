@@ -41,8 +41,10 @@ path = [
   ".config/gitleaks.toml",
   ".github/workflows/**",
   "flake.nix",
+  "nix/packages.nix",
 {%- if docker_development %}
-  "nix/*.nix",
+  "nix/image.nix",
+  "scripts/build-image",
 {%- endif %}
   "justfile",
 {%- if 'windows' in platforms %}
@@ -56,7 +58,6 @@ path = [
 {%- endif %}
   "{{ _copier_conf.answers_file }}",
 {%- if management_tools %}
-  "okf.toml",
   "openspec/**",
 {%- endif %}
 ]

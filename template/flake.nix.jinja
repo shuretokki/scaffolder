@@ -24,7 +24,7 @@
 
       perSystem =
 {%- if docker_development %}
-        { inputs', lib, pkgs, ... }:
+        { inputs', lib, pkgs, system, ... }:
 {%- else %}
         { inputs', pkgs, ... }:
 {%- endif %}
@@ -35,7 +35,7 @@
 {%- if docker_development %}
 
           packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-            development-image = import ./nix/development-image.nix pkgs;
+            image = import ./nix/image.nix { inherit system; };
           };
 {%- endif %}
         };

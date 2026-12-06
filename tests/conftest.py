@@ -9,7 +9,7 @@ import pytest
 from copier import run_update
 
 ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE_FILES = ["copier.yml", "template", "parts"]
+TEMPLATE_FILES = [".gitattributes", "copier.yml", "template", "parts"]
 TAG = "v0.0.1"
 ANSWERS = {
     "project_name": "demo-project",

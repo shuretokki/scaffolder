@@ -91,9 +91,10 @@ def test_copy_and_update_in_rootless_podman(tmp_path, answers):
         assert (project / ".beads/metadata.json").is_file()
         assert (project / ".beads/embeddeddolt").is_dir()
         assert (project / "openspec/config.yaml").is_file()
-        assert (project / "okf.toml").is_file()
+        assert not (project / "okf.toml").exists()
         assert (project / "agents.toml").exists() is (name == "optional")
-        assert (project / "nix/development-image.nix").exists() is (name == "optional")
+        assert (project / "nix/packages.nix").is_file()
+        assert (project / "nix/image.nix").exists() is (name == "optional")
         assert (project / ".github/renovate.json").exists() is (name == "optional")
         assert (project / "knope.toml").exists() is (name == "optional")
         assert (project / "LICENSES/MIT.txt").stat().st_uid == os.getuid()
@@ -114,7 +115,7 @@ def test_copy_and_update_in_rootless_podman(tmp_path, answers):
     assert saved["_src_path"] == str(source)
     assert saved["_commit"] == NEXT_TAG
     assert saved["docker_development"] is True
-    assert (updated / "nix/development-image.nix").is_file()
+    assert (updated / "nix/image.nix").is_file()
     assert "Downstream content." in (updated / "README.md").read_text()
     license_file = updated / "LICENSES/0BSD.txt"
     assert license_file.stat().st_size > 0

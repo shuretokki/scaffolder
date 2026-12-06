@@ -200,26 +200,6 @@ url = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4
 url_api = "https://api.github.com/repos/gastownhall/beads/releases/assets/708951016"
 provenance = "github-attestations"
 
-[[tools."github:jyjeanne/okf-rs"]]
-version = "0.8.0"
-backend = "github:jyjeanne/okf-rs"
-specifiers = ["0.8.0"]
-
-[tools."github:jyjeanne/okf-rs"."platforms.linux-x64"]
-checksum = "sha256:f044c6f2d5986c4fb46674a4433b5ded7b64c8443ebbd41834748e00feb9ad02"
-url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985219"
-
-[tools."github:jyjeanne/okf-rs"."platforms.macos-arm64"]
-checksum = "sha256:c4f49d78c9e9fb21f2aa1d650dd1a66976747c48eb2499f7f6eedb8e423ba32d"
-url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985210"
-
-[tools."github:jyjeanne/okf-rs"."platforms.windows-x64"]
-checksum = "sha256:5e520b275d344dd031384b89a8174719bc1860433c7498a75390cbaba654f3a3"
-url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985215"
-
 [[tools."npm:@fission-ai/openspec"]]
 version = "1.16.0"
 aube = { path = ".mise/locks/npm-fission-ai-openspec/1.16.0", digest = "sha256:2dec81d1b0572cce18d982a411ee8778ab5c25a6e54f8f6a5fb8af96c166baa3" }

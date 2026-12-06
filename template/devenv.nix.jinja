@@ -5,49 +5,12 @@
   inputs,
   ...
 }:
-{%- if management_tools %}
-{%- include 'parts/integrations/management/devenv-let.nix.jinja' %}
-{%- endif %}
 {
   # https://devenv.sh/basics/
   env.GREET = "devenv";
 
   # https://devenv.sh/packages/
-  # Add each tool of this project here.{% if 'windows' in platforms %} Pin the same tool in .config/mise.toml.{% endif %}
-{%- if docker_development %}
-  packages = (import ./nix/check-tools.nix pkgs) ++ [
-{%- else %}
-  packages = [
-{%- endif %}
-    pkgs.git
-    pkgs.copier
-    pkgs.reuse
-    pkgs.uv
-    pkgs.python3
-{%- if not docker_development %}
-    pkgs.typos
-    pkgs.actionlint
-    pkgs.zizmor
-    pkgs.pinact
-    pkgs.yamllint
-{%- endif %}
-    pkgs.rumdl
-    pkgs.gitleaks
-{%- if not docker_development %}
-    pkgs.lychee
-    pkgs.just
-{%- endif %}
-{%- if agent_setup %}
-    pkgs.dotagents
-{%- endif %}
-{%- if release %}
-    pkgs.knope
-{%- endif %}
-{%- if management_tools %}
-{%- include 'parts/integrations/management/devenv-packages.nix.jinja' %}
-{%- else %}
-  ];
-{%- endif %}
+  packages = import ./nix/packages.nix pkgs;
 
   # https://devenv.sh/languages/
   # languages.rust.enable = true;

@@ -32,7 +32,7 @@ def test_render_with_release(copie, scratch_template, answers):
     reuse = (project / "REUSE.toml").read_text()
     assert '"knope.toml"' in reuse
     assert '"version.txt"' in reuse
-    assert "pkgs.knope" in (project / "devenv.nix").read_text()
+    assert "pkgs.knope" in (project / "nix/packages.nix").read_text()
 
 
 def test_render_without_release(copie, scratch_template, answers):
@@ -41,4 +41,4 @@ def test_render_without_release(copie, scratch_template, answers):
     for name in FILES:
         assert not (project / name).exists(), name
     assert "knope" not in (project / "REUSE.toml").read_text()
-    assert "knope" not in (project / "devenv.nix").read_text()
+    assert "knope" not in (project / "nix/packages.nix").read_text()
