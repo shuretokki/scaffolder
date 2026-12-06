@@ -68,9 +68,14 @@ links mode="--offline" *args:
 
 # Check licence headers.
 [group("checks")]
-[unix]
+[script("uv", "run", "--no-project", "--script")]
 reuse:
-    reuse lint
+    import shutil
+    import subprocess
+
+    reuse = shutil.which("reuse")
+    command = [reuse] if reuse else ["uvx", "--from", "reuse[charset-normalizer]==6.2.0", "reuse"]
+    raise SystemExit(subprocess.call([*command, "lint"]))
 
 # Pin every action to a commit SHA. This rewrites workflow files.
 [confirm("Rewrite the workflows to pin every action?")]
@@ -78,33 +83,37 @@ reuse:
 pin:
     {{ require("pinact") }} run
 
-{% endraw %}{% set lang_dirs = (['.venv', '.pytest_cache', '.ruff_cache'] if 'python' in languages else []) + (['.nuxt', '.output', 'node_modules'] if 'nuxt' in languages else []) %}{% set unix_dirs = ['.devenv', '.direnv'] + lang_dirs %}# Delete caches and build folders.
-[confirm("Delete {{ unix_dirs | join(' ') }}?")]
+{% endraw %}{% set lang_dirs = (['.venv', '.pytest_cache', '.ruff_cache'] if 'python' in languages else []) + (['.nuxt', '.output', 'node_modules'] if 'nuxt' in languages else []) %}{% set clean_dirs = ['.devenv', '.direnv'] + lang_dirs %}# Delete caches and build folders.
+[confirm("Delete {{ clean_dirs | join(' ') }}?")]
 [group("fixes")]
-[unix]
+[script("uv", "run", "--no-project", "--script")]
 clean:
-    rm -rf {{ unix_dirs | join(' ') }}
-{% if lang_dirs %}
-# Delete build folders.
-[confirm("Delete {{ lang_dirs | join(' ') }}?")]
-[group("fixes")]
-[windows]
-clean:
-    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue {{ lang_dirs | join(', ') }}
-{% endif %}{% raw %}
+    import shutil
+    from pathlib import Path
+
+    for path in map(Path, {{ clean_dirs | tojson }}):
+        if path.is_dir() and not path.is_symlink():
+            shutil.rmtree(path)
+        else:
+            path.unlink(missing_ok=True)
+{% raw %}
 # Any hook that it did not write stays untouched.
 # Install a pre-commit hook that runs the fast checks. Devenv installs its own hook.
 [group("fixes")]
-[unix]
+[script("uv", "run", "--no-project", "--script")]
 hooks:
-    hook="$(git rev-parse --git-path hooks/pre-commit)"; if [ -e "$hook" ] && ! grep -q "written by just hooks" "$hook"; then echo "$hook exists and was not written by just hooks."; exit 1; fi; printf '#!/bin/sh\n# written by just hooks\nexec just lint actionlint\n' > "$hook"; chmod +x "$hook"
+    import subprocess
+    from pathlib import Path
 
-# Any hook that it did not write stays untouched.
-# Install a pre-commit hook that runs the fast checks.
-[group("fixes")]
-[windows]
-hooks:
-    $hook = git rev-parse --git-path hooks/pre-commit; if ((Test-Path $hook) -and -not (Select-String -Quiet 'written by just hooks' $hook)) { Write-Error "$hook exists and was not written by just hooks."; exit 1 }; Set-Content -NoNewline -Encoding ascii $hook "#!/bin/sh`n# written by just hooks`nexec just lint actionlint`n"
+    hook = Path(subprocess.check_output(
+        ["git", "rev-parse", "--git-path", "hooks/pre-commit"], encoding="utf-8",
+    ).rstrip("\n"))
+    marker = b"written by just hooks"
+    if hook.is_symlink() or (hook.exists() and marker not in hook.read_bytes()):
+        raise SystemExit(f"{hook} exists and was not written by just hooks.")
+    hook.parent.mkdir(parents=True, exist_ok=True)
+    hook.write_bytes(b"#!/bin/sh\n# " + marker + b"\nexec just lint actionlint\n")
+    hook.chmod(hook.stat().st_mode | 0o111)
 
 # Print platform, project root and tool versions.
 [group("info")]
