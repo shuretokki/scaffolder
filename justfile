@@ -11,8 +11,8 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 [windows]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 
-[group("management")]
-mod management '.config/just/management.just'
+[group("pm")]
+mod pm '.config/just/pm.just'
 
 root := justfile_directory()
 system := os() + "/" + arch()

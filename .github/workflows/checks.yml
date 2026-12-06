@@ -136,6 +136,6 @@ jobs:
       - name: Install the commit hook
         run: just hooks
       - name: Rebuild the issue database
-        run: just management bootstrap
-      - name: Run the management recipes
-        run: just management ready
+        run: just pm bootstrap
+      - name: List ready issues
+        run: just pm ready

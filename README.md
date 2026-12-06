@@ -61,7 +61,7 @@ Copier will asks some questions:
 | `conduct_contact`  | Address or link for conduct reports. It must receive mail                                     |
 | `platforms`        | `linux`, `macos` and `windows`. Default: `linux`                                              |
 | `languages`        | `python` or `nuxt` (bun). Default: none                                                       |
-| `management_tools` | Adds `openspec` and `bd`. Default: on                                                         |
+| `management_tools` | Adds `openspec`, `bd` and the `pm` Just module. Default: on                                    |
 | `renovate`         | Adds Renovate. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
 | `copyright_holder` | Name for the copyright line in `REUSE.toml`                                                   |
 
@@ -173,7 +173,7 @@ To contribute:
 
 Plan each change to the template with `openspec` before you build it.
 
-Run `just management close <id>` to close a Beads issue and verify its state.
+Run `just pm close <id>` to close a Beads issue and verify its state.
 Pass multiple IDs to close them together. With `github.repository` set in
 Beads, the recipe syncs those IDs to GitHub. It uses `gh` to verify linked issues.
 
