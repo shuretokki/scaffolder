@@ -129,6 +129,8 @@ jobs:
         run: just doctor
       - name: Run the shared checks
         run: just check
+      - name: Verify the generated Gitignore parts
+        run: just gitignore check
       - name: Test rendered recipes
         env:
           PYTHONUTF8: "1"
