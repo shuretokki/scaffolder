@@ -1,7 +1,7 @@
 ## 1. Add the tool list
 
 - [x] 1.1 Add `mise.toml` at the root with every check tool, and commit its lock file.
-- [ ] 1.2 Install `reuse`, `openspec`, `br` and `okf-rs` through `mise` on a Windows runner.
+- [ ] 1.2 Install `reuse`, `openspec` and `br` through `mise` on a Windows runner.
 - [x] 1.3 Run each of them there, and record any tool that needs another backend.
 - [x] 1.4 Add `template/mise.toml.jinja` with the same list plus the tracker tools when `tracker_tools` is on.
 

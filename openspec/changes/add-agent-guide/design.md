@@ -1,6 +1,5 @@
 ## Context
 
-`okf-rs init` writes agent files only when it runs without `--no-agent-files`, and the template turns that off.
 No other file tells an agent what a rendered project offers.
 Those facts already live in `copier.yml`, `devenv.nix`, `mise.toml`, the `justfile` and the workflows.
 

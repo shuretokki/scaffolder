@@ -8,7 +8,7 @@ from copier import run_copy, run_update
 from yaml import safe_load
 
 NEXT_TAG = "v0.0.2"
-DOCKER_FILES = {"check-tools.nix", "development-image.nix"}
+DOCKER_FILES = {"packages.nix", "image.nix"}
 
 
 def render(source, project, answers):
@@ -27,12 +27,23 @@ def assert_docker_enabled(project):
     nix = project / "nix"
     assert nix.is_dir()
     assert {file.name for file in nix.iterdir()} == DOCKER_FILES
-    assert "development-image = import ./nix/development-image.nix" in (
-        project / "flake.nix"
-    ).read_text()
-    assert "import ./nix/check-tools.nix" in (project / "devenv.nix").read_text()
-    assert "./check-tools.nix" in (project / "nix/development-image.nix").read_text()
-    assert "Linux container" in (project / ".github/CONTRIBUTING.md").read_text()
+    flake = (project / "flake.nix").read_text()
+    assert "image = import ./nix/image.nix {" in flake
+    assert "inherit pkgs;" in flake
+    assert "inherit (inputs) nixpkgs;" in flake
+    assert "import ./nix/packages.nix pkgs" in (project / "devenv.nix").read_text()
+    definition = (nix / "image.nix").read_text()
+    assert "import ./packages.nix pkgs" in definition
+    assert definition.startswith("{ pkgs, nixpkgs }:")
+    assert 'User = "1000:1000"' in definition
+    assert '"TMPDIR=/tmp"' in definition
+    assert '"io.github.shuretokki.scaffolder.devenv-nixpkgs-revision" = nixpkgs.rev;' in definition
+    assert '"io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.inputs.nixpkgs-src.rev;' in definition
+    builder = (project / "scripts/build-image").read_text()
+    assert "--no-update-lock-file --print-out-paths path:/build-context#image" in builder
+    assert (project / "flake.lock").is_file()
+    assert not (project / "devenv.lock").exists()
+    assert "Linux container" in (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("docker_answer", [{}, {"docker_development": False}])
@@ -42,10 +53,12 @@ def test_docker_is_off_by_default(tmp_path, scratch_template, answers, docker_an
 
     saved = safe_load((project / ".copier-answers.yml").read_text())
     assert saved["docker_development"] is False
-    assert not (project / "nix").exists()
+    assert {file.name for file in (project / "nix").iterdir()} == {"packages.nix"}
+    assert not (project / "scripts").exists()
+    assert not (project / "devenv.lock").exists()
     assert not (project / "flake.lock").exists()
-    assert "development-image" not in (project / "flake.nix").read_text()
-    assert "Linux container" not in (project / ".github/CONTRIBUTING.md").read_text()
+    assert "./nix/image.nix" not in (project / "flake.nix").read_text()
+    assert "Linux container" not in (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("management_tools", [False, True])
@@ -58,9 +71,9 @@ def test_render_docker_module(tmp_path, scratch_template, answers, management_to
     )
 
     assert_docker_enabled(project)
-    definition = (project / "nix/development-image.nix").read_text()
-    assert ("beads" in definition) is management_tools
-    guide = (project / ".github/CONTRIBUTING.md").read_text()
+    packages = (project / "nix/packages.nix").read_text()
+    assert ("pkgs.beads" in packages) is management_tools
+    guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
     assert ("Linux-backed volume" in guide) is management_tools
 
 
@@ -79,7 +92,7 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
     project = tmp_path / "project"
     render(source, project, {**answers, "platforms": ["linux", "macos", "windows"]})
     flake = project / "flake.nix"
-    assert "development-image" not in flake.read_text()
+    assert "./nix/image.nix" not in flake.read_text()
     downstream = '  description = "Downstream description";\n'
     flake.write_text(flake.read_text().replace("  inputs = {\n", downstream + "  inputs = {\n"))
     mise = project / ".config/mise.toml"

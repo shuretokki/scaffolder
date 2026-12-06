@@ -61,7 +61,7 @@ Copier will asks some questions:
 | `conduct_contact`  | Address or link for conduct reports. It must receive mail                                     |
 | `platforms`        | `linux`, `macos` and `windows`. Default: `linux`                                              |
 | `languages`        | `python` or `nuxt` (bun). Default: none                                                       |
-| `management_tools` | Adds `openspec`, `bd` and `okf-rs`. Default: on                                               |
+| `management_tools` | Adds `openspec` and `bd`. Default: on                                                         |
 | `renovate`         | Adds Renovate. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
 | `copyright_holder` | Name for the copyright line in `REUSE.toml`                                                   |
 
@@ -173,12 +173,21 @@ To contribute:
 
 Plan each change to the template with `openspec` before you build it.
 
+Run `uv run --project tests pytest tests` in the devenv shell for the full
+template suite. On native Windows, run the render and recipe tests that can
+skip Copier's setup tasks:
+
+```sh
+mise exec -- uv run --project tests pytest tests/test_docker_development.py tests/test_management_off.py tests/test_just_recipes.py
+```
+
+Add Nix packages to `nix/packages.nix`. Both devenv and the contributor image
+use that list. Add the corresponding native tool pin to `mise.toml` when needed.
+
 ### Run Scaffolder checks in a Linux container
 
 This route runs `just check` on the Scaffolder checkout. Run these commands from
 its root in a POSIX shell with a container engine in Linux container mode.
-The build and check commands were verified on Linux x86-64 with rootless Podman.
-Docker, macOS, Windows, and ARM64 have not been verified.
 
 Choose your engine for the commands below:
 
@@ -194,48 +203,35 @@ On an x86-64 Linux host with Nix and flakes enabled, build the archive and load
 it into your engine:
 
 ```sh
-archive=$(nix build --no-link --no-update-lock-file --print-out-paths .#development-image) &&
+archive=$(nix build --no-link --no-update-lock-file --print-out-paths "path:$PWD#image") &&
   "$engine" load --input "$archive"
 ```
 
 #### Build without host Nix (contributors)
 
-Use the official Nix builder image. The builder needs network access for the
-locked inputs and Nix binary cache. It gets a read-only copy of the build files
-and uses its own Nix store, without a host Nix mount or an engine socket. Nix
-sandboxing is disabled inside the disposable builder; use a checkout you trust.
-Allow several GiB of free space in container storage for the build.
+The script runs the official Nix builder image and loads the result into your
+engine. It needs network access and several GiB of container storage. It mounts
+copies of `flake.nix`, `flake.lock`, and `nix/` and uses a disposable Nix store.
+Use a checkout you trust because the builder runs with Nix sandboxing disabled.
 
 ```sh
-(
-  set -eu
-  scratch=$(mktemp -d)
-  trap 'rm -rf "$scratch"' EXIT
-  mkdir "$scratch/source"
-  cp -R flake.nix flake.lock nix "$scratch/source/"
-  "$engine" run --rm \
-    --mount "type=bind,source=$scratch/source,target=/source,readonly" \
-    --workdir /source \
-    docker.io/nixos/nix:2.28.5 sh -eu -c '
-      archive=$(nix --extra-experimental-features "nix-command flakes" build \
-        --option sandbox false --no-link --no-update-lock-file --print-out-paths \
-        path:/source#development-image)
-      exec cat "$archive"
-    ' > "$scratch/image.tar.gz"
-  "$engine" load --input "$scratch/image.tar.gz"
-)
+CONTAINER_ENGINE="$engine" sh scripts/build-image
 ```
 
 #### Run the checks
 
-Both builds load `scaffolder-development:local`. Run its default `just check`
-command with the checkout mounted read-only and networking disabled:
+Both builds use the package revisions in `flake.lock` and load
+`scaffolder:contributor`. Run its default `just check` command with the checkout
+mounted read-only and networking disabled. The image defaults to uid and gid 1000.
 
 ```sh
 "$engine" run --rm --pull=never --network=none \
   --mount "type=bind,source=$PWD,target=/workspace,readonly" \
-  scaffolder-development:local
+  scaffolder:contributor
 ```
+
+If your checkout permissions require your host identity, use `--userns=keep-id`
+with rootless Podman or `--user "$(id -u):$(id -g)"` with Docker on Linux.
 
 ## License
 

@@ -1,0 +1,28 @@
+pkgs:
+
+  # Add each tool of this project here.{% if 'windows' in platforms %} Pin the same tool in .config/mise.toml.{% endif %}
+[
+  pkgs.actionlint
+  pkgs.copier
+  pkgs.git
+  pkgs.gitleaks
+  pkgs.just
+  pkgs.lychee
+  pkgs.pinact
+  pkgs.python3
+  pkgs.reuse
+  pkgs.rumdl
+  pkgs.typos
+  pkgs.uv
+  pkgs.yamllint
+  pkgs.zizmor
+{%- if management_tools %}
+{%- include 'parts/integrations/management/devenv-packages.nix.jinja' %}
+{%- endif %}
+{%- if agent_setup %}
+  pkgs.dotagents
+{%- endif %}
+{%- if release %}
+  pkgs.knope
+{%- endif %}
+]

@@ -5,8 +5,8 @@
 Devenv does not run natively on Windows. Its own guide sends Windows users to WSL2.
 Question `platforms` offers `windows` today, and no file reacts to the answer.
 Tools checked on 2026-11-29: `typos`, `zizmor`, `actionlint`, `lychee`, `pinact`, `gitleaks` and `just` have an `aqua` entry in the `mise` registry. `yamllint` and `copier` have a `pypi` entry.
-Release archives for Windows exist for `br` 0.7.6 (`windows_amd64.zip`) and `okf-rs` 0.8.0 (`x86_64-pc-windows-msvc.zip`).
-`mise lock` resolved both through the `github:` backend for `windows-x64`, `linux-x64` and `macos-arm64`, each with a checksum (checked 2026-11-29). It resolves the archives only. No install ran on Windows.
+The `br` 0.7.6 release includes a Windows archive (`windows_amd64.zip`).
+`mise lock` resolved it through the `github:` backend for `windows-x64`, `linux-x64` and `macos-arm64`, each with a checksum (checked 2026-11-29). It resolves the archives only. No install ran on Windows.
 
 ## Goals / Non-Goals
 
@@ -22,8 +22,8 @@ Release archives for Windows exist for `br` 0.7.6 (`windows_amd64.zip`) and `okf
 ## Decisions
 
 - **WSL2 with devenv stays the first choice.** It gives Windows users the same environment as everyone else. Native setup exists for machines where WSL2 is not allowed.
-- **`mise` pins the non-Nix tools.** One `mise.toml` lists each tool and version, with a lock file. `br` and `okf-rs` use the `github:` backend. It installs from release archives and verifies checksums.
-  Alternative: `pixi` locks conda-forge packages. It lacks `br` and `okf-rs`, and a second package ecosystem adds cost.
+- **`mise` pins the non-Nix tools.** One `mise.toml` lists each tool and version, with a lock file. `br` uses the `github:` backend. It installs from release archives and verifies checksums.
+  Alternative: `pixi` locks conda-forge packages. It lacks `br`, and a second package ecosystem adds cost.
   Alternative: `scoop` or `winget` manifests. They cannot pin versions per project.
   Alternative: `cargo-binstall`. It needs Rust installed first, and no check of its Windows support ran.
 - **`just` holds the shared recipes.** `check`, `lint` and `init` live in one `justfile` that runs in PowerShell and in a POSIX shell. Devenv `scripts` call the same recipes where Nix exists.
@@ -43,7 +43,6 @@ Release archives for Windows exist for `br` 0.7.6 (`windows_amd64.zip`) and `okf
 - **`just drift` compares installed versions with `mise.toml`.** The recipe runs `<tool> --version` for each pinned tool and compares the result with the pin.
   Major or minor mismatches fail the recipe. Patch mismatches print a warning, because nixpkgs lags the release by days. On 2026-11-29 Nix has `uv` 0.13.7 and `mise.toml` pins 0.13.10.
   Rendered projects check only the tools in their own `mise.toml`, since the recipe reads that file. It runs on Unix inside a devenv shell and is not a required CI check.
-  Alternative: compare only the literal pins in `devenv.nix`. It covers `okf-rs` alone.
 - **Render by platform.** `windows` in `platforms` switches on the job. Other answers leave `checks.yml` as it is today.
 
 ## Risks / Trade-offs
@@ -61,7 +60,6 @@ Checked on 2026-11-29 with mise 2026.10.17 on Linux. All listed tools resolve to
 
 - `pipx:reuse@6.2.0` fails. PyPI holds one wheel for 6.2.0, and it targets CPython 3.10 on Linux only. `mise` blocks source builds. No Windows install can work.
 - `reuse` stays in `devenv.nix` only. Windows contributors rely on the Linux `reuse` job in CI, or on WSL2.
-- Tool `okf-rs` resolves to the GNU Linux build. That build does not start on NixOS, which has no generic linker. Windows and macOS are unaffected.
 - Tasks 1.2 and 1.3 stay open until a Windows runner installs the tools.
 
 ## Justfile feature list
@@ -92,5 +90,5 @@ First Windows CI run on 2026-11-29 (run 46185610106).
 - Cause of the `openspec` failure: the Windows runner restored a `mise-action` cache with `tar.exe` (run 46191795662). That restore drops or breaks the NTFS junctions of the embedded `aube` layout, and Node then cannot resolve `ora`. This matches mise issues 14417 and 12400.
 - Fix: mise pull request 15425 treats broken links as missing and reinstalls the tree. Releases from v2026.11.3 on carry it. Workflows now pin mise 2026.11.14, the latest release on 2026-11-29.
 - Check: the first run on a new key misses the cache. Run two on the same key restores it and exercises the fix.
-- Result on 2026-11-29 (run 46192316031, second attempt, cache restored): `br init`, `openspec init --tools none` and `okf-rs init --no-agent-files` all pass on Windows through `just tracker::init`. Recipes `check` and `lint` run in PowerShell in the same job.
+- Result on 2026-11-29 (run 46192316031, second attempt, cache restored): `br init` and `openspec init --tools none` pass on Windows through `just tracker::init`. Recipes `check` and `lint` run in PowerShell in the same job.
 - Task 1.2 stays open. Tool `reuse` has no Windows install through `mise`, and CI runs it on Linux.

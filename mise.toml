@@ -8,6 +8,5 @@
 "aqua:suzuki-shunsuke/pinact" = "5.0.0"
 "aqua:zizmorcore/zizmor" = "1.32.0"
 "github:gastownhall/beads" = "1.3.4"
-"github:jyjeanne/okf-rs" = "0.8.0"
 "npm:@fission-ai/openspec" = "1.16.0"
 "pipx:yamllint" = "1.37.1"

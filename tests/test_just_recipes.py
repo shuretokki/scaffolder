@@ -76,7 +76,8 @@ def test_devenv_always_installs_just(render):
     """The devenv file installs just and wires the check script for every platform choice."""
     project = render(platforms=["linux"])
     devenv = (project / "devenv.nix").read_text()
-    assert "pkgs.just" in devenv
+    assert "import ./nix/packages.nix pkgs" in devenv
+    assert "pkgs.just" in (project / "nix/packages.nix").read_text()
     assert "scripts.check.exec" in devenv
 
 

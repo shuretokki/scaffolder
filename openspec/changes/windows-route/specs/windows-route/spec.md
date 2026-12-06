@@ -49,7 +49,7 @@ Rendered `justfile` files SHALL use groups, docs, aliases, OS attributes, native
 
 #### Scenario: Tracker module off
 - **WHEN** `tracker_tools` is false.
-- **THEN** the rendered project has no tracker module and no recipe that calls `br`, `openspec` or `okf-rs`.
+- **THEN** the rendered project has no tracker module and no recipe that calls `br` or `openspec`.
 
 ### Requirement: CI proves the route
 CI SHALL run `just check` on `windows-latest`, with each action pinned to a full SHA and `permissions` granted per job.

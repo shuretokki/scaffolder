@@ -6,20 +6,6 @@
   ...
 }:
 
-let
-  okf-rs = pkgs.stdenvNoCC.mkDerivation rec {
-    pname = "okf-rs";
-    version = "0.8.0";
-    src = pkgs.fetchurl {
-      url = "https://github.com/jyjeanne/okf-rs/releases/download/${version}/okf-rs-x86_64-unknown-linux-musl.tar.gz";
-      sha256 = "f59e6fc26a63d3b0546c39a1b0e09bb86b6015c69338d582706ede499376247e";
-    };
-    sourceRoot = ".";
-    installPhase = ''
-      install -Dm755 okf-rs $out/bin/okf-rs
-    '';
-  };
-in
 {
   # https://devenv.sh/basics/
   env.GREET = "devenv";
@@ -27,16 +13,7 @@ in
   env.UV_PROJECT_ENVIRONMENT = lib.mkForce "${config.devenv.root}/.venv";
 
   # https://devenv.sh/packages/
-  packages = (import ./nix/check-tools.nix pkgs) ++ [
-    pkgs.git
-    pkgs.copier
-    pkgs.reuse
-    pkgs.openspec
-    pkgs.beads
-    okf-rs
-    pkgs.rumdl
-    pkgs.gitleaks
-  ];
+  packages = import ./nix/packages.nix pkgs;
 
   # https://devenv.sh/languages/
   # languages.rust.enable = true;

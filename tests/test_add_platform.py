@@ -8,7 +8,7 @@ ALLOWED = {
     ".github/workflows/checks.yml",
     ".gitignore",
     "REUSE.toml",
-    "devenv.nix",
+    "nix/packages.nix",
     "AGENTS.md",
     ".github/CONTRIBUTING.md",
     "justfile",

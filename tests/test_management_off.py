@@ -1,47 +1,67 @@
 """Turning the management tools off keeps the management folders and drops the tool lines."""
 
-from conftest import TAG, commit_all, git, update_project
+from conftest import TAG, commit_all, git
+from copier import run_copy, run_update
 
-FOLDERS = [".beads", "openspec", "okf.toml"]
-TOOL_LINES = ["okf-rs", "pkgs.openspec", "brAssets"]
+FOLDERS = [".beads", "openspec"]
+TOOL_LINES = ["pkgs.openspec", "pkgs.beads"]
 
 
-def test_management_off(copie, scratch_template, answers):
-    """An update with management_tools false leaves the folders in place."""
-    first = copie.copy(
-        extra_answers={**answers, "management_tools": True, "platforms": ["linux"]},
-        template_dir=scratch_template,
+def render(project, source, answers):
+    run_copy(
+        str(source),
+        project,
+        data={**answers, "management_tools": True, "platforms": ["linux", "windows"]},
+        defaults=True,
+        unsafe=True,
+        skip_tasks=True,
         vcs_ref=TAG,
     )
-    assert first.exit_code == 0, first.exception
-    project = first.project_dir
+
+
+def test_management_off(tmp_path, scratch_template, answers):
+    """An update with management_tools false leaves the folders in place."""
+    project = tmp_path / "project"
+    render(project, scratch_template, answers)
+    packages = project / "nix/packages.nix"
+    for line in TOOL_LINES:
+        assert line in packages.read_text(), line
+
     for name in FOLDERS:
-        assert (project / name).exists(), name
-    assert "okf-rs" in (project / "devenv.nix").read_text()
+        folder = project / name
+        folder.mkdir()
+        (folder / "existing.txt").write_text("Existing project data\n")
 
     git(project, "init", "-q", "-b", "main")
     commit_all(project, "chore: render the template")
 
-    saved = update_project(project, {**answers, "management_tools": False, "platforms": ["linux"]})
-    assert saved["management_tools"] is False
-
-    for name in FOLDERS:
-        assert (project / name).exists(), name
-    devenv = (project / "devenv.nix").read_text()
-    for line in TOOL_LINES:
-        assert line not in devenv, line
-
-
-def test_render_has_no_tracker_name(copie, scratch_template, answers):
-    """A render names the answer, module and group management and holds no tracker key."""
-    result = copie.copy(
-        extra_answers={**answers, "management_tools": True, "platforms": ["linux"]},
-        template_dir=scratch_template,
+    run_update(
+        dst_path=project,
+        data={"management_tools": False},
+        defaults=True,
+        overwrite=True,
+        unsafe=True,
+        skip_tasks=True,
         vcs_ref=TAG,
     )
-    assert result.exit_code == 0, result.exception
-    project = result.project_dir
+    assert not (project / "management.just").exists()
+
+    for name in FOLDERS:
+        assert (project / name / "existing.txt").read_text() == "Existing project data\n"
+    assert not (project / "okf.toml").exists()
+    for line in TOOL_LINES:
+        assert line not in packages.read_text(), line
+
+
+def test_render_has_no_tracker_name(tmp_path, scratch_template, answers):
+    """The render uses the management name and omits the retired integration."""
+    project = tmp_path / "project"
+    render(project, scratch_template, answers)
     assert (project / "management.just").exists()
     assert not (project / "tracker.just").exists()
     assert "mod management" in (project / "justfile").read_text()
     assert "tracker_tools" not in (project / ".copier-answers.yml").read_text()
+    for file in project.rglob("*"):
+        if file.is_file():
+            assert "okf" not in file.name.lower(), file
+            assert b"okf" not in file.read_bytes().lower(), file

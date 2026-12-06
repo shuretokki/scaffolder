@@ -9,7 +9,8 @@ _exclude:
     - "{% if 'windows' not in platforms %}/.config/mise.toml{% endif %}"
     - "{% if not management_tools %}/management.just{% endif %}"
     - "{% if not agent_setup %}/agents.just{% endif %}"
-    - "{% if not docker_development %}/nix{% endif %}"
+    - "{% if not docker_development %}/nix/image.nix{% endif %}"
+    - "{% if not docker_development %}/scripts{% endif %}"
     - "{% if not docker_development %}/flake.lock{% endif %}"
     - "{% if not renovate %}/.github/renovate.json{% endif %}"
     - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
@@ -29,8 +30,6 @@ _tasks:
     - command: devenv shell -- bd config set export.auto true
       when: "{{ management_tools and _copier_operation == 'copy' }}"
     - command: devenv shell -- openspec init --tools none
-      when: "{{ management_tools and _copier_operation == 'copy' }}"
-    - command: devenv shell -- okf-rs init --no-agent-files
       when: "{{ management_tools and _copier_operation == 'copy' }}"
     - command: devenv shell -- dotagents --project init --agents claude
       when: "{{ agent_setup and _copier_operation == 'copy' }}"
@@ -72,7 +71,7 @@ languages:
 
 management_tools:
     type: bool
-    help: Add openspec (change specs), bd (issue tracker) and okf-rs (code knowledge base) to the project.
+    help: Add openspec (change specs) and bd (issue tracker) to the project.
     default: true
 
 agent_setup:

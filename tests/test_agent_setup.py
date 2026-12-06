@@ -23,7 +23,7 @@ def test_files_follow_the_answer(copie, scratch_template, answers, agent_setup):
     assert (project / "agents.just").exists() is agent_setup
     assert (project / "agents.toml").exists() is agent_setup
     assert ("mod agents" in (project / "justfile").read_text()) is agent_setup
-    assert ("pkgs.dotagents" in (project / "devenv.nix").read_text()) is agent_setup
+    assert ("pkgs.dotagents" in (project / "nix/packages.nix").read_text()) is agent_setup
     assert ('"agents.toml"' in (project / "REUSE.toml").read_text()) is agent_setup
     assert ("just agents install" in (project / ".github/CONTRIBUTING.md").read_text()) is agent_setup
 
