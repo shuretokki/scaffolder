@@ -24,7 +24,7 @@ Windows CI lists ready Beads issues before a fresh checkout has rebuilt its loca
 
 ## Recommended Direction
 
-Match the root `justfile` Windows shell in each imported module. When Windows is selected in Copier, write hook shims that invoke prek through mise. Renders without Windows keep the direct prek commands.
+Match the root `justfile` Windows shell in each imported module. When Windows is selected in Copier, write hook shims that invoke prek through mise if it is on `PATH`. Otherwise, invoke prek directly. Renders without Windows keep the direct prek commands.
 
 Add `just pm bootstrap` immediately before `just pm ready` in the management steps of the Windows job. In the contributor guide, state the PowerShell 7 prerequisite and show the bootstrap and ready sequence for a fresh clone.
 
@@ -49,7 +49,7 @@ Render projects with and without Windows and management tools. Check the module 
 | Tier | Assumption | How to validate |
 |------|------------|-----------------|
 | Must-be-true | Imported modules declare the root Windows shell | Compare the shell settings in a render with all modules enabled |
-| Must-be-true | Hook shims select the project's pinned prek on Windows renders | Check the installed hook commands for both Windows and Linux renders |
+| Must-be-true | Hook shims use mise when available in Windows-enabled renders and fall back to prek | Check the installed hook commands for Windows, Linux, and mixed renders |
 | Must-be-true | Windows CI and the contributor guide bootstrap before listing issues | Check the rendered job steps and guide with management tools on and off |
 
 ## SpecScore Integration

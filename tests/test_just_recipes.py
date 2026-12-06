@@ -250,19 +250,22 @@ def test_clean_follows_languages(render, just, platforms, languages, language_di
     assert (project / "README.md").exists()
 
 
-@pytest.mark.parametrize(("platforms", "prek"), [
-    (["linux"], "prek"),
-    (["windows"], "mise exec -- prek"),
-    (["linux", "windows"], "mise exec -- prek"),
+@pytest.mark.parametrize(("platforms", "use_mise"), [
+    (["linux"], False),
+    (["windows"], True),
+    (["linux", "windows"], True),
 ])
-def test_hook_shims_follow_platform_and_preserve_custom_hooks(render, just, platforms, prek):
+def test_hook_shims_follow_platform_and_preserve_custom_hooks(render, just, platforms, use_mise):
     project = render(platforms=platforms, languages=["typescript"])
     git(project, "init", "-q")
     just(project, "hooks")
     hook = project / ".git/hooks/pre-commit"
-    header = "#!/bin/sh\n# written by just hooks\n"
-    installed = f"{header}exec {prek} run --config .config/prek.yaml --stage pre-commit\n".encode()
-    commit_msg = f'{header}exec {prek} hook-impl --config .config/prek.yaml --hook-type commit-msg -- "$@"\n'
+    shim = "#!/bin/sh\n# written by just hooks\n"
+    if use_mise:
+        shim += 'if command -v mise >/dev/null 2>&1; then\n    exec mise exec -- {command}\nfi\n'
+    shim += "exec {command}\n"
+    installed = shim.format(command="prek run --config .config/prek.yaml --stage pre-commit").encode()
+    commit_msg = shim.format(command='prek hook-impl --config .config/prek.yaml --hook-type commit-msg -- "$@"')
     assert hook.read_bytes() == installed
     assert (project / ".git/hooks/commit-msg").read_bytes() == commit_msg.encode()
     just(project, "hooks")

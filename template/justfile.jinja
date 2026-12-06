@@ -102,7 +102,6 @@ hooks:
     from pathlib import Path
 
     stages = ["pre-commit"{% endraw %}{{ modules.fragments('hook-stages.py.jinja') }}{% raw %}]
-    prek = "{% endraw %}{% if 'windows' in platforms %}mise exec -- {% endif %}prek{% raw %}"
     marker = b"written by just hooks"
     hooks = {}
     for stage in stages:
@@ -113,11 +112,17 @@ hooks:
             raise SystemExit(f"{hook} exists and was not written by just hooks.")
         hooks[hook] = stage
     for hook, stage in hooks.items():
-        command = f"exec {prek} run --config .config/prek.yaml --stage pre-commit\n"
+        command = "prek run --config .config/prek.yaml --stage pre-commit"
         if stage != "pre-commit":
-            command = f'exec {prek} hook-impl --config .config/prek.yaml --hook-type {stage} -- "$@"\n'
+            command = f'prek hook-impl --config .config/prek.yaml --hook-type {stage} -- "$@"'
+        shim = (
+{% endraw %}{% if 'windows' in platforms %}            "if command -v mise >/dev/null 2>&1; then\n"
+            f"    exec mise exec -- {command}\n"
+            "fi\n"
+{% endif %}{% raw %}            f"exec {command}\n"
+        )
         hook.parent.mkdir(parents=True, exist_ok=True)
-        hook.write_bytes(b"#!/bin/sh\n# " + marker + b"\n" + command.encode())
+        hook.write_bytes(b"#!/bin/sh\n# " + marker + b"\n" + shim.encode())
         hook.chmod(hook.stat().st_mode | 0o111)
 
 # Print platform, project root and tool versions.
