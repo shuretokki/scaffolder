@@ -62,7 +62,7 @@ path = [
   "template/nix/**",
   "template/{{ _copier_conf.answers_file }}.jinja",
   "template/.envrc",
-  "template/.config/prek.yaml",
+  "template/.config/prek.yaml.jinja",
   "template/.config/yamllint.yaml.jinja",
   "template/.config/rumdl.toml.jinja",
   "template/.config/gitleaks.toml",

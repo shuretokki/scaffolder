@@ -58,7 +58,7 @@ Copier asks for the project settings:
 | `description`      | One sentence that says what the project does                                                  |
 | `conduct_contact`  | Address or link for conduct reports. It must receive mail                                     |
 | `platforms`        | `linux`, `macos` and `windows`. Default: `linux`                                              |
-| `languages`        | `python` or `nuxt` (bun). Default: none                                                       |
+| `languages`        | `typescript` (Bun), `python` or `nuxt` (Bun). Default: none                                     |
 | `management_tools` | Adds `openspec`, `bd` and the `pm` Just module. Default: on                                    |
 | `agent_setup`      | Adds the `agents` Just module for dotagents. Default: off                                      |
 | `renovate`         | Adds Renovate. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
@@ -97,7 +97,6 @@ These limits apply to the current release. Check them before you depend on the t
 - `bd` stores data in an embedded Dolt database. Keep the repository on the Linux filesystem, such as under `~/`, not under `/mnt`.
 - On native Windows, `mise` installs the `bd` pin, and the `bd` commands are untested.
 - You must create the GitHub App for Renovate by hand.
-- Only Python and Nuxt have language checks.
 
 ## Contributing
 

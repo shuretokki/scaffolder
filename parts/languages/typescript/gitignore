@@ -1,0 +1,3 @@
+{% include 'parts/gitignore/typescript.gitignore' %}
+dist/
+reports/

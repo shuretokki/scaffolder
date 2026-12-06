@@ -1,0 +1,58 @@
+{% raw %}
+# Check TypeScript types with the strict compiler settings.
+[group("checks")]
+typecheck:
+    bunx --no-install tsc --noEmit
+
+# Check formatting and run the type-aware TypeScript linter.
+[group("checks")]
+lint-ts: (format "--check")
+    bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings
+
+# Format JavaScript, TypeScript, and their tool configuration.
+[arg("mode", pattern="--write|--check")]
+[group("fixes")]
+format mode="--write":
+    bunx --no-install oxfmt {{ mode }} src test package.json tsconfig.json .config/commitlint.config.ts .config/oxlint.config.ts .config/oxlint-plugin.mjs .config/playwright.config.ts .config/.dependency-cruiser.cjs .config/.dependency-cruiser-reporter.mjs .config/knip.json .config/stryker.config.json
+
+# Run the Bun unit tests.
+[group("checks")]
+test:
+    bun test
+
+# Run the unit tests and enforce line and function coverage thresholds.
+[group("checks")]
+coverage:
+    bun test --coverage
+
+# Report how many source mutations the unit tests catch.
+[group("checks")]
+mutate:
+    bunx --no-install stryker run .config/stryker.config.json
+
+# Run the Playwright smoke tests.
+[group("checks")]
+e2e:
+    bunx --no-install playwright test --config .config/playwright.config.ts
+
+# Find unused files, exports, and dependencies.
+[group("checks")]
+knip:
+    bunx --no-install knip -c .config/knip.json --no-progress
+
+# Check the source and test dependency graph.
+[group("checks")]
+depcruise:
+    bunx --bun --no-install depcruise --config .config/.dependency-cruiser.cjs --output-type 'plugin:file:///{{ replace(root, "\\", "/") }}/.config/.dependency-cruiser-reporter.mjs' src test
+
+# Scan the source tree and test the ast-grep rules.
+[group("checks")]
+ast-grep:
+    bunx --no-install ast-grep scan --config .config/sgconfig.yml src
+    bunx --no-install ast-grep test --config .config/sgconfig.yml --skip-snapshot-tests
+
+# Scan source and tests with the Semgrep rules.
+[group("checks")]
+semgrep:
+    {{ require("semgrep") }} scan --config .config/.semgrep.yml --metrics=off --disable-version-check --disable-nosem --strict --error src test
+{% endraw %}
