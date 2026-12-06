@@ -142,6 +142,7 @@ def test_close_verifies_both_trackers(render, just, monkeypatch, local, remote, 
     monkeypatch.setattr(subprocess, "run", commands.run)
     monkeypatch.setattr(subprocess, "check_output", commands.check_output)
     monkeypatch.setattr(sys, "argv", ["close", "demo-one", "demo-two"])
+    monkeypatch.setenv("GITHUB_TOKEN", "token")
 
     with pytest.raises(SystemExit) as result:
         exec(script, {})
@@ -156,6 +157,32 @@ def test_close_verifies_both_trackers(render, just, monkeypatch, local, remote, 
         call.check_output(("bd", "show", "--json", "--", "demo-two"), encoding="utf-8"),
         call.check_output(("gh", "issue", "view", "8", "--repo", "acme/widget", "--json", "state"), encoding="utf-8"),
     ]
+
+
+def test_close_reads_repository_and_token_from_environment(render, just, monkeypatch):
+    project = render(management_tools=True)
+    recipe = just(project, "--show", "management::close").stdout
+    script = dedent(recipe.split("\nclose *ids:\n", 1)[1])
+    url = "https://github.com/acme/widget/issues/7"
+    commands = Mock()
+    commands.check_output.side_effect = [
+        json.dumps({"value": ""}),
+        "secret\n",
+        json.dumps([{"status": "closed", "external_ref": url}]),
+        json.dumps({"state": "CLOSED"}),
+    ]
+    monkeypatch.setattr(subprocess, "run", commands.run)
+    monkeypatch.setattr(subprocess, "check_output", commands.check_output)
+    monkeypatch.setattr(sys, "argv", ["close", "demo-one"])
+    monkeypatch.setenv("GITHUB_REPOSITORY", "acme/widget")
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+
+    with pytest.raises(SystemExit) as result:
+        exec(script, {})
+
+    assert result.value.code is False
+    assert commands.mock_calls[1] == call.check_output(["gh", "auth", "token"], encoding="utf-8")
+    assert commands.mock_calls[3] == call.run(["bd", "github", "sync", "--prefer-local", "--issues", "demo-one"], check=True)
 
 
 @pytest.mark.parametrize("platforms", [["linux"], ["linux", "windows"]])

@@ -23,6 +23,7 @@ ready:
 [script("uv", "run", "--no-project", "--script")]
 close *ids:
     import json
+    import os
     import re
     import subprocess
     import sys
@@ -36,7 +37,9 @@ close *ids:
 
     failed = False
     try:
-        repo = read_json("bd", "config", "get", "github.repository", "--json")["value"]
+        repo = read_json("bd", "config", "get", "github.repository", "--json")["value"] or os.environ.get("GITHUB_REPOSITORY", "")
+        if repo and not os.environ.get("GITHUB_TOKEN"):
+            os.environ["GITHUB_TOKEN"] = subprocess.check_output(["gh", "auth", "token"], encoding="utf-8").strip()
         subprocess.run(["bd", "close", "--force", "--reason", "Completed", "--", *ids], check=True)
         if repo:
             subprocess.run(["bd", "github", "sync", "--prefer-local", "--issues", ",".join(ids)], check=True)
