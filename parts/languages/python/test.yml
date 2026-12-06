@@ -1,0 +1,5 @@
+answers:
+  languages: [python]
+contains:
+  .gitignore: "GitHub: Python"
+  justfile: .ruff_cache

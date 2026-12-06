@@ -1,0 +1,6 @@
+answers:
+  management_tools: true
+contains:
+  AGENTS.md: Tasks live in `.beads`
+  justfile: mod pm
+  nix/packages.nix: pkgs.beads

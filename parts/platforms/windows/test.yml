@@ -1,0 +1,6 @@
+answers:
+  platforms: [windows]
+contains:
+  .gitignore: "GitHub Global: Windows"
+  .github/workflows/checks.yml: "runs-on: windows-latest"
+  justfile: "drift:"

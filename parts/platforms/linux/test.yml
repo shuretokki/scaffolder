@@ -1,0 +1,4 @@
+answers:
+  platforms: [linux]
+contains:
+  .gitignore: "GitHub Global: Linux"
