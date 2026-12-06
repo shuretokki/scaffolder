@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.3 (2026-12-06)
+
+### Fixes
+
+- repair native windows shells, hooks and ci (#130)
+
 ## 0.1.2 (2026-12-06)
 
 ### Features
