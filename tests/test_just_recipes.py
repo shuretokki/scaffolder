@@ -61,7 +61,8 @@ def test_linux_only_has_justfile(render, management):
     assert '"justfile"' in reuse
     assert ('".config/just/pm.just"' in reuse) is management
     if management:
-        assert 'skills tools="agents,claude":' in module.read_text()
+        assert (project / "docs/spec/ideas/README.md").is_file()
+        assert not (project / "openspec").exists()
     assert '".config/mise.toml"' not in reuse
     assert not (project / ".config/mise.toml").exists()
     assert "drift" not in justfile
@@ -94,10 +95,10 @@ RECIPE_ARGUMENTS = {
         "actionlint", "actions", "check", "clean", "doctor", "drift", "fmt-check", "hooks",
         "links", "lint", "pin", "pinact", "reuse", "typos", "yamllint", "zizmor",
         "pm::bootstrap", "pm::changes", "pm::init", "pm::ready",
-        "pm::skills", "pm::sync", "agents::init", "agents::install", "agents::list", "agents::doctor",
+        "pm::sync", "pm::validate", "agents::init", "agents::install", "agents::list", "agents::doctor",
     ), ()),
     "pm::close": ("example-id",),
-    "pm::validate": ("example-change",),
+    "pm::skills": ("--harness", "claude"),
     "agents::skill": ("example/repo", "example-skill"),
     "agents::mcp": ("example", "https://example.org/mcp"),
     "agents::mcp-remove": ("example",),
@@ -285,8 +286,8 @@ def test_reuse_lints_rendered_project(render, just, optional):
 
 
 @pytest.mark.skipif(
-    not all(shutil.which(tool) for tool in ("bd", "openspec")),
-    reason="bd and openspec are required to initialize management tools",
+    not all(shutil.which(tool) for tool in ("bd", "specscore")),
+    reason="bd and SpecScore are required to initialize management tools",
 )
 def test_pm_init_sets_up_management_tools(render, just):
     project = render(management_tools=True)
@@ -298,6 +299,13 @@ def test_pm_init_sets_up_management_tools(render, just):
 
     assert (project / ".beads/metadata.json").is_file()
     assert (project / ".beads/embeddeddolt").is_dir()
-    assert (project / "openspec/config.yaml").is_file()
+    assert (project / "docs/specscore.yaml").is_file()
+    assert not (project / "openspec").exists()
     value = subprocess.check_output(["bd", "config", "get", "export.auto", "--json"], cwd=project)
     assert json.loads(value)["value"] == "true"
+
+
+@pytest.mark.skipif(not shutil.which("specscore"), reason="SpecScore is required to validate specs")
+def test_pm_validate_on_fresh_render(render, just):
+    project = render(management_tools=True)
+    just(project, "pm", "validate")

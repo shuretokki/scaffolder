@@ -1,6 +1,6 @@
 # Contributing to Scaffolder
 
-Follow the [repository contribution steps](../README.md#contributing) for branches, checks, and OpenSpec changes.
+Follow the [repository contribution steps](../README.md#contributing) for branches and checks. Write a change spec under `docs/spec/` before work that alters tools, recipes or checks. Use `docs/` as the SpecScore project root and run `just pm validate` to check the specs.
 
 ## Add a template module
 

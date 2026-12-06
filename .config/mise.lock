@@ -220,11 +220,25 @@ checksum = "sha256:ac29ea2d4cecce4aa22d290bc88b5f14185cf12beb957b9a097b3d38c279a
 url = "https://github.com/simonwhitaker/gibo/releases/download/v3.0.22/gibo_Windows_x86_64.zip"
 url_api = "https://api.github.com/repos/simonwhitaker/gibo/releases/assets/410100454"
 
-[[tools."npm:@fission-ai/openspec"]]
-version = "1.16.0"
-aube = { path = "mise/locks/npm-fission-ai-openspec/1.16.0", digest = "sha256:2dec81d1b0572cce18d982a411ee8778ab5c25a6e54f8f6a5fb8af96c166baa3" }
-backend = "npm:@fission-ai/openspec"
-specifiers = ["1.16.0"]
+[[tools."github:specscore/specscore-cli"]]
+version = "0.59.5"
+backend = "github:specscore/specscore-cli"
+specifiers = ["0.59.5"]
+
+[tools."github:specscore/specscore-cli"."platforms.linux-x64"]
+checksum = "sha256:dd5d1c90d33dd6f43bd5e0f113b35b2732df73ae65f8fe01ef9cf2a4ecfa4e51"
+url = "https://github.com/specscore/specscore-cli/releases/download/v0.59.5/specscore_0.59.5_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/specscore/specscore-cli/releases/assets/805686304"
+
+[tools."github:specscore/specscore-cli"."platforms.macos-arm64"]
+checksum = "sha256:5a84125d088523ea26abd14c13244306354e46804e760c4f2b7874e7f0644d9d"
+url = "https://github.com/specscore/specscore-cli/releases/download/v0.59.5/specscore_0.59.5_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/specscore/specscore-cli/releases/assets/805686309"
+
+[tools."github:specscore/specscore-cli"."platforms.windows-x64"]
+checksum = "sha256:0246fc6ce1ff5349a5f6999544a348d9aceefaa802ae118109f0abdce9d96c9c"
+url = "https://github.com/specscore/specscore-cli/releases/download/v0.59.5/specscore_0.59.5_windows_amd64.zip"
+url_api = "https://api.github.com/repos/specscore/specscore-cli/releases/assets/805686377"
 
 [[tools."pipx:yamllint"]]
 version = "1.37.1"

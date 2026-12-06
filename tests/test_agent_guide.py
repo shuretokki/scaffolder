@@ -40,7 +40,7 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
 
     assert ".github/CONTRIBUTING.md" in guide
     assert len(guide.splitlines()) <= 8
-    assert ("openspec/" in guide) is management
+    assert ("docs/spec/" in guide) is management
     assert ("`pm` Just module" in guide) is management
     assert "just check" in contributing
     assert "fix/broken-link" in contributing

@@ -4,5 +4,12 @@
 
 - `bd` holds tasks and issues in `.beads`. Pass multiple IDs to `just pm close` to close them together. Set `github.repository` in Beads to sync the closed issues to GitHub. The recipe uses `gh` to verify linked issues.
 - On a fresh clone, run `just pm bootstrap` once. It rebuilds the issue database from `.beads/issues.jsonl`.
-- `openspec` holds change specs in `openspec/`. Write a change before work that alters tools, recipes or checks.
-- Run `just pm validate <name>` on a change before you open its pull request.{{ "" -}}
+- SpecScore holds change specs in `docs/spec/`. Use `docs/` as the project root and write a change before work that alters tools, recipes or checks.
+- Before creating a Feature, set `project.org` and `project.repo` in `docs/specscore.yaml` to your GitHub owner and repository if Copier left them incomplete.
+- Run `just pm validate` before opening a pull request that changes the specs.
+
+#### Update from OpenSpec
+
+After `copier update`, activate the updated toolchain. Copier adds the SpecScore starter files and preserves your existing `openspec/` files. Convert living requirements into SpecScore Features under `docs/spec/features/` and pending work into Ideas under `docs/spec/ideas/`. Use `specscore feature new --project docs` and `specscore idea new <slug> --project docs` to create the new documents.
+
+Run `just pm validate` to check the converted specs. Once they pass and you have committed or backed up the originals, remove `openspec/` and any old generated OpenSpec skills and commands. Run `just pm skills --harness claude` to install the new Claude skills in the checkout.{{ "" -}}

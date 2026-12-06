@@ -48,7 +48,7 @@ languages:
 
 management_tools:
     type: bool
-    help: Add openspec (change specs), bd (issue tracker) and the pm just module.
+    help: Add SpecScore (change specs under docs/), bd (issue tracker) and the pm just module.
     default: true
 
 agent_setup:

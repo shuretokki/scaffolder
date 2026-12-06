@@ -58,6 +58,7 @@ path = [
   ".github/workflows/**",
   "flake.nix",
   "nix/*.nix",
+  "nix/pkgs/specscore.nix",
   "template/flake.nix.jinja",
   "template/nix/**",
   "template/{{ _copier_conf.answers_file }}.jinja",
@@ -98,7 +99,7 @@ SPDX-FileCopyrightText = "NONE"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = ["openspec/**", "README.md"]
+path = ["docs/**", "README.md"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "Apache-2.0"

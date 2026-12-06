@@ -1,1 +1,7 @@
 .config/just/pm.just: files/.config/just/pm.just.jinja
+docs/.gitignore: files/docs/.gitignore
+docs/specscore.yaml: files/docs/specscore.yaml.jinja
+docs/spec/README.md: files/docs/spec/README.md
+docs/spec/features/README.md: files/docs/spec/features/README.md
+docs/spec/ideas/README.md: files/docs/spec/ideas/README.md
+nix/pkgs/specscore.nix: files/nix/pkgs/specscore.nix

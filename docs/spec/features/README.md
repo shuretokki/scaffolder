@@ -1,0 +1,29 @@
+---
+format: https://specscore.md/features-index-specification
+---
+
+# Features
+
+Feature specifications for this project.
+
+## Index
+
+| Feature | Status | Description |
+|---------|--------|-------------|
+| [Backlog in Beads](backlog-in-br/README.md) | Stable | Beads keeps open tasks in priority order and tracks their dependencies. |
+| [Changelog banner](changelog-banner/README.md) | Stable | The changelog introduces the project before its release notes, and the security policy gives readers reporting steps. |
+| [Clean recipe](clean-recipe/README.md) | Stable | Projects remove caches and build folders with one `just clean` run. |
+| [Community health files](community-health-files/README.md) | Stable | Each rendered project ships a code of conduct, contribution guide, and security policy. |
+| [Markdown structure check](markdown-structure-check/README.md) | Stable | Markdown follows a consistent structure in Scaffolder and its rendered projects. |
+| [Rendered toolchain](rendered-toolchain/README.md) | Stable | Rendered projects ship a check toolchain and can opt into project management with Beads and SpecScore. |
+| [Secret scan](secret-scan/README.md) | Stable | Gitleaks scans staged changes locally and full history in CI. |
+| [Template update tests](template-update-tests/README.md) | Stable | Update tests verify that Copier changes the files for each selected feature and preserves project data. |
+| [Web language](web-language/README.md) | Stable | Nuxt projects start with Bun, Git ignore rules, and a check job. |
+
+## Open Questions
+
+None at this time.
+
+---
+
+This document follows the <https://specscore.md/features-index-specification>

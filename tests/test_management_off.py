@@ -3,8 +3,8 @@
 from conftest import TAG, commit_all, git
 from copier import run_copy, run_update
 
-FOLDERS = [".beads", "openspec"]
-TOOL_LINES = ["pkgs.openspec", "pkgs.beads"]
+FOLDERS = [".beads", "docs/spec/ideas"]
+TOOL_LINES = ["./pkgs/specscore.nix", "pkgs.beads"]
 
 
 def render(project, source, answers):
@@ -27,7 +27,7 @@ def test_management_off(tmp_path, scratch_template, answers):
 
     for name in FOLDERS:
         folder = project / name
-        folder.mkdir()
+        folder.mkdir(parents=True, exist_ok=True)
         (folder / "existing.txt").write_text("Existing project data\n")
 
     git(project, "init", "-q", "-b", "main")

@@ -1,0 +1,91 @@
+---
+format: https://specscore.md/feature-specification
+status: Stable
+---
+
+# Feature: Rendered toolchain
+
+> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/shuretokki/scaffolder/spec/features/rendered-toolchain?op=explore) | [Edit](https://specscore.studio/app/github.com/shuretokki/scaffolder/spec/features/rendered-toolchain?op=edit) | [Ask question](https://specscore.studio/app/github.com/shuretokki/scaffolder/spec/features/rendered-toolchain?op=ask) | [Request change](https://specscore.studio/app/github.com/shuretokki/scaffolder/spec/features/rendered-toolchain?op=request-change) |
+**Status:** Stable
+**Source Ideas:** —
+
+## Summary
+
+Rendered projects ship a check toolchain and can opt into project management with Beads and SpecScore.
+
+## Problem
+
+Rendered projects carry the same checks as this repository.
+
+## Behavior
+
+### Check toolchain always renders
+
+Every rendered project SHALL carry a Nix development shell with the check tools, the git hooks that run them, and a checks workflow.
+
+### Management tools follow an answer
+
+Answer `management_tools` SHALL decide whether SpecScore, `bd`, and the `pm` module render.
+
+### Update survives an answer change
+
+Changing `management_tools` with `copier update` SHALL add or remove only the management integration.
+
+## Acceptance Criteria
+
+### Default render
+
+- **WHEN** a project renders with default answers.
+- **THEN** `flake.nix` imports `nix/packages.nix`, which lists `reuse`, `typos`, `yamllint`, `lychee`, `zizmor`, `pinact` and `actionlint`.
+- **AND** `.github/workflows/checks.yml` runs `reuse`, `typos`, `zizmor`, `lychee`, `actionlint` and `yamllint`.
+
+### Workflow follows the repository rules
+
+- **WHEN** the workflow renders.
+- **THEN** every action is pinned to a full commit SHA.
+- **AND** `permissions: {}` sits at the top, with grants per job.
+
+### Answer is yes
+
+- **WHEN** `management_tools` is true.
+- **THEN** `nix/packages.nix` includes the pinned SpecScore derivation and Beads from nixpkgs.
+- **AND** the root justfile loads `.config/just/pm.just` from the project root with its recipes in the `pm` group.
+- **AND** `docs/spec/` exists, `docs/` is the SpecScore project root, and `just pm validate` passes.
+- **AND** Beads initializes with `--skip-agents`.
+
+### Answer is no
+
+- **WHEN** `management_tools` is false.
+- **THEN** the project omits the management packages and the `pm` module.
+- **AND** the check toolchain is unchanged.
+
+### Old name gone
+
+- **WHEN** a test scans a render for the word `tracker`.
+- **THEN** it finds no use as a recipe group, module or answer name.
+
+### An existing project updates
+
+- **WHEN** a project rendered with the `management` module and `management_tools` true updates without changing its answers.
+- **THEN** Copier replaces `.config/just/management.just` with `.config/just/pm.just` without conflicts on a clean render.
+- **AND** the `pm` module exposes the management recipes for Beads and SpecScore.
+
+### Turn trackers off
+
+- **WHEN** a project with management tools runs `copier update -d management_tools=false`.
+- **THEN** the management entries leave the Nix package list, the REUSE annotations, and the check configuration.
+- **AND** the check toolchain files stay.
+
+### Tracker folders stay
+
+- **WHEN** an update turns management off.
+- **THEN** User files in `.beads/` and `docs/spec/` stay in the project.
+- **AND** If you keep the files, add your own `REUSE.toml` entries to cover them.
+
+## Open Questions
+
+None at this time.
+
+---
+
+This document follows the <https://specscore.md/feature-specification>

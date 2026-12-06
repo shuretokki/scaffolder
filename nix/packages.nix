@@ -7,7 +7,6 @@ pkgs: with pkgs; [
   gitleaks
   just
   lychee
-  openspec
   pinact
   prek
   python3
@@ -17,4 +16,5 @@ pkgs: with pkgs; [
   uv
   yamllint
   zizmor
+  (callPackage ./pkgs/specscore.nix { })
 ]

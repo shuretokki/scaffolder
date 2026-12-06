@@ -2,5 +2,7 @@ answers:
   management_tools: true
 contains:
   AGENTS.md: Tasks live in `.beads`
+  docs/specscore.yaml: 'project:'
+  docs/spec/README.md: '# Specifications'
   justfile: mod pm
-  nix/packages.nix: pkgs.beads
+  nix/packages.nix: ./pkgs/specscore.nix

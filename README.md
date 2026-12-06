@@ -59,7 +59,7 @@ Copier asks for the project settings:
 | `conduct_contact`  | Address or link for conduct reports. It must receive mail                                     |
 | `platforms`        | `linux`, `macos` and `windows`. Default: `linux`                                              |
 | `languages`        | `typescript` (Bun), `python` or `nuxt` (Bun). Default: none                                     |
-| `management_tools` | Adds `openspec`, `bd` and the `pm` Just module. Default: on                                    |
+| `management_tools` | Adds SpecScore, `bd` and the `pm` Just module. Default: on                                    |
 | `agent_setup`      | Adds the `agents` Just module for dotagents. Default: off                                      |
 | `renovate`         | Adds Renovate. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
 | `copyright_holder` | Name for the copyright line in `REUSE.toml`                                                   |
@@ -71,7 +71,7 @@ Rendering works on Linux and native Windows with Git and Copier. The project inc
 Then set up the rendered project:
 
 1. Enter the project directory, run `git init`, and set up the tools for your platform as described in `.github/CONTRIBUTING.md`. On native Windows, use `mise exec -- just` for the Just commands below.
-2. If you enabled management tools, run `just pm init` to initialize Beads and OpenSpec. Run `just pm skills` if you also want the OpenSpec skills.
+2. If you enabled management tools, run `just pm init` to initialize Beads and check the SpecScore setup under `docs/`. Run `just pm skills --harness claude` to sync SpecScore skills into the checkout.
 3. If you enabled agent setup, make sure `dotagents` is available and run `just agents init` to create `agents.toml`.
 4. Run `just hooks` to install the pre-commit hook, then run `just check` to check the project.
 
@@ -89,6 +89,10 @@ If your saved template revision still declares setup tasks, review that revision
 first. Copier requires `--trust` for that one update even when `--skip-tasks`
 prevents task execution. Pass both flags together when updating to the task-free
 release. Review the diff before committing the update.
+
+For projects that used OpenSpec, follow the **Update from OpenSpec** steps in the updated project's `.github/CONTRIBUTING.md`. Copier installs the SpecScore layout and preserves existing `openspec/` data for manual conversion.
+
+If SpecScore reports `Access is denied` while syncing a directory on native Windows, run the scaffolding command from a checkout on the WSL Linux filesystem. The starter files supplied by Copier support validation on native Windows.
 
 ## Limitations
 
@@ -108,7 +112,7 @@ To contribute:
 2. Write commit messages in Conventional Commits form.
 3. Run `just check` before you push.
 
-Plan each change to the template with `openspec` before you build it.
+Write a change spec under `docs/spec/` before work that alters tools, recipes or checks. Use `docs/` as the SpecScore project root and validate the spec with `just pm validate`.
 See [the contributor guide](.github/CONTRIBUTING.md) to add a template module.
 
 Run `just pm close <id>` to close a Beads issue and verify its state.
