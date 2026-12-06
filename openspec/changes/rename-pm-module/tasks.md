@@ -6,4 +6,4 @@
 ## 2. Verify
 
 - [x] 2.1 Run the repository checks and focused template tests.
-- [ ] 2.2 List the portfolio render's recipes and verify an update from the previous module name.
+- [x] 2.2 List the portfolio render's recipes and verify an update from the previous module name.
