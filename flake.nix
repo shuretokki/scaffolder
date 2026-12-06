@@ -39,7 +39,10 @@
           };
 
           packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) {
-            image = import ./nix/image.nix { inherit system; };
+            image = import ./nix/image.nix {
+              inherit pkgs;
+              inherit (inputs) nixpkgs;
+            };
           };
         };
     };

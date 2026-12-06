@@ -11,7 +11,6 @@ _exclude:
     - "{% if not agent_setup %}/agents.just{% endif %}"
     - "{% if not docker_development %}/nix/image.nix{% endif %}"
     - "{% if not docker_development %}/scripts{% endif %}"
-    - "{% if not docker_development %}/devenv.lock{% endif %}"
     - "{% if not docker_development %}/flake.lock{% endif %}"
     - "{% if not renovate %}/.github/renovate.json{% endif %}"
     - "{% if not renovate %}/.github/workflows/renovate.yml{% endif %}"
@@ -22,7 +21,6 @@ _exclude:
 
 _skip_if_exists:
     - README.md
-    - devenv.lock
     - flake.lock
 
 _tasks:

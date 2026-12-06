@@ -1,15 +1,5 @@
-{ system ? builtins.currentSystem }:
+{ pkgs, nixpkgs }:
 let
-  lock = builtins.fromJSON (builtins.readFile ../devenv.lock);
-  wrapper = lock.nodes.${lock.nodes.${lock.root}.inputs.nixpkgs};
-  upstream = lock.nodes.${wrapper.inputs.nixpkgs-src};
-  wrapperSrc = (builtins.fetchTree wrapper.locked).outPath;
-  upstreamSrc = (builtins.fetchTree upstream.locked).outPath;
-  pkgs =
-    ((import (wrapperSrc + "/flake.nix")).outputs {
-      self = { };
-      nixpkgs-src = upstreamSrc;
-    }).legacyPackages.${system};
   packages = import ./packages.nix pkgs;
   runtimeTools = with pkgs; [ bashInteractive coreutils diffutils ];
 in
@@ -37,8 +27,8 @@ pkgs.dockerTools.buildLayeredImage {
     ];
     Labels = {
       "org.opencontainers.image.title" = {{ (project_name ~ ' contributor environment') | tojson }};
-      "io.github.shuretokki.scaffolder.devenv-nixpkgs-revision" = wrapper.locked.rev;
-      "io.github.shuretokki.scaffolder.nixpkgs-revision" = upstream.locked.rev;
+      "io.github.shuretokki.scaffolder.devenv-nixpkgs-revision" = nixpkgs.rev;
+      "io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.inputs.nixpkgs-src.rev;
     };
   };
 }

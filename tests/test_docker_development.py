@@ -3,7 +3,7 @@
 import shutil
 
 import pytest
-from conftest import ROOT, TAG, commit_all, git
+from conftest import TAG, commit_all, git
 from copier import run_copy, run_update
 from yaml import safe_load
 
@@ -27,19 +27,22 @@ def assert_docker_enabled(project):
     nix = project / "nix"
     assert nix.is_dir()
     assert {file.name for file in nix.iterdir()} == DOCKER_FILES
-    assert "image = import ./nix/image.nix" in (
-        project / "flake.nix"
-    ).read_text()
+    flake = (project / "flake.nix").read_text()
+    assert "image = import ./nix/image.nix {" in flake
+    assert "inherit pkgs;" in flake
+    assert "inherit (inputs) nixpkgs;" in flake
     assert "import ./nix/packages.nix pkgs" in (project / "devenv.nix").read_text()
     definition = (nix / "image.nix").read_text()
     assert "import ./packages.nix pkgs" in definition
-    assert "builtins.readFile ../devenv.lock" in definition
+    assert definition.startswith("{ pkgs, nixpkgs }:")
     assert 'User = "1000:1000"' in definition
     assert '"TMPDIR=/tmp"' in definition
-    assert "wrapper.locked.rev" in definition
-    assert "upstream.locked.rev" in definition
-    assert (project / "scripts/build-image").is_file()
-    assert (project / "devenv.lock").is_file()
+    assert '"io.github.shuretokki.scaffolder.devenv-nixpkgs-revision" = nixpkgs.rev;' in definition
+    assert '"io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.inputs.nixpkgs-src.rev;' in definition
+    builder = (project / "scripts/build-image").read_text()
+    assert "--no-update-lock-file --print-out-paths path:/build-context#image" in builder
+    assert (project / "flake.lock").is_file()
+    assert not (project / "devenv.lock").exists()
     assert "Linux container" in (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
 
 
@@ -79,15 +82,8 @@ def test_docker_render_starts_with_the_same_lock(tmp_path, scratch_template, ans
     for project in projects:
         render(scratch_template, project, {**answers, "docker_development": True})
 
-    for name in ("devenv.lock", "flake.lock"):
-        first, second = (project / name for project in projects)
-        assert first.read_bytes() == second.read_bytes()
-
-
-def test_template_devenv_lock_matches_root():
-    assert (ROOT / "template/devenv.lock").read_bytes() == (ROOT / "devenv.lock").read_bytes(), (
-        "Copy the root devenv.lock to template/devenv.lock after running devenv update."
-    )
+    first, second = (project / "flake.lock" for project in projects)
+    assert first.read_bytes() == second.read_bytes()
 
 
 @pytest.mark.parametrize("existing_lock", [False, True])
@@ -104,14 +100,10 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
     checks = project / ".github/workflows/checks.yml"
     native_checks = checks.read_bytes()
     template_lock = (source / "template/flake.lock").read_bytes()
-    template_devenv_lock = (source / "template/devenv.lock").read_bytes()
     downstream_lock = template_lock + b"\n"
-    downstream_devenv_lock = template_devenv_lock + b"\n"
     lock = project / "flake.lock"
-    devenv_lock = project / "devenv.lock"
     if existing_lock:
         lock.write_bytes(downstream_lock)
-        devenv_lock.write_bytes(downstream_devenv_lock)
     git(project, "init", "-q", "-b", "main")
     commit_all(project, "Customize the rendered flake")
 
@@ -130,7 +122,6 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
     assert_docker_enabled(project)
     assert downstream in flake.read_text()
     assert lock.read_bytes() == (downstream_lock if existing_lock else template_lock)
-    assert devenv_lock.read_bytes() == (downstream_devenv_lock if existing_lock else template_devenv_lock)
     assert "aarch64-darwin" in flake.read_text()
     assert "devShells.default" in flake.read_text()
     assert mise.read_bytes() == native_mise

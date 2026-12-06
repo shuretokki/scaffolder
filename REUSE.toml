@@ -123,7 +123,6 @@ path = [
   "template/REUSE.toml.jinja",
   "template/.config/typos.toml.jinja",
   "devenv.lock",
-  "template/devenv.lock",
   "flake.lock",
   "template/flake.lock",
   "version.txt",
