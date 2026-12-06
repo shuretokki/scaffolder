@@ -9,7 +9,7 @@ NUXT_FILES = {
     ".github/workflows/checks.yml",
     ".config/typos.toml",
     ".config/yamllint.yaml",
-    "devenv.nix",
+    "nix/packages.nix",
     "AGENTS.md",
     "justfile",
     ".github/CONTRIBUTING.md",
@@ -30,7 +30,9 @@ def render(copie, scratch_template, answers, languages):
 def test_render_with_nuxt(copie, scratch_template, answers):
     """A Nuxt project gets the shell, the ignore lines, the exclusions and the guarded job."""
     project = render(copie, scratch_template, answers, ["nuxt"])
-    assert "bun.enable = true" in (project / "devenv.nix").read_text()
+    packages = (project / "nix/packages.nix").read_text()
+    assert "pkgs.bun" in packages
+    assert "pkgs.nodejs" in packages
     assert "node_modules/" in (project / ".gitignore").read_text()
     assert "*.vue" in (project / ".gitattributes").read_text()
     assert ".nuxt/" in (project / ".config/typos.toml").read_text()
@@ -46,7 +48,8 @@ def test_render_without_nuxt(copie, scratch_template, answers):
     project = render(copie, scratch_template, answers, [])
     for name in NUXT_FILES - {".copier-answers.yml"}:
         text = (project / name).read_text()
-        assert "bun.enable" not in text, name
+        assert "pkgs.bun" not in text, name
+        assert "pkgs.nodejs" not in text, name
         assert "bun install" not in text, name
         assert "nuxt" not in text.lower(), name
         assert ("node_modules" in text) is (name == ".config/yamllint.yaml"), name

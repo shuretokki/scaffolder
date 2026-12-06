@@ -27,19 +27,19 @@ Copier renders the files from one source. Run `copier update` to bring later cha
 
 You can install the tools in 2 ways:
 
-- Nix route: `devenv` provides every tool. On Windows, use WSL2.
+- Nix route: `nix develop` provides the tools. On Windows, use WSL2.
 - Non-Nix route: `mise` and `just` provide the tools on native Windows and on systems without Nix.
 
 ## Install
 
 You need `git` and [copier](https://copier.readthedocs.io) 9 or later.
 
-To work on the template itself, clone it and open the shell. `devenv shell` provides `copier`:
+To work on the template itself, clone it and open the default shell. For a smaller shell with Copier and Git, run `nix develop .#copier`.
 
 ```sh
 git clone https://github.com/shuretokki/scaffolder
 cd scaffolder
-devenv shell
+nix develop
 ```
 
 ## Usage
@@ -115,13 +115,15 @@ Run `just pm close <id>` to close a Beads issue and verify its state.
 Pass multiple IDs to close them together. With `github.repository` set in
 Beads, the recipe syncs those IDs to GitHub. It uses `gh` to verify linked issues.
 
-Run the full template suite on native Windows or from a shell with the tools installed:
+Run the full template suite on native Windows:
 
 ```sh
 mise exec -- uv run --project tests pytest tests
 ```
 
-Add Nix packages to `nix/packages.nix`. Both devenv and the contributor image
+With Nix, run `nix develop .#tests -c uv run --project tests pytest tests`.
+
+Add Nix packages to `nix/packages.nix`. Both the flake shell and the contributor image
 use that list. Add the corresponding native tool pin to `mise.toml` when needed.
 
 ### Run Scaffolder checks in a Linux container

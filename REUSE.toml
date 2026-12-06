@@ -42,8 +42,6 @@ SPDX-License-Identifier = "CC0-1.0"
 [[annotations]]
 path = [
   "copier.yml",
-  "devenv.nix",
-  "devenv.yaml",
   ".envrc",
   ".yamllint.yaml",
   ".rumdl.toml",
@@ -60,9 +58,8 @@ path = [
   "template/flake.nix.jinja",
   "template/nix/**",
   "template/{{ _copier_conf.answers_file }}.jinja",
-  "template/devenv.nix.jinja",
-  "template/devenv.yaml",
   "template/.envrc",
+  "template/.config/prek.yaml",
   "template/.config/yamllint.yaml.jinja",
   "template/.config/rumdl.toml.jinja",
   "template/.config/gitleaks.toml",
@@ -121,7 +118,6 @@ path = [
   "template/.gitignore.jinja",
   "template/REUSE.toml.jinja",
   "template/.config/typos.toml.jinja",
-  "devenv.lock",
   "flake.lock",
   "template/flake.lock",
   "version.txt",

@@ -83,7 +83,7 @@ reuse:
 pin:
     {{ require("pinact") }} run
 
-{% endraw %}{% set lang_dirs = (['.venv', '.pytest_cache', '.ruff_cache'] if 'python' in languages else []) + (['.nuxt', '.output', 'node_modules'] if 'nuxt' in languages else []) %}{% set clean_dirs = ['.devenv', '.direnv'] + lang_dirs %}# Delete caches and build folders.
+{% endraw %}{% set lang_dirs = (['.venv', '.pytest_cache', '.ruff_cache'] if 'python' in languages else []) + (['.nuxt', '.output', 'node_modules'] if 'nuxt' in languages else []) %}{% set clean_dirs = ['.direnv'] + lang_dirs %}# Delete caches and build folders.
 [confirm("Delete {{ clean_dirs | join(' ') }}?")]
 [group("fixes")]
 [script("uv", "run", "--no-project", "--script")]
@@ -97,8 +97,7 @@ clean:
         else:
             path.unlink(missing_ok=True)
 {% raw %}
-# Any hook that it did not write stays untouched.
-# Install a pre-commit hook that runs the fast checks. Devenv installs its own hook.
+# Install a pre-commit hook that checks staged changes.
 [group("fixes")]
 [script("uv", "run", "--no-project", "--script")]
 hooks:
@@ -112,7 +111,7 @@ hooks:
     if hook.is_symlink() or (hook.exists() and marker not in hook.read_bytes()):
         raise SystemExit(f"{hook} exists and was not written by just hooks.")
     hook.parent.mkdir(parents=True, exist_ok=True)
-    hook.write_bytes(b"#!/bin/sh\n# " + marker + b"\nexec just lint actionlint\n")
+    hook.write_bytes(b"#!/bin/sh\n# " + marker + b"\nexec prek run --config .config/prek.yaml --stage pre-commit\n")
     hook.chmod(hook.stat().st_mode | 0o111)
 
 # Print platform, project root and tool versions.

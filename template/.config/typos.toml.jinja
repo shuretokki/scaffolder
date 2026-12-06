@@ -1,2 +1,2 @@
 [files]
-extend-exclude = ["devenv.lock", "flake.lock"{% if management_tools %}, ".beads/"{% endif %}{% if agent_setup %}, ".agents/", ".claude/"{% endif %}{% if 'nuxt' in languages %}, "bun.lock", "node_modules/", ".nuxt/", ".output/"{% endif %}]
+extend-exclude = ["flake.lock"{% if management_tools %}, ".beads/"{% endif %}{% if agent_setup %}, ".agents/", ".claude/"{% endif %}{% if 'nuxt' in languages %}, "bun.lock", "node_modules/", ".nuxt/", ".output/"{% endif %}]

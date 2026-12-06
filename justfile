@@ -144,15 +144,14 @@ reuse:
 pin:
     {{ require("pinact") }} run
 
-# Delete devenv and direnv caches.
-[confirm("Delete .devenv and .direnv?")]
+# Delete the direnv cache.
+[confirm("Delete .direnv?")]
 [group("fixes")]
 [unix]
 clean:
-    rm -rf .devenv .direnv
+    rm -rf .direnv
 
-# Any hook that it did not write stays untouched.
-# Install a pre-commit hook that runs the fast checks. Devenv installs its own hook.
+# Install a pre-commit hook that runs the fast checks.
 [group("fixes")]
 [unix]
 hooks:
@@ -257,8 +256,6 @@ image *args:
         docker.io/nixos/nix:2.28.5 sh -eu -c '
             archive=$(nix --extra-experimental-features "nix-command flakes" \
                 --option sandbox false \
-                --option extra-substituters https://devenv.cachix.org \
-                --option extra-trusted-public-keys devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw= \
                 build --no-link --no-update-lock-file --print-out-paths path:/build-context#image)
             exec cat "$archive"
         ' > "$scratch/image.tar.gz"
