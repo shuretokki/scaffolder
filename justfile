@@ -24,7 +24,7 @@ alias l := lint
 # Run every check in parallel.
 [group("checks")]
 [parallel]
-check: lint actions links
+check: lint actions links pm::validate
 
 # Run text and YAML linters.
 [group("checks")]

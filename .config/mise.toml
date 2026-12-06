@@ -9,5 +9,5 @@
 "aqua:zizmorcore/zizmor" = "1.32.0"
 "github:gastownhall/beads" = "1.3.4"
 "github:simonwhitaker/gibo" = "3.0.22"
-"npm:@fission-ai/openspec" = "1.16.0"
+"github:specscore/specscore-cli" = { version = "0.59.5", bin = "specscore" }
 "pipx:yamllint" = "1.37.1"

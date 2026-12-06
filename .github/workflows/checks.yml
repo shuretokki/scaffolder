@@ -46,6 +46,9 @@ jobs:
       - name: Lint Markdown with rumdl
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
         run: nix shell nixpkgs#rumdl --command rumdl check --config .config/rumdl.toml .
+      - name: Validate specifications with SpecScore
+        if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
+        run: nix develop --command just pm validate
       - name: Check links with lychee
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
         run: nix shell nixpkgs#lychee --command lychee --offline --no-progress .
