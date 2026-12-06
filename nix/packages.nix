@@ -9,9 +9,12 @@ pkgs: with pkgs; [
   lychee
   openspec
   pinact
+  prek
+  python3
   reuse
   rumdl
   typos
+  uv
   yamllint
   zizmor
 ]

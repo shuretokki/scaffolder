@@ -29,14 +29,13 @@ def assert_docker_enabled(project):
     assert "image = import ./nix/image.nix {" in flake
     assert "inherit pkgs;" in flake
     assert "inherit (inputs) nixpkgs;" in flake
-    assert "import ./nix/packages.nix pkgs" in (project / "devenv.nix").read_text()
+    assert "import ./nix/packages.nix pkgs" in flake
     definition = (nix / "image.nix").read_text()
     assert "import ./packages.nix pkgs" in definition
     assert definition.startswith("{ pkgs, nixpkgs }:")
     assert 'User = "1000:1000"' in definition
     assert '"TMPDIR=/tmp"' in definition
-    assert '"io.github.shuretokki.scaffolder.devenv-nixpkgs-revision" = nixpkgs.rev;' in definition
-    assert '"io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.inputs.nixpkgs-src.rev;' in definition
+    assert '"io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.rev;' in definition
     builder = (project / "justfile").read_text()
     assert '[script("sh")]\n[unix]\nimage *args:' in builder
     assert "--no-update-lock-file --print-out-paths path:/build-context#image" in builder

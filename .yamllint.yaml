@@ -2,8 +2,6 @@ extends: default
 
 ignore: |
   .mise/
-  .devenv/
-  .pre-commit-config.yaml
 
 rules:
   line-length:

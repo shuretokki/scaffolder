@@ -9,9 +9,6 @@ on:
       - "nix/**"
       - ".config/just/**"
       - copier.yml
-      - devenv.nix
-      - devenv.yaml
-      - devenv.lock
       - flake.nix
       - flake.lock
       - justfile
@@ -38,7 +35,4 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Run the update tests
-        run: >-
-          nix shell nixpkgs#python3 nixpkgs#uv nixpkgs#devenv nixpkgs#git nixpkgs#rumdl nixpkgs#just
-          nixpkgs#actionlint nixpkgs#lychee nixpkgs#pinact nixpkgs#reuse nixpkgs#typos nixpkgs#yamllint nixpkgs#zizmor
-          --command uv run --project tests pytest tests
+        run: nix develop .#tests -c uv run --project tests pytest tests

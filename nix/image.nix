@@ -27,8 +27,7 @@ pkgs.dockerTools.buildLayeredImage {
     ];
     Labels = {
       "org.opencontainers.image.title" = "Scaffolder contributor environment";
-      "io.github.shuretokki.scaffolder.devenv-nixpkgs-revision" = nixpkgs.rev;
-      "io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.inputs.nixpkgs-src.rev;
+      "io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.rev;
     };
   };
 }

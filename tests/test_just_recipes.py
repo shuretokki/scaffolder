@@ -11,6 +11,7 @@ from unittest.mock import Mock, call
 
 import pytest
 from copier import run_copy
+from yaml import safe_load
 
 from conftest import TAG, git
 
@@ -77,13 +78,15 @@ def test_windows_keeps_drift(render):
     assert "  node_modules/\n" in (project / ".config/yamllint.yaml").read_text()
 
 
-def test_devenv_always_installs_just(render):
-    """The devenv file installs just and wires the check script for every platform choice."""
-    project = render(platforms=["linux"])
-    devenv = (project / "devenv.nix").read_text()
-    assert "import ./nix/packages.nix pkgs" in devenv
+@pytest.mark.parametrize("platforms", [["linux"], ["linux", "macos", "windows"]])
+def test_flake_always_installs_just(render, platforms):
+    project = render(platforms=platforms)
+    flake = (project / "flake.nix").read_text()
+    assert "devShells.default = pkgs.mkShell" in flake
+    assert "import ./nix/packages.nix pkgs" in flake
     assert "pkgs.just" in (project / "nix/packages.nix").read_text()
-    assert "scripts.check.exec" in devenv
+    assert "use flake" in (project / ".envrc").read_text().splitlines()
+    assert not list(project.glob("devenv.*"))
 
 
 RECIPE_ARGUMENTS = {
@@ -192,7 +195,7 @@ def test_close_reads_repository_and_token_from_environment(render, just, monkeyp
 ])
 def test_clean_follows_languages(render, just, platforms, languages, language_dirs):
     project = render(platforms=platforms, languages=languages)
-    targets = [".devenv", ".direnv", *language_dirs]
+    targets = [".direnv", *language_dirs]
     justfile = (project / "justfile").read_text()
     assert f'[confirm("Delete {" ".join(targets)}?")]' in justfile
     assert justfile.count("\nclean:") == 1
@@ -212,7 +215,7 @@ def test_hooks_preserves_existing_custom_hook(render, just):
     git(project, "init", "-q")
     just(project, "hooks")
     hook = project / ".git/hooks/pre-commit"
-    installed = b"#!/bin/sh\n# written by just hooks\nexec just lint actionlint\n"
+    installed = b"#!/bin/sh\n# written by just hooks\nexec prek run --config .config/prek.yaml --stage pre-commit\n"
     assert hook.read_bytes() == installed
     just(project, "hooks")
     assert hook.read_bytes() == installed
@@ -222,6 +225,36 @@ def test_hooks_preserves_existing_custom_hook(render, just):
     assert refused.returncode != 0
     assert "was not written by just hooks" in refused.stderr
     assert hook.read_bytes() == custom
+
+
+def test_hooks_lint_staged_content(render):
+    prek = shutil.which("prek")
+    if not prek or not shutil.which("typos"):
+        pytest.skip("prek and typos are required to check staged content")
+    project = render(platforms=["linux", "windows"])
+    config = ".config/prek.yaml"
+    hooks = safe_load((project / config).read_text())["repos"][0]["hooks"]
+    assert {hook["id"] for hook in hooks} == {"reuse", "typos", "actionlint", "yamllint", "rumdl", "gitleaks"}
+    git(project, "init", "-q")
+    text = project / "sample.txt"
+    clean_text = "The message.\n"
+    misspelled_text = clean_text.replace("he", "eh", 1)
+    text.write_text(clean_text)
+    (project / "flake.lock").write_text(misspelled_text)
+    git(project, "add", config, ".config/typos.toml", "flake.lock", text.name)
+
+    text.write_text(misspelled_text)
+    command = [prek, "run", "--config", config, "--stage", "pre-commit", "typos"]
+    result = subprocess.run(command, cwd=project, capture_output=True, encoding="utf-8")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert text.read_text() == misspelled_text
+
+    git(project, "add", text.name)
+    text.write_text(clean_text)
+    result = subprocess.run(command, cwd=project, capture_output=True, encoding="utf-8")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "sample.txt" in result.stdout
+    assert text.read_text() == clean_text
 
 
 def test_drift_checks_installed_versions(render, just):

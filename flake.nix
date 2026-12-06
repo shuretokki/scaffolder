@@ -1,15 +1,8 @@
 {
   inputs = {
-    nixpkgs.url = "github:cachix/devenv-nixpkgs/rolling";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     systems.url = "github:nix-systems/default";
-    devenv.url = "github:cachix/devenv";
-    devenv.inputs.nixpkgs.follows = "nixpkgs";
-  };
-
-  nixConfig = {
-    extra-trusted-public-keys = "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=";
-    extra-substituters = "https://devenv.cachix.org";
   };
 
   outputs =
@@ -19,7 +12,7 @@
 
       perSystem =
         {
-          inputs',
+          config,
           lib,
           pkgs,
           system,
@@ -27,7 +20,15 @@
         }:
         {
           devShells.default = pkgs.mkShell {
-            packages = [ inputs'.devenv.packages.devenv ];
+            packages = import ./nix/packages.nix pkgs;
+          };
+
+          devShells.tests = pkgs.mkShell {
+            inputsFrom = [ config.devShells.default ];
+          };
+
+          devShells.copier = pkgs.mkShell {
+            packages = with pkgs; [ copier git ];
           };
 
           packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) {

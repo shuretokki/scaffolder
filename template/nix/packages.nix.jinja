@@ -9,6 +9,7 @@ pkgs:
   pkgs.just
   pkgs.lychee
   pkgs.pinact
+  pkgs.prek
   pkgs.python3
   pkgs.reuse
   pkgs.rumdl
@@ -17,7 +18,10 @@ pkgs:
   pkgs.yamllint
   pkgs.zizmor
 {%- if management_tools %}
-{%- include 'parts/integrations/management/devenv-packages.nix.jinja' %}
+{%- include 'parts/integrations/management/nix-packages.nix.jinja' %}
+{%- endif %}
+{%- if 'nuxt' in languages %}
+{%- include 'parts/languages/nuxt/nix-packages.nix.jinja' %}
 {%- endif %}
 {%- if agent_setup %}
   pkgs.dotagents

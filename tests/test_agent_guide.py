@@ -44,7 +44,7 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
     assert ("`pm` Just module" in guide) is management
     assert "just check" in contributing
     assert "fix/broken-link" in contributing
-    assert "devenv shell" in contributing
+    assert "nix develop" in contributing
     assert ("mise.toml" in contributing) is ("windows" in platforms)
     assert ("### Management" in contributing) is management
     assert ("bun add" in contributing) is ("nuxt" in languages)
