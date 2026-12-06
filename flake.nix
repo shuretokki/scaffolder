@@ -25,6 +25,7 @@
 
           devShells.tests = pkgs.mkShell {
             inputsFrom = [ config.devShells.default ];
+            shellHook = "unset PYTHONPATH";
           };
 
           devShells.copier = pkgs.mkShell {
