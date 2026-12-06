@@ -31,6 +31,18 @@ def test_files_follow_the_answer(copie, scratch_template, answers, agent_setup):
     assert ("just agents install" in (project / ".github/CONTRIBUTING.md").read_text()) is agent_setup
 
 
+@pytest.mark.parametrize("agent_setup", [False, True])
+def test_windows_pins_dotagents_in_mise(copie, scratch_template, answers, agent_setup):
+    """Pin dotagents in mise for Windows when the agent setup is on."""
+    result = copie.copy(
+        extra_answers={**answers, "platforms": ["linux", "windows"], "agent_setup": agent_setup},
+        template_dir=scratch_template,
+    )
+    assert result.exit_code == 0, result.exception
+    mise = (result.project_dir / ".config/mise.toml").read_text()
+    assert ('"npm:@sentry/dotagents" = "3.5.0"' in mise) is agent_setup
+
+
 @pytest.mark.skipif(shutil.which("just") is None, reason="just is not installed")
 def test_recipes_are_listed_and_formatted(copie, scratch_template, answers):
     """The agents module lists every recipe and passes the just formatter."""
