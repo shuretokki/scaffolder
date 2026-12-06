@@ -1,0 +1,25 @@
+
+      - id: lint-ts
+        name: TypeScript lint and formatting
+        language: system
+        entry: just lint-ts
+        files: '(^|/)[^/]+\.(?:[cm]?[jt]s|[jt]sx|jsonc?)$|^bun\.lock$'
+        pass_filenames: false
+      - id: typecheck
+        name: TypeScript types
+        language: system
+        entry: just typecheck
+        files: '(^|/)[^/]+\.(?:[cm]?ts|tsx|json)$|^bun\.lock$'
+        pass_filenames: false
+      - id: commitlint
+        name: Conventional Commits
+        language: system
+        entry: bunx --no-install commitlint --config .config/commitlint.config.ts --edit
+        stages: [commit-msg]
+      - id: check
+        name: Project checks
+        language: system
+        entry: just check
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true{{ "" -}}

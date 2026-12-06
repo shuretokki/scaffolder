@@ -1,0 +1,10 @@
+answers:
+  languages: [typescript]
+contains:
+  .editorconfig: max_line_length = 80
+  .config/prek.yaml: 'stages: [commit-msg]'
+  .gitignore: reports/
+  .github/CONTRIBUTING.md: '## TypeScript'
+  REUSE.toml: '".config/oxlint.config.ts"'
+  justfile: 'check: lint actions links typecheck lint-ts test knip depcruise ast-grep semgrep'
+  nix/packages.nix: pkgs.semgrep

@@ -53,6 +53,19 @@ def test_modules_render_together(tmp_path, scratch_template, answers, enabled):
     run_copy(str(scratch_template), tmp_path, data={**answers, **selected}, defaults=True)
     for module in MODULES:
         assert_module_output(tmp_path, module, enabled=enabled)
+    editorconfig = (tmp_path / ".editorconfig").read_text(encoding="utf-8")
+    assert editorconfig.splitlines()[:9] == (
+        ROOT / ".editorconfig"
+    ).read_text(encoding="utf-8").splitlines()
+    if enabled:
+        packages = (tmp_path / "nix/packages.nix").read_text(encoding="utf-8")
+        assert packages.splitlines().count("  pkgs.bun") == 1
+        assert packages.splitlines().count("  pkgs.nodejs") == 1
+        mise_config = (tmp_path / ".config/mise.toml").read_text(encoding="utf-8")
+        assert 'bun = "1.3.13"' in mise_config
+        assert '"pipx:semgrep" = "1.188.0"' in mise_config
+        renovate = (tmp_path / ".github/renovate.json").read_text(encoding="utf-8")
+        assert '"matchDepTypes": ["devDependencies"]' in renovate
     assert not (tmp_path / "parts").exists()
     saved = safe_load((tmp_path / ".copier-answers.yml").read_text(encoding="utf-8"))
     assert "feature_modules" not in saved

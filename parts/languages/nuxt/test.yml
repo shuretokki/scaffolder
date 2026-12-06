@@ -3,4 +3,3 @@ answers:
 contains:
   .gitignore: "Web: Nuxt, bun, node"
   .github/workflows/checks.yml: Check the Nuxt app
-  nix/packages.nix: pkgs.bun

@@ -41,6 +41,7 @@ languages:
     multiselect: true
     help: Languages to prepare checks for. Nix, YAML, Markdown and Actions are always on.
     choices:
+        TypeScript (bun): typescript
         Python: python
         Nuxt (bun): nuxt
     default: []

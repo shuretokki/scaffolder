@@ -17,5 +17,5 @@ pkgs:
   pkgs.typos
   pkgs.uv
   pkgs.yamllint
-  pkgs.zizmor{{ modules.fragments('nix-packages.nix.jinja') }}{{ modules.fragments('nix-extra-packages.nix.jinja') }}
+  pkgs.zizmor{{ (modules.fragments('nix-packages.nix.jinja') ~ modules.fragments('nix-extra-packages.nix.jinja')).split('\n') | unique | join('\n') }}
 ]

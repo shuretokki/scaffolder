@@ -1,0 +1,9 @@
+
+## TypeScript
+
+Run `bun install` before the checks. Use `just format` to apply the formatter and
+`just check` to run the fast checks. Use `just coverage` for the coverage gates,
+`just mutate` for mutation testing, and `just e2e` for the Playwright smoke test.
+Install Chromium for Playwright with `bunx --no-install playwright install chromium`.
+Run `just hooks` to install the prek hooks, including the Conventional Commits check.
+Commit the generated `bun.lock` to keep installs reproducible.

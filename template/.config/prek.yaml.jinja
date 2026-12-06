@@ -1,3 +1,5 @@
+{% import 'parts/modules.jinja' as modules with context -%}
+{{ modules.fragments('prek-settings.yml.jinja') -}}
 repos:
   - repo: local
     hooks:
@@ -34,4 +36,4 @@ repos:
         language: system
         entry: gitleaks git --config .config/gitleaks.toml --pre-commit --redact --staged --verbose
         pass_filenames: false
-        always_run: true
+        always_run: true{{ modules.fragments('prek-hooks.yml.jinja') }}
