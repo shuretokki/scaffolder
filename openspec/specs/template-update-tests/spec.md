@@ -34,5 +34,5 @@ Turning `management_tools` off SHALL remove the tool lines and keep the manageme
 
 #### Scenario: Turn trackers off
 - **WHEN** a project with management tools runs `copier update` with `management_tools` false.
-- **THEN** the tool lines leave `devenv.nix`, `REUSE.toml` and `.typos.toml`.
+- **THEN** the tool lines leave `nix/packages.nix`, `REUSE.toml` and the check configuration.
 - **AND** `.beads` and `openspec/` stay in place.

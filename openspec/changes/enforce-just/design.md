@@ -10,7 +10,7 @@ Only `drift` reads `mise.toml`.
 - **One recipe home.** `justfile` holds every recipe. `devenv.nix` scripts hold none.
 - **Render the file for every answer.** `windows` then decides only the `mise.toml` route and the Windows CI job.
 - **Make `drift` conditional.** It compares installed tools with their `mise.toml` pins. Projects without `mise.toml` get no `drift` recipe.
-- **Keep `tracker.just` tied to `tracker_tools` alone.** Its `br`, `openspec` and `okf-rs` recipes work on every platform.
+- **Keep `tracker.just` tied to `tracker_tools` alone.** Its `br` and `openspec` recipes work on every platform.
 - **Keep `mise` for Windows.** Nix has no native Windows build. Therefore `mise.toml` stays the tool route there.
 
 ## Risks / Trade-offs
