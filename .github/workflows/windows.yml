@@ -1,0 +1,62 @@
+name: windows
+
+on:
+  pull_request:
+    paths:
+      - "template/**"
+      - "parts/**"
+      - "tests/**"
+      - ".config/just/**"
+      - ".github/workflows/**"
+      - .beads/config.yaml
+      - .beads/issues.jsonl
+      - .beads/metadata.json
+      - copier.yml
+      - justfile
+      - mise.toml
+      - mise.lock
+      - ".mise/locks/**"
+      - .rumdl.toml
+      - .typos.toml
+      - .yamllint.yaml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: 2026.11.14
+      - name: List the installed tools and their backends
+        run: mise ls
+      - name: Print the tool versions
+        run: mise exec -- just doctor
+      - name: Run the shared checks
+        run: mise exec -- just check
+      - name: Verify the generated Gitignore parts
+        run: mise exec -- just gitignore check
+      - name: Test rendered recipes
+        env:
+          PYTHONUTF8: "1"
+        run: uv run --project tests pytest tests/test_just_recipes.py -n 0
+      - name: Install the commit hook
+        run: mise exec -- just hooks
+      - name: Rebuild the issue database
+        run: mise exec -- just pm bootstrap
+      - name: List ready issues
+        run: mise exec -- just pm ready

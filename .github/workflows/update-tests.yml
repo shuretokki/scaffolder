@@ -1,0 +1,44 @@
+name: update-tests
+
+on:
+  pull_request:
+    paths:
+      - "template/**"
+      - "parts/**"
+      - "tests/**"
+      - "nix/**"
+      - ".config/just/**"
+      - copier.yml
+      - devenv.nix
+      - devenv.yaml
+      - devenv.lock
+      - flake.nix
+      - flake.lock
+      - justfile
+      - mise.toml
+      - mise.lock
+      - .github/workflows/update-tests.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - name: Run the update tests
+        run: >-
+          nix shell nixpkgs#python3 nixpkgs#uv nixpkgs#devenv nixpkgs#git nixpkgs#rumdl nixpkgs#just
+          nixpkgs#actionlint nixpkgs#lychee nixpkgs#pinact nixpkgs#reuse nixpkgs#typos nixpkgs#yamllint nixpkgs#zizmor
+          --command uv run --project tests pytest tests
