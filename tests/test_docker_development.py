@@ -17,8 +17,6 @@ def render(source, project, answers):
         project,
         data=answers,
         defaults=True,
-        unsafe=True,
-        skip_tasks=True,
         vcs_ref=TAG,
     )
 
@@ -119,8 +117,6 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
         data={"docker_development": True},
         defaults=True,
         overwrite=True,
-        unsafe=True,
-        skip_tasks=True,
     )
 
     assert_docker_enabled(project)

@@ -50,10 +50,10 @@ jobs:
         run: mise exec -- just check
       - name: Verify the generated Gitignore parts
         run: mise exec -- just gitignore check
-      - name: Test rendered recipes
+      - name: Test the template
         env:
           PYTHONUTF8: "1"
-        run: uv run --project tests pytest tests/test_just_recipes.py -n 0
+        run: mise exec -- uv run --project tests pytest tests
       - name: Install the commit hook
         run: mise exec -- just hooks
       - name: Rebuild the issue database

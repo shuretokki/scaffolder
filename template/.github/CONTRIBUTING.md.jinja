@@ -42,6 +42,23 @@ Without Nix, install the tools listed in `nix/packages.nix` for the project.
 {%- if 'windows' in platforms %}
 Windows contributors install the tools with `mise install`. Pins live in `.config/mise.toml`.
 {%- endif %}
+{%- if management_tools or agent_setup %}
+
+### After rendering a new project
+
+Run `git init` in the new project before initializing the integrations.
+{%- if 'windows' in platforms %}
+On native Windows, use `mise exec -- just` for the Just commands below.
+{%- endif %}
+{%- if management_tools %}
+
+Run `just pm init` to set up Beads and OpenSpec.
+{%- endif %}
+{%- if agent_setup %}
+
+Make sure `dotagents` is available, then run `just agents init` to create `agents.toml` for Claude Code.
+{%- endif %}
+{%- endif %}
 
 ### Commands
 
@@ -101,6 +118,7 @@ The contributor image uses this package list with the pins in `flake.lock`.
 ### Update from the template
 
 Run `copier update` to pull template changes. Hand edits to generated files conflict like any other change, so resolve them in the diff.
+If your previous template revision still declares setup tasks, review it first and pass `--trust` together with `--skip-tasks` for the one-time upgrade to a task-free revision.
 {%- if 'windows' in platforms %}
 
 {% filter trim %}{% include 'parts/contributing/windows.md' %}{% endfilter %}

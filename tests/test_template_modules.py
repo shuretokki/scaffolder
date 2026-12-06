@@ -2,8 +2,10 @@
 
 import shutil
 
+import pytest
 from conftest import TAG, commit_all, git
 from copier import run_copy, run_update
+from copier.errors import UnsafeTemplateError
 from yaml import safe_load
 
 
@@ -20,8 +22,6 @@ def test_platform_fragment_update_preserves_downstream_flake(
         project,
         data={**answers, "platforms": ["linux", "macos"]},
         defaults=True,
-        unsafe=True,
-        skip_tasks=True,
         vcs_ref=TAG,
     )
 
@@ -46,8 +46,6 @@ def test_platform_fragment_update_preserves_downstream_flake(
         dst_path=project,
         defaults=True,
         overwrite=True,
-        unsafe=True,
-        skip_tasks=True,
     )
 
     assert flake.read_text() == downstream.replace(old_system, "")
@@ -55,4 +53,49 @@ def test_platform_fragment_update_preserves_downstream_flake(
     assert saved["_src_path"] == str(source)
     assert saved["_commit"] == NEXT_TAG
     assert saved["platforms"] == ["linux", "macos"]
+    assert not list(project.rglob("*.rej"))
+
+
+def test_update_from_task_enabled_revision(tmp_path, scratch_template, answers):
+    source = shutil.copytree(scratch_template, tmp_path / "source")
+    config = source / "copier.yml"
+    task_free_config = config.read_bytes()
+    config.write_bytes(task_free_config + b"\n_tasks: [copier-legacy-task-must-not-run]\n")
+    licenses = source / "template/LICENSES"
+    shutil.rmtree(licenses)
+    commit_all(source, "Simulate a task-enabled template revision")
+    git(source, "tag", NEXT_TAG)
+
+    project = tmp_path / "project"
+    run_copy(
+        str(source), project, data={**answers, "management_tools": True, "agent_setup": True},
+        defaults=True, skip_tasks=True, vcs_ref=NEXT_TAG,
+    )
+    shutil.copytree(scratch_template / "template/LICENSES", project / "LICENSES")
+    readme = project / "README.md"
+    readme.write_bytes(readme.read_bytes() + b"\nDownstream content.\n")
+    beads = project / ".beads"
+    beads.mkdir()
+    (beads / "issues.jsonl").write_text("Existing issue data\n")
+    git(project, "init", "-q", "-b", "main")
+    commit_all(project, "Customize the rendered project")
+
+    config.write_bytes(task_free_config)
+    shutil.copytree(scratch_template / "template/LICENSES", licenses)
+    commit_all(source, "Ship licenses with the task-free template")
+    latest_tag = "v0.0.3"
+    git(source, "tag", latest_tag)
+
+    with pytest.raises(UnsafeTemplateError):
+        run_update(dst_path=project, defaults=True, overwrite=True, vcs_ref=latest_tag)
+    run_update(
+        dst_path=project, defaults=True, overwrite=True, unsafe=True, skip_tasks=True,
+        vcs_ref=latest_tag,
+    )
+
+    assert safe_load((project / ".copier-answers.yml").read_text())["_commit"] == latest_tag
+    assert "Downstream content." in readme.read_text()
+    assert (beads / "issues.jsonl").read_text() == "Existing issue data\n"
+    for license_file in licenses.iterdir():
+        assert (project / "LICENSES" / license_file.name).read_bytes() == license_file.read_bytes()
     assert not list(project.rglob("*.rej"))
