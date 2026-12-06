@@ -5,9 +5,9 @@
 init:
     bd init --skip-agents --skip-hooks
     bd config set export.auto true
-    openspec init --tools none
+    {{ if path_exists(join(justfile_directory(), "docs/specscore.yaml")) == "true" { "specscore spec lint --project docs --no-telemetry" } else { "specscore init --project docs --no-telemetry" } }}
 
-[doc("Rebuild the issue database from .beads/issues.jsonl after a clone.")]
+# Rebuild the issue database from .beads/issues.jsonl after a clone.
 [group("pm")]
 bootstrap:
     bd bootstrap --yes
@@ -71,25 +71,25 @@ close *ids:
 
     raise SystemExit(failed)
 
-# Write OpenSpec skills and commands for your agent tools. Git ignores this output.
-[arg("tools", help="Comma-separated OpenSpec tool ids, or all")]
+# Sync SpecScore skills to the project's Claude skills directory.
+[arg("selector", pattern="--harness")]
+[arg("harness", pattern="claude")]
 [group("pm")]
-skills tools="agents,claude":
-    openspec init --tools {{ tools }}
+skills selector="--harness" harness="claude":
+    specscore skills sync --no-telemetry --dir .{{ harness }}/skills
 
 # Export issues to the JSONL file.
 [group("pm")]
 sync:
     bd export -o .beads/issues.jsonl
 
-# Validate one change in strict mode.
-[arg("name", pattern="[a-z0-9-]+", help="Change name in kebab case")]
+# Validate the specification tree.
 [group("pm")]
-validate name:
-    openspec validate {{ name }} --strict
+validate:
+    specscore spec lint --project docs --severity warning --no-telemetry
 
 # List open changes.
 [group("pm")]
 changes:
-    openspec list
+    specscore idea list --project docs --no-telemetry
 {% endraw %}

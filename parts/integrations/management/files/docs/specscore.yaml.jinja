@@ -1,0 +1,10 @@
+# SpecScore Repo Config Schema: https://specscore.md/repo-config
+
+project:
+    title: {{ project_name | tojson }}
+    host: github.com
+    org: {{ (github_repo | default('')).split('/')[0] | tojson }}
+    repo: {{ (github_repo | default(project_name)).split('/')[-1] | tojson }}
+
+# Required before using Plan commands; may point to this repository.
+# plans_repo: owner/repository

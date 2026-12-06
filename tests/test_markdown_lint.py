@@ -1,4 +1,6 @@
-"""Rendered projects get the Markdown lint, and the OpenSpec ignores follow the management answer."""
+"""Rendered projects get Markdown lint with and without management tools."""
+
+import pytest
 
 from conftest import TAG
 
@@ -14,16 +16,9 @@ def render(copie, scratch_template, answers, management_tools):
     return result.project_dir
 
 
-def test_lint_with_management(copie, scratch_template, answers):
-    """Projects with management tools get the lint job, the hook and the OpenSpec ignores."""
-    project = render(copie, scratch_template, answers, True)
+@pytest.mark.parametrize("management_tools", [False, True])
+def test_lint_with_and_without_management(copie, scratch_template, answers, management_tools):
+    project = render(copie, scratch_template, answers, management_tools)
     assert "entry: rumdl check" in (project / ".config/prek.yaml").read_text()
     assert "rumdl check ." in (project / ".github/workflows/checks.yml").read_text()
-    assert '"openspec/**"' in (project / ".config/rumdl.toml").read_text()
-
-
-def test_lint_without_management(copie, scratch_template, answers):
-    """Projects without management tools keep the lint and drop the OpenSpec ignores."""
-    project = render(copie, scratch_template, answers, False)
-    assert "entry: rumdl check" in (project / ".config/prek.yaml").read_text()
     assert "openspec" not in (project / ".config/rumdl.toml").read_text()

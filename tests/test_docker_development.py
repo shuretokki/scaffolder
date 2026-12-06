@@ -21,10 +21,11 @@ def render(source, project, answers):
     )
 
 
-def assert_docker_enabled(project):
+def assert_docker_enabled(project, management_tools=False):
     nix = project / "nix"
     assert nix.is_dir()
-    assert {file.name for file in nix.iterdir()} == DOCKER_FILES
+    expected = DOCKER_FILES | ({"pkgs"} if management_tools else set())
+    assert {file.name for file in nix.iterdir()} == expected
     flake = (project / "flake.nix").read_text()
     assert "image = import ./nix/image.nix {" in flake
     assert "inherit pkgs;" in flake
@@ -71,7 +72,7 @@ def test_render_docker_module(tmp_path, scratch_template, answers, management_to
         {**answers, "docker_development": True, "management_tools": management_tools},
     )
 
-    assert_docker_enabled(project)
+    assert_docker_enabled(project, management_tools)
     packages = (project / "nix/packages.nix").read_text()
     assert ("pkgs.beads" in packages) is management_tools
     guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
