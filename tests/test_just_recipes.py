@@ -12,7 +12,7 @@ from unittest.mock import Mock, call
 import pytest
 from copier import run_copy
 
-from conftest import ROOT, TAG, git
+from conftest import TAG, git
 
 
 @pytest.fixture
@@ -22,7 +22,7 @@ def just():
         pytest.skip("just and uv are required to run rendered recipes")
 
     def run(project, *args, check=True):
-        result = subprocess.run([executable, *args], cwd=project, capture_output=True, text=True)
+        result = subprocess.run([executable, *args], cwd=project, capture_output=True, encoding="utf-8")
         if check:
             assert result.returncode == 0, result.stdout + result.stderr
         return result
@@ -39,8 +39,6 @@ def render(scratch_template, answers, tmp_path):
             project,
             data={**answers, **extra},
             defaults=True,
-            unsafe=True,
-            skip_tasks=True,
             vcs_ref=TAG,
         )
         return project
@@ -93,7 +91,7 @@ RECIPE_ARGUMENTS = {
         "actionlint", "actions", "check", "clean", "doctor", "drift", "fmt-check", "hooks",
         "links", "lint", "pin", "pinact", "reuse", "typos", "yamllint", "zizmor",
         "pm::bootstrap", "pm::changes", "pm::init", "pm::ready",
-        "pm::skills", "pm::sync", "agents::install", "agents::list", "agents::doctor",
+        "pm::skills", "pm::sync", "agents::init", "agents::install", "agents::list", "agents::doctor",
     ), ()),
     "pm::close": ("example-id",),
     "pm::validate": ("example-change",),
@@ -244,7 +242,29 @@ def test_drift_checks_installed_versions(render, just):
     assert "drift: just is" in drift.stdout
 
 
-def test_reuse_lints_rendered_project(render, just):
-    project = render(platforms=["linux", "windows"])
-    shutil.copytree(ROOT / "LICENSES", project / "LICENSES")
+@pytest.mark.parametrize("optional", [False, True])
+def test_reuse_lints_rendered_project(render, just, optional):
+    project = render(
+        platforms=["linux", "windows"], management_tools=True, agent_setup=optional,
+        docker_development=optional, renovate=optional, release=optional, github_repo="example/demo",
+    )
     just(project, "reuse")
+
+
+@pytest.mark.skipif(
+    not all(shutil.which(tool) for tool in ("bd", "openspec")),
+    reason="bd and openspec are required to initialize management tools",
+)
+def test_pm_init_sets_up_management_tools(render, just):
+    project = render(management_tools=True)
+    assert not (project / ".beads").exists()
+    assert not (project / "openspec").exists()
+    git(project, "init", "-q", "-b", "main")
+
+    just(project, "pm", "init")
+
+    assert (project / ".beads/metadata.json").is_file()
+    assert (project / ".beads/embeddeddolt").is_dir()
+    assert (project / "openspec/config.yaml").is_file()
+    value = subprocess.check_output(["bd", "config", "get", "export.auto", "--json"], cwd=project)
+    assert json.loads(value)["value"] == "true"

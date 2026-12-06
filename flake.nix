@@ -30,14 +30,6 @@
             packages = [ inputs'.devenv.packages.devenv ];
           };
 
-          devShells.copier-setup = pkgs.mkShell {
-            packages = [
-              pkgs.devenv
-              pkgs.copier
-              pkgs.git
-            ];
-          };
-
           packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) {
             image = import ./nix/image.nix {
               inherit pkgs;

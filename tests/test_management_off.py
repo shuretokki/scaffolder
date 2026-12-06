@@ -13,8 +13,6 @@ def render(project, source, answers):
         project,
         data={**answers, "management_tools": True, "platforms": ["linux", "windows"]},
         defaults=True,
-        unsafe=True,
-        skip_tasks=True,
         vcs_ref=TAG,
     )
 
@@ -40,8 +38,6 @@ def test_management_off(tmp_path, scratch_template, answers):
         data={"management_tools": False},
         defaults=True,
         overwrite=True,
-        unsafe=True,
-        skip_tasks=True,
         vcs_ref=TAG,
     )
     assert not (project / ".config/just/pm.just").exists()

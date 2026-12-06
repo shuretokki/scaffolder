@@ -56,7 +56,6 @@ def update_project(project: Path, new_answers: dict) -> dict:
         data=new_answers,
         defaults=True,
         overwrite=True,
-        unsafe=True,
         vcs_ref=TAG,
     )
     saved = worker._answers_to_remember()

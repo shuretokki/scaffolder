@@ -22,17 +22,6 @@ _skip_if_exists:
     - README.md
     - flake.lock
 
-_tasks:
-    - command: devenv shell -- reuse download --all
-    - command: devenv shell -- bd init --skip-agents --skip-hooks
-      when: "{{ management_tools and _copier_operation == 'copy' }}"
-    - command: devenv shell -- bd config set export.auto true
-      when: "{{ management_tools and _copier_operation == 'copy' }}"
-    - command: devenv shell -- openspec init --tools none
-      when: "{{ management_tools and _copier_operation == 'copy' }}"
-    - command: devenv shell -- dotagents --project init --agents claude
-      when: "{{ agent_setup and _copier_operation == 'copy' }}"
-
 project_name:
     type: str
     help: Name of the new project, in lower case with hyphens.

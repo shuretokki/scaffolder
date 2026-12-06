@@ -1,5 +1,10 @@
 {% raw %}set working-directory := "../.."
 
+# Initialize agent setup for Claude Code.
+[group("agents")]
+init:
+    dotagents --project init --agents claude
+
 # Install the skills and MCP servers that agents.toml lists.
 [group("agents")]
 install:

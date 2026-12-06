@@ -4,6 +4,7 @@ import shutil
 import subprocess
 
 import pytest
+from conftest import git
 
 
 def render(copie, scratch_template, answers, agent_setup):
@@ -18,14 +19,15 @@ def render(copie, scratch_template, answers, agent_setup):
 
 @pytest.mark.parametrize("agent_setup", [False, True])
 def test_files_follow_the_answer(copie, scratch_template, answers, agent_setup):
-    """The module, the manifest, the package and the licence paths appear only with the answer."""
+    """Render the module and package when selected, then leave initialization to the owner."""
     project = render(copie, scratch_template, answers, agent_setup)
     assert (project / ".config/just/agents.just").exists() is agent_setup
     assert not (project / "agents.just").exists()
-    assert (project / "agents.toml").exists() is agent_setup
+    assert not (project / "agents.toml").exists()
     assert ("mod agents '.config/just/agents.just'" in (project / "justfile").read_text()) is agent_setup
     assert ("pkgs.dotagents" in (project / "nix/packages.nix").read_text()) is agent_setup
     assert ('"agents.toml"' in (project / "REUSE.toml").read_text()) is agent_setup
+    assert ("just agents init" in (project / ".github/CONTRIBUTING.md").read_text()) is agent_setup
     assert ("just agents install" in (project / ".github/CONTRIBUTING.md").read_text()) is agent_setup
 
 
@@ -37,13 +39,24 @@ def test_recipes_are_listed_and_formatted(copie, scratch_template, answers):
         ["just", "--unstable", "--list", "agents"], cwd=project, capture_output=True, text=True, check=False
     )
     assert listing.returncode == 0, listing.stderr
-    for recipe in ("install", "list", "skill", "mcp", "mcp-remove", "remove", "doctor"):
+    for recipe in ("init", "install", "list", "skill", "mcp", "mcp-remove", "remove", "doctor"):
         assert recipe in listing.stdout, recipe
     fmt = subprocess.run(
         ["just", "--unstable", "--fmt", "--check", "--justfile", ".config/just/agents.just"],
         cwd=project, capture_output=True, text=True, check=False,
     )
     assert fmt.returncode == 0, fmt.stdout + fmt.stderr
+
+
+@pytest.mark.skipif(
+    not all(shutil.which(tool) for tool in ("just", "dotagents")),
+    reason="just and dotagents are required to initialize agent setup",
+)
+def test_init_creates_manifest(copie, scratch_template, answers):
+    project = render(copie, scratch_template, answers, True)
+    git(project, "init", "-q", "-b", "main")
+    subprocess.run(["just", "agents", "init"], cwd=project, check=True)
+    assert (project / "agents.toml").is_file()
 
 
 @pytest.mark.parametrize("agent_setup", [False, True])
