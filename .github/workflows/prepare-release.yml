@@ -43,3 +43,6 @@ jobs:
       - run: knope prepare-release --verbose
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+      - run: gh pr merge release --squash
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}

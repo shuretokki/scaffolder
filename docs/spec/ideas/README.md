@@ -11,6 +11,7 @@ Pre-spec one-pagers. Each Idea is a lint-clean problem-direction-MVP one-pager t
 | Idea | Status | Date | Owner | Promotes To |
 |------|--------|------|-------|-------------|
 | [add-typst-language](add-typst-language.md) | Draft | 2026-12-06 | shuretokki | — |
+| [auto-release](auto-release.md) | Draft | 2026-12-07 | shuretokki | — |
 | [dotagents-mise-pin](dotagents-mise-pin.md) | Draft | 2026-12-06 | shuretokki | — |
 | [issue-triage](issue-triage.md) | Draft | 2026-12-06 | shuretokki | — |
 | [readme-security](readme-security.md) | Draft | 2026-12-06 | shuretokki | — |
