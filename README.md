@@ -59,20 +59,20 @@ copier copy gh:shuretokki/scaffolder my-project
 
 Copier asks for the project settings:
 
-| Question             | Meaning                                                                                                                 |
-| :------------------- | :---------------------------------------------------------------------------------------------------------------------- |
-| `project_name`       | Lower case words joined by hyphens                                                                                      |
-| `description`        | One sentence that says what the project does                                                                            |
-| `conduct_contact`    | Address or link for conduct reports. It must receive mail                                                               |
-| `platforms`          | `linux`, `macos` and `windows`. Default: `linux`                                                                        |
-| `languages`          | `typescript` (Bun), `python` or `nuxt` (Bun). Default: none                                                             |
-| `management_tools`   | Adds SpecScore, `bd` and the `pm` Just module. Default: on                                                              |
-| `agent_setup`        | Adds the `agents` Just module for dotagents. Default: off                                                               |
-| `docker_development` | Adds a Nix-built Linux development image for checks in Docker or Podman. Default: off                                   |
-| `renovate`           | Adds Renovate. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off                           |
-| `release`            | Adds Knope with a release pull request and a tag workflow. It needs a GitHub App and `APP_CLIENT_ID`. Default: off      |
-| `github_repo`        | GitHub repository as `owner/name` for Knope to open the release pull request. Required when `release` is on. No default |
-| `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                             |
+| Question             | Meaning                                                                                                                                   |
+| :------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| `project_name`       | Lower case words joined by hyphens                                                                                                        |
+| `description`        | One sentence that says what the project does                                                                                              |
+| `conduct_contact`    | Address or link for conduct reports. It must receive mail                                                                                 |
+| `platforms`          | `linux`, `macos` and `windows`. Default: `linux`                                                                                          |
+| `languages`          | `typescript` (Bun), `python` or `nuxt` (Bun). Default: none                                                                               |
+| `management_tools`   | Adds SpecScore, `bd` and the `pm` Just module. Default: on                                                                                |
+| `agent_setup`        | Adds the `agents` Just module for dotagents. Default: off                                                                                 |
+| `docker_development` | Adds a Nix-built Linux development image for checks in Docker or Podman. Default: off                                                     |
+| `renovate`           | Adds Renovate. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off                                             |
+| `release`            | Adds Knope with a release pull request and a tag workflow. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
+| `github_repo`        | GitHub repository as `owner/name` for Knope to open the release pull request. Required when `release` is on. No default                   |
+| `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
