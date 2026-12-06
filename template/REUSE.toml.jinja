@@ -29,7 +29,7 @@ path = [
   "AGENTS.md",
   "README.md",
 {%- if agent_setup %}
-  "agents.just",
+  ".config/just/agents.just",
   "agents.toml",
   ".mcp.json",
 {%- endif %}
@@ -44,14 +44,13 @@ path = [
   "nix/packages.nix",
 {%- if docker_development %}
   "nix/image.nix",
-  "scripts/build-image",
 {%- endif %}
   "justfile",
 {%- if 'windows' in platforms %}
   ".config/mise.toml",
 {%- endif %}
 {%- if management_tools %}
-  "management.just",
+  ".config/just/management.just",
 {%- endif %}
 {%- if release %}
   "knope.toml",

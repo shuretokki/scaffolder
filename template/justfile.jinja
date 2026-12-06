@@ -130,6 +130,8 @@ doctor:
     {{ require("lychee") }} --version
 {% endraw %}{% if 'windows' in platforms %}
 {%- include 'parts/platforms/windows/just-drift.just.jinja' %}
+{%- endif %}{% if docker_development %}
+{% include 'parts/docker/just-image.just.jinja' -%}
 {%- endif %}{% raw %}
 [group("info")]
 fmt-check:

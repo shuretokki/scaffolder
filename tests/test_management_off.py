@@ -44,7 +44,7 @@ def test_management_off(tmp_path, scratch_template, answers):
         skip_tasks=True,
         vcs_ref=TAG,
     )
-    assert not (project / "management.just").exists()
+    assert not (project / ".config/just/management.just").exists()
 
     for name in FOLDERS:
         assert (project / name / "existing.txt").read_text() == "Existing project data\n"
@@ -57,7 +57,7 @@ def test_render_has_no_tracker_name(tmp_path, scratch_template, answers):
     """The render uses the management name and omits the retired integration."""
     project = tmp_path / "project"
     render(project, scratch_template, answers)
-    assert (project / "management.just").exists()
+    assert (project / ".config/just/management.just").exists()
     assert not (project / "tracker.just").exists()
     assert "mod management" in (project / "justfile").read_text()
     assert "tracker_tools" not in (project / ".copier-answers.yml").read_text()

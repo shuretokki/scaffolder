@@ -1,4 +1,6 @@
-{% raw %}# Install the skills and MCP servers that agents.toml lists.
+{% raw %}set working-directory := "../.."
+
+# Install the skills and MCP servers that agents.toml lists.
 [group("agents")]
 install:
     dotagents --project install

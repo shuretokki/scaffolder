@@ -20,9 +20,10 @@ def render(copie, scratch_template, answers, agent_setup):
 def test_files_follow_the_answer(copie, scratch_template, answers, agent_setup):
     """The module, the manifest, the package and the licence paths appear only with the answer."""
     project = render(copie, scratch_template, answers, agent_setup)
-    assert (project / "agents.just").exists() is agent_setup
+    assert (project / ".config/just/agents.just").exists() is agent_setup
+    assert not (project / "agents.just").exists()
     assert (project / "agents.toml").exists() is agent_setup
-    assert ("mod agents" in (project / "justfile").read_text()) is agent_setup
+    assert ("mod agents '.config/just/agents.just'" in (project / "justfile").read_text()) is agent_setup
     assert ("pkgs.dotagents" in (project / "nix/packages.nix").read_text()) is agent_setup
     assert ('"agents.toml"' in (project / "REUSE.toml").read_text()) is agent_setup
     assert ("just agents install" in (project / ".github/CONTRIBUTING.md").read_text()) is agent_setup
@@ -39,7 +40,7 @@ def test_recipes_are_listed_and_formatted(copie, scratch_template, answers):
     for recipe in ("install", "list", "skill", "mcp", "mcp-remove", "remove", "doctor"):
         assert recipe in listing.stdout, recipe
     fmt = subprocess.run(
-        ["just", "--unstable", "--fmt", "--check", "--justfile", "agents.just"],
+        ["just", "--unstable", "--fmt", "--check", "--justfile", ".config/just/agents.just"],
         cwd=project, capture_output=True, text=True, check=False,
     )
     assert fmt.returncode == 0, fmt.stdout + fmt.stderr
