@@ -1,32 +1,48 @@
 {% raw %}
+export JUST_DRIFT_PATH := env("PATH")
+
 # Patch mismatches only warn, because nixpkgs trails each release by days.
 # Compare each installed tool with its pin in .config/mise.toml.
 [group("info")]
-[script("bash")]
-[unix]
+[script("uv", "run", "--no-project", "--python", ">=3.11", "--script")]
 drift:
-    set -euo pipefail
-    declare -A command_of=([beads]=bd)
-    pattern='^"([^"]+)" = "([^"]+)"'
-    failed=0
-    while IFS= read -r line; do
-        [[ $line =~ $pattern ]] || continue
-        key="${BASH_REMATCH[1]}"
-        pin="${BASH_REMATCH[2]}"
-        name="${key##*[/:]}"
-        bin="${command_of[$name]:-$name}"
-        if ! command -v "$bin" > /dev/null; then
-            echo "missing: $bin (pin $pin)"
-            failed=1
+    import os
+    import re
+    import shutil
+    import subprocess
+    import tomllib
+    from pathlib import Path
+
+    config = Path(".config/mise.toml")
+    tools = tomllib.loads(config.read_text(encoding="utf-8"))["tools"]
+    path = os.environ["JUST_DRIFT_PATH"]
+    environment = {**os.environ, "PATH": path}
+    executable_names = {"beads": "bd", "PowerShell": "pwsh"}
+    failed = False
+    for key, tool in tools.items():
+        package = re.split(r"[/:]", key)[-1]
+        options = {"version": tool} if isinstance(tool, str) else tool
+        pin = options["version"]
+        name = options.get("bin", executable_names.get(package, package))
+        executable = shutil.which(name, path=path)
+        if executable is None:
+            print(f"missing: {name} (pin {pin})")
+            failed = True
             continue
-        fi
-        have="$("$bin" --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
-        if [[ "${have%.*}" != "${pin%.*}" ]]; then
-            echo "drift: $bin is $have, .config/mise.toml pins $pin"
-            failed=1
-        elif [[ "$have" != "$pin" ]]; then
-            echo "warn: $bin is $have, .config/mise.toml pins $pin"
-        fi
-    done < .config/mise.toml
-    exit "$failed"
+        result = subprocess.run(
+            [executable, "--version"], env=environment,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace",
+        )
+        version = re.search(r"\d+\.\d+\.\d+", result.stdout)
+        if result.returncode or not version:
+            print(f"unknown version: {name} (pin {pin})")
+            failed = True
+            continue
+        installed = version[0]
+        if installed.rsplit(".", 1)[0] != pin.rsplit(".", 1)[0]:
+            print(f"drift: {name} is {installed}, {config.as_posix()} pins {pin}")
+            failed = True
+        elif installed != pin:
+            print(f"warn: {name} is {installed}, {config.as_posix()} pins {pin}")
+    raise SystemExit(failed)
 {% endraw -%}
