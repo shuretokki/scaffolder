@@ -24,7 +24,7 @@ alias l := lint
 # Run every check in parallel.
 [group("checks")]
 [parallel]
-check: lint actions links pm::validate
+check: lint actions links pm::validate rumdl
 
 # Run text and YAML linters.
 [group("checks")]
@@ -40,6 +40,11 @@ typos *args:
 [group("checks")]
 yamllint *paths=".":
     {{ require("yamllint") }} --strict --config-file .config/yamllint.yaml {{ paths }}
+
+# Lint Markdown with the repository configuration.
+[group("checks")]
+rumdl:
+    {{ require("rumdl") }} check --config .config/rumdl.toml .
 
 # Check workflows with actionlint, zizmor and pinact.
 [group("checks")]
