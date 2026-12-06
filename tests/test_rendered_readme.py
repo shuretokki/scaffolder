@@ -19,7 +19,7 @@ def render(copie, scratch_template, answers, platforms):
 def test_readme_follows_the_answers(copie, scratch_template, answers):
     """The README keeps the upstream sections and holds the title, the description and the licence holder."""
     project = render(copie, scratch_template, answers, ["linux"])
-    text = (project / "README.md").read_text()
+    text = (project / "README.md").read_text(encoding="utf-8")
     assert text.startswith(f"# {answers['project_name']}\n")
     assert answers["description"] in text
     assert f"© {answers['copyright_holder']}" in text

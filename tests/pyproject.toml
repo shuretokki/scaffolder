@@ -7,6 +7,7 @@ dependencies = [
     "pytest",
     "pytest-copie==0.3.1",
     "pytest-xdist",
+    "rumdl==0.3.11",
 ]
 
 [tool.pytest.ini_options]
