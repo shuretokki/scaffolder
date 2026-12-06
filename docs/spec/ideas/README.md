@@ -16,6 +16,7 @@ Pre-spec one-pagers. Each Idea is a lint-clean problem-direction-MVP one-pager t
 | [issue-triage](issue-triage.md) | Draft | 2026-12-06 | shuretokki | — |
 | [readme-security](readme-security.md) | Draft | 2026-12-06 | shuretokki | — |
 | [use-specscore](use-specscore.md) | Draft | 2026-12-06 | shuretokki | — |
+| [windows-shells](windows-shells.md) | Draft | 2026-12-06 | shuretokki | — |
 
 ## Open Questions
 
