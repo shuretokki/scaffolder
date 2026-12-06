@@ -1,0 +1,2 @@
+nix/image.nix: files/nix/image.nix.jinja
+flake.lock: files/flake.lock

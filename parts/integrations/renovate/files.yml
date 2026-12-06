@@ -1,0 +1,2 @@
+.github/renovate.json: files/.github/renovate.json.jinja
+.github/workflows/renovate.yml: files/.github/workflows/renovate.yml.jinja

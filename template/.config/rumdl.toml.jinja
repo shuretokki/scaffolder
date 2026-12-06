@@ -1,3 +1,4 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 # rumdl configuration file
 
 # Inherit settings from another config file (relative to this file's directory)
@@ -69,11 +70,4 @@ respect-gitignore = true
 
 # [MD044]
 # names = ["rumdl", "Markdown", "GitHub"]  # Proper names that should be capitalized correctly
-# code-blocks = false  # Check code blocks for proper names (default: false, skips code blocks)
-
-{%- if management_tools %}
-
-# OpenSpec files follow generator layout, with text and lists straight under a heading.
-[per-file-ignores]
-"openspec/**" = ["MD022", "MD032", "MD041"]
-{%- endif %}
+# code-blocks = false  # Check code blocks for proper names (default: false, skips code blocks){{ modules.fragments('rumdl.toml.jinja') }}

@@ -79,14 +79,14 @@ gitignore mode="generate":
     revision = "34e7fdd2349595fbbdfa2fb4958a1bd2fb0d9303"
     upstream = "https://github.com/github/gitignore.git"
     parts = {
-        "linux": ("Linux", "GitHub Global: Linux", ()),
-        "macos": ("macOS", "GitHub Global: macOS", ()),
-        "windows": ("Windows", "GitHub Global: Windows", ()),
-        "python": ("Python", "GitHub: Python", ()),
-        "nuxt": ("Node", "Web: Nuxt, bun, node ", (
+        "platforms/linux/gitignore": ("Linux", "GitHub Global: Linux", ()),
+        "platforms/macos/gitignore": ("macOS", "GitHub Global: macOS", ()),
+        "platforms/windows/gitignore": ("Windows", "GitHub Global: Windows", ()),
+        "languages/python/gitignore": ("Python", "GitHub: Python", ()),
+        "languages/nuxt/gitignore": ("Node", "Web: Nuxt, bun, node ", (
             ".nuxt/", ".output/", ".data/", "dist/", "logs/", ".fleet/", ".idea/",
         )),
-        "typescript": ("Node", "Web: TypeScript, node", (
+        "gitignore/typescript.gitignore": ("Node", "Web: TypeScript, node", (
             "coverage/", "playwright-report/", "test-results/", ".stryker-tmp/",
         )),
     }
@@ -120,7 +120,7 @@ gitignore mode="generate":
         content = banner.encode() + boilerplates[name].replace(b"\r\n", b"\n")
         if local:
             content += ("\n# Project-specific patterns\n" + "\n".join(local) + "\n").encode()
-        output[Path("parts/gitignore") / f"{part}.gitignore"] = content
+        output[Path("parts") / part] = content
 
     if "{{ mode }}" == "check":
         stale = [

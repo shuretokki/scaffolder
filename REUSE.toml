@@ -1,7 +1,7 @@
 version = 1
 
 [[annotations]]
-path = ["template/.github/**"]
+path = ["template/.github/**", "parts/integrations/renovate/files/.github/renovate.json.jinja"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [
   "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
@@ -25,8 +25,8 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["template/.gitattributes.jinja", "parts/gitattributes/**"]
-precedence = "aggregate"
+path = ["template/.gitattributes.jinja", "parts/languages/*/gitattributes*"]
+precedence = "override"
 SPDX-FileCopyrightText = [
   "2015-2026 Alexander Karatarakis",
   "2026 Tri Rianto Utomo",
@@ -34,8 +34,8 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["parts/gitignore/**"]
-precedence = "aggregate"
+path = ["parts/gitignore/**", "parts/platforms/*/gitignore", "parts/languages/*/gitignore"]
+precedence = "override"
 SPDX-FileCopyrightText = "NONE"
 SPDX-License-Identifier = "CC0-1.0"
 
@@ -48,6 +48,7 @@ path = [
   ".config/gitleaks.toml",
   ".gitattributes",
   ".github/renovate.json",
+  ".github/CONTRIBUTING.md",
   "knope.toml",
   ".config/mise.toml",
   "justfile",
@@ -63,15 +64,11 @@ path = [
   "template/.config/yamllint.yaml.jinja",
   "template/.config/rumdl.toml.jinja",
   "template/.config/gitleaks.toml",
-  "template/.github/renovate.json",
-  "template/.config/mise.toml.jinja",
+  "template/.config/just/.gitkeep",
   "template/justfile.jinja",
-  "template/.config/just/pm.just.jinja",
-  "template/.config/just/agents.just.jinja",
-  "template/knope.toml.jinja",
+  "template/{% yield feature_file from feature_files %}{{ feature_file.target }}{% endyield %}.jinja",
   "template/AGENTS.md.jinja",
-  "parts/contributing/**",
-  "parts/docker/**",
+  "parts/modules.jinja",
   "parts/integrations/**",
   "parts/languages/**",
   "parts/platforms/**",
@@ -81,7 +78,7 @@ SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["template/.github/workflows/**"]
+path = ["template/.github/workflows/**", "parts/integrations/*/files/.github/workflows/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "Apache-2.0"
@@ -119,9 +116,9 @@ path = [
   "template/REUSE.toml.jinja",
   "template/.config/typos.toml.jinja",
   "flake.lock",
-  "template/flake.lock",
+  "parts/integrations/docker/files/flake.lock",
   "version.txt",
-  "template/version.txt",
+  "parts/integrations/release/files/version.txt",
   ".config/mise.lock",
   ".config/mise/locks/**",
   "CHANGELOG.md",

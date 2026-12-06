@@ -1,2 +1,3 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 [files]
-extend-exclude = ["flake.lock"{% if management_tools %}, ".beads/"{% endif %}{% if agent_setup %}, ".agents/", ".claude/"{% endif %}{% if 'nuxt' in languages %}, "bun.lock", "node_modules/", ".nuxt/", ".output/"{% endif %}]
+extend-exclude = ["flake.lock"{{ modules.fragments('typos-excludes.toml.jinja') }}]

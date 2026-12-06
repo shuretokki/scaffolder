@@ -1,17 +1,10 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 extends: default
 
 ignore: |
   .copier-answers.yml
   .mise/
-  node_modules/
-{%- if agent_setup %}
-  .agents/
-  .claude/
-{%- endif %}
-{%- if 'nuxt' in languages %}
-  .nuxt/
-  .output/
-{%- endif %}
+  node_modules/{{ modules.fragments('yamllint-ignore.yml.jinja') }}
 
 rules:
   line-length:

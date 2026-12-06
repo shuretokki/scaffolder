@@ -1,0 +1,22 @@
+
+
+#### Keep Beads data between runs
+
+The image includes `bd`. For embedded Dolt in a container, keep
+`.beads/embeddeddolt` on a Linux-backed volume or bind mount, separate from
+the checkout. For example, with rootless Podman on a Linux host:
+
+```sh
+state="$HOME/.local/state/my-project-beads"
+mkdir -p "$state" .beads/embeddeddolt
+podman run --rm --pull=never --network=none --userns=keep-id \
+  --mount "type=bind,source=$PWD,target=/workspace" \
+  --mount "type=bind,source=$state,target=/workspace/.beads/embeddeddolt" \
+  {{ project_name }}:contributor bd bootstrap --yes
+```
+
+Choose a separate state path per checkout. Reuse the same mounts for other
+`bd` commands and keep the state directory when removing containers. This
+mount hides any host database at `.beads/embeddeddolt`. Export existing issues
+before you switch, and avoid running host and container Beads against the
+same checkout concurrently.{{ "" -}}

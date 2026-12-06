@@ -1,3 +1,4 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -9,31 +10,15 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "x86_64-linux"
-        "aarch64-linux"
-{%- if 'macos' in platforms %}
-{%- include 'parts/platforms/macos/flake-systems.nix.jinja' %}
-{%- endif %}
+        "aarch64-linux"{{ modules.fragments('flake-systems.nix.jinja') }}
       ];
 
       perSystem =
-{%- if docker_development %}
-        { lib, pkgs, ... }:
-{%- else %}
-        { pkgs, ... }:
-{%- endif %}
+        { {{ modules.fragments('flake-arguments.nix.jinja') }}pkgs, ... }:
         {
           devShells.default = pkgs.mkShell {
             packages = import ./nix/packages.nix pkgs;
-          };
-{%- if docker_development %}
-
-          packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-            image = import ./nix/image.nix {
-              inherit pkgs;
-              inherit (inputs) nixpkgs;
-            };
-          };
-{%- endif %}
+          };{{ modules.fragments('flake-packages.nix.jinja') }}
         };
     };
 }

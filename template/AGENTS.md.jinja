@@ -1,9 +1,6 @@
+{% import 'parts/modules.jinja' as modules with context -%}
 # {{ project_name }}
 
 {{ description }}
 
-Read `.github/CONTRIBUTING.md` before you change tools, recipes or checks. It holds the commands, the file to edit for each task and the branch workflow.
-{%- if management_tools %}
-Tasks live in `.beads` and change specs in `openspec/`. Write a change spec before work that alters tools, recipes or checks.
-Use the `pm` Just module for issue and change commands.
-{%- endif %}
+Read `.github/CONTRIBUTING.md` before you change tools, recipes or checks. It holds the commands, the file to edit for each task and the branch workflow.{{ modules.fragments('agents-guide.md.jinja') }}

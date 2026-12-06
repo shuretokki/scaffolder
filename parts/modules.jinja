@@ -1,0 +1,23 @@
+{%- macro fragments(name, prefix='') -%}
+    {%- for module in feature_modules -%}
+        {%- set fragment -%}
+            {%- include 'parts/' ~ module ~ '/' ~ name ignore missing -%}
+        {%- endset -%}
+        {%- if fragment -%}
+            {{- prefix ~ fragment -}}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endmacro -%}
+
+{%- macro files() -%}
+    {%- set result = [] -%}
+    {%- for module in feature_modules -%}
+        {%- set manifest -%}
+            {%- include 'parts/' ~ module ~ '/files.yml' ignore missing -%}
+        {%- endset -%}
+        {%- for target, source in (manifest | from_yaml or {}).items() -%}
+            {%- set _ = result.append({'target': target, 'source': 'parts/' ~ module ~ '/' ~ source}) -%}
+        {%- endfor -%}
+    {%- endfor -%}
+    {{- result | tojson -}}
+{%- endmacro -%}
