@@ -6,6 +6,6 @@
 
 ## 2. Verify
 
-- [ ] 2.1 Run the repository checks and focused template tests.
-- [ ] 2.2 List the portfolio render's recipes and close an unlinked issue in a throwaway database on Windows.
+- [x] 2.1 Run the repository checks and focused template tests.
+- [x] 2.2 List the portfolio render's recipes and close an unlinked issue in a throwaway database on Windows.
 - [ ] 2.3 Build the contributor image under WSL with Podman.
