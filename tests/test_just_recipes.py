@@ -50,17 +50,17 @@ def render(scratch_template, answers, tmp_path):
 
 @pytest.mark.parametrize("management", [False, True])
 def test_linux_only_has_justfile(render, management):
-    """A Linux-only project holds justfile, and management.just only with the management tools."""
+    """A Linux-only project has a justfile and loads pm only with management tools."""
     project = render(platforms=["linux"], management_tools=management)
     justfile = (project / "justfile").read_text()
     assert "check:" in justfile
-    module = project / ".config/just/management.just"
+    module = project / ".config/just/pm.just"
     assert module.exists() is management
     assert not (project / "management.just").exists()
-    assert ("mod management '.config/just/management.just'" in justfile) is management
+    assert ("mod pm '.config/just/pm.just'" in justfile) is management
     reuse = (project / "REUSE.toml").read_text()
     assert '"justfile"' in reuse
-    assert ('".config/just/management.just"' in reuse) is management
+    assert ('".config/just/pm.just"' in reuse) is management
     if management:
         assert 'skills tools="agents,claude":' in module.read_text()
     assert '".config/mise.toml"' not in reuse
@@ -92,11 +92,11 @@ RECIPE_ARGUMENTS = {
     **dict.fromkeys((
         "actionlint", "actions", "check", "clean", "doctor", "drift", "fmt-check", "hooks",
         "links", "lint", "pin", "pinact", "reuse", "typos", "yamllint", "zizmor",
-        "management::bootstrap", "management::changes", "management::init", "management::ready",
-        "management::skills", "management::sync", "agents::install", "agents::list", "agents::doctor",
+        "pm::bootstrap", "pm::changes", "pm::init", "pm::ready",
+        "pm::skills", "pm::sync", "agents::install", "agents::list", "agents::doctor",
     ), ()),
-    "management::close": ("example-id",),
-    "management::validate": ("example-change",),
+    "pm::close": ("example-id",),
+    "pm::validate": ("example-change",),
     "agents::skill": ("example/repo", "example-skill"),
     "agents::mcp": ("example", "https://example.org/mcp"),
     "agents::mcp-remove": ("example",),
@@ -128,7 +128,7 @@ def test_recipe_parity(render, just, docker_development):
 ])
 def test_close_verifies_both_trackers(render, just, monkeypatch, local, remote, failed):
     project = render(management_tools=True)
-    recipe = just(project, "--show", "management::close").stdout
+    recipe = just(project, "--show", "pm::close").stdout
     script = dedent(recipe.split("\nclose *ids:\n", 1)[1])
     url = "https://github.com/acme/widget/issues/7"
     commands = Mock()
@@ -161,7 +161,7 @@ def test_close_verifies_both_trackers(render, just, monkeypatch, local, remote, 
 
 def test_close_reads_repository_and_token_from_environment(render, just, monkeypatch):
     project = render(management_tools=True)
-    recipe = just(project, "--show", "management::close").stdout
+    recipe = just(project, "--show", "pm::close").stdout
     script = dedent(recipe.split("\nclose *ids:\n", 1)[1])
     url = "https://github.com/acme/widget/issues/7"
     commands = Mock()

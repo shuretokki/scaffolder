@@ -41,6 +41,7 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
     assert ".github/CONTRIBUTING.md" in guide
     assert len(guide.splitlines()) <= 8
     assert ("openspec/" in guide) is management
+    assert ("`pm` Just module" in guide) is management
     assert "just check" in contributing
     assert "fix/broken-link" in contributing
     assert "devenv shell" in contributing
@@ -52,10 +53,10 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
     assert "\n\n\n" not in contributing
 
     main = recipes(project / "justfile")
-    sub = recipes(project / ".config/just/management.just") if management else set()
+    sub = recipes(project / ".config/just/pm.just") if management else set()
     for command in re.findall(r"`just ([a-z][\w -]*?)(?: <\w+>)?`", contributing):
         words = command.split()
-        if words[0] == "management":
+        if words[0] == "pm":
             assert words[1] in sub, command
         else:
             assert words[0] in main, command

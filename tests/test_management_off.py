@@ -44,7 +44,7 @@ def test_management_off(tmp_path, scratch_template, answers):
         skip_tasks=True,
         vcs_ref=TAG,
     )
-    assert not (project / ".config/just/management.just").exists()
+    assert not (project / ".config/just/pm.just").exists()
 
     for name in FOLDERS:
         assert (project / name / "existing.txt").read_text() == "Existing project data\n"
@@ -53,14 +53,17 @@ def test_management_off(tmp_path, scratch_template, answers):
         assert line not in packages.read_text(), line
 
 
-def test_render_has_no_tracker_name(tmp_path, scratch_template, answers):
-    """The render uses the management name and omits the retired integration."""
+def test_render_uses_pm_module(tmp_path, scratch_template, answers):
+    """The render uses the pm module with the existing management_tools answer."""
     project = tmp_path / "project"
     render(project, scratch_template, answers)
-    assert (project / ".config/just/management.just").exists()
+    assert (project / ".config/just/pm.just").exists()
+    assert not (project / ".config/just/management.just").exists()
     assert not (project / "tracker.just").exists()
-    assert "mod management" in (project / "justfile").read_text()
-    assert "tracker_tools" not in (project / ".copier-answers.yml").read_text()
+    assert "mod pm" in (project / "justfile").read_text()
+    saved_answers = (project / ".copier-answers.yml").read_text()
+    assert "management_tools: true" in saved_answers
+    assert "tracker_tools" not in saved_answers
     for file in project.rglob("*"):
         if file.is_file():
             assert "okf" not in file.name.lower(), file
