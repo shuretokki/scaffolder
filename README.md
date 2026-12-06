@@ -173,6 +173,10 @@ To contribute:
 
 Plan each change to the template with `openspec` before you build it.
 
+Run `just management close <id>` to close a Beads issue and verify its state.
+Pass multiple IDs to close them together. With `github.repository` set in
+Beads, the recipe syncs those IDs to GitHub. It uses `gh` to verify linked issues.
+
 Run `uv run --project tests pytest tests` in the devenv shell for the full
 template suite. On native Windows, run the render and recipe tests that can
 skip Copier's setup tasks:
@@ -209,13 +213,13 @@ archive=$(nix build --no-link --no-update-lock-file --print-out-paths "path:$PWD
 
 #### Build without host Nix (contributors)
 
-The script runs the official Nix builder image and loads the result into your
-engine. It needs network access and several GiB of container storage. It mounts
+On Linux or WSL, the recipe runs the official Nix builder image and loads the
+result into your engine. It needs network access and several GiB of container storage. It mounts
 copies of `flake.nix`, `flake.lock`, and `nix/` and uses a disposable Nix store.
 Use a checkout you trust because the builder runs with Nix sandboxing disabled.
 
 ```sh
-CONTAINER_ENGINE="$engine" sh scripts/build-image
+CONTAINER_ENGINE="$engine" just image
 ```
 
 #### Run the checks

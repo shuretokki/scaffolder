@@ -50,6 +50,7 @@ Windows contributors install the tools with `mise install`. Pins live in `.confi
 - `just lint` runs the text and YAML linters.
 {%- if management_tools %}
 - `just management ready` lists issues that are ready to start.
+- `just management close <id>` closes an issue and verifies its state.
 - `just management changes` lists the open changes.
 - `just management skills` writes the OpenSpec skills into `.agents/` (read by most agents) and `.claude/`. Pass tool ids to choose others.
 {%- endif %}
@@ -66,7 +67,7 @@ Windows contributors install the tools with `mise install`. Pins live in `.confi
 
 | Task | Edit |
 | --- | --- |
-| Add a recipe | `justfile`{% if management_tools %}, or `management.just` for management recipes{% endif %}{% if agent_setup %}, or `agents.just` for agent recipes{% endif %} |
+| Add a recipe | `justfile`{% if management_tools %}, or `.config/just/management.just` for management recipes{% endif %}{% if agent_setup %}, or `.config/just/agents.just` for agent recipes{% endif %} |
 | Add a tool or package | `nix/packages.nix`{% if 'windows' in platforms %} and `.config/mise.toml`{% endif %} |
 | Change a check | `justfile` and `.github/workflows/checks.yml` |
 {%- if 'nuxt' in languages %}
@@ -77,7 +78,7 @@ Windows contributors install the tools with `mise install`. Pins live in `.confi
 
 ### Management
 
-- `bd` holds tasks and issues in `.beads`. Run `bd ready` to find work and `bd close` when a task is done.
+- `bd` holds tasks and issues in `.beads`. Pass multiple IDs to `just management close` to close them together. Set `github.repository` in Beads to sync the closed issues to GitHub. The recipe uses `gh` to verify linked issues.
 - On a fresh clone, run `just management bootstrap` once. It rebuilds the issue database from `.beads/issues.jsonl`.
 - `openspec` holds change specs in `openspec/`. Write a change before work that alters tools, recipes or checks.
 - Run `just management validate <name>` on a change before you open its pull request.
@@ -87,7 +88,7 @@ Windows contributors install the tools with `mise install`. Pins live in `.confi
 
 Recipes live in `justfile`. Give each recipe a `[group]`, and put a one-line summary on the last comment line above it.
 {%- if management_tools %}
-Management recipes live in `management.just`.
+Management recipes live in `.config/just/management.just`.
 {%- endif %}
 
 ### Add a tool or package

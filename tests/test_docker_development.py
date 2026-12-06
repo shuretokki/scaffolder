@@ -39,11 +39,14 @@ def assert_docker_enabled(project):
     assert '"TMPDIR=/tmp"' in definition
     assert '"io.github.shuretokki.scaffolder.devenv-nixpkgs-revision" = nixpkgs.rev;' in definition
     assert '"io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.inputs.nixpkgs-src.rev;' in definition
-    builder = (project / "scripts/build-image").read_text()
+    builder = (project / "justfile").read_text()
+    assert '[script("sh")]\n[unix]\nimage *args:' in builder
     assert "--no-update-lock-file --print-out-paths path:/build-context#image" in builder
+    assert not (project / "scripts/build-image").exists()
     assert (project / "flake.lock").is_file()
     assert not (project / "devenv.lock").exists()
-    assert "Linux container" in (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
+    guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert 'CONTAINER_ENGINE="$engine" just image' in guide
 
 
 @pytest.mark.parametrize("docker_answer", [{}, {"docker_development": False}])
@@ -55,6 +58,7 @@ def test_docker_is_off_by_default(tmp_path, scratch_template, answers, docker_an
     assert saved["docker_development"] is False
     assert {file.name for file in (project / "nix").iterdir()} == {"packages.nix"}
     assert not (project / "scripts").exists()
+    assert "image *args:" not in (project / "justfile").read_text()
     assert not (project / "devenv.lock").exists()
     assert not (project / "flake.lock").exists()
     assert "./nix/image.nix" not in (project / "flake.nix").read_text()

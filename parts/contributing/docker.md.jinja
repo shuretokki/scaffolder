@@ -18,13 +18,13 @@ archive=$(nix build --no-link --no-update-lock-file --print-out-paths "path:$PWD
   "$engine" load --input "$archive"
 ```
 
-Without host Nix, use the build script. It needs network access and several
-GiB of free container storage. The builder reads copies of `flake.nix`,
+Without host Nix, use the build recipe on Linux or WSL. It needs network access
+and several GiB of free container storage. The builder reads copies of `flake.nix`,
 `flake.lock`, and `nix/`. Use a project you trust because the builder runs with
 Nix sandboxing disabled.
 
 ```sh
-CONTAINER_ENGINE="$engine" sh scripts/build-image
+CONTAINER_ENGINE="$engine" just image
 ```
 
 Both routes load `{{ project_name }}:contributor`. The image defaults to uid

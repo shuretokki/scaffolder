@@ -52,7 +52,7 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
     assert "\n\n\n" not in contributing
 
     main = recipes(project / "justfile")
-    sub = recipes(project / "management.just") if management else set()
+    sub = recipes(project / ".config/just/management.just") if management else set()
     for command in re.findall(r"`just ([a-z][\w -]*?)(?: <\w+>)?`", contributing):
         words = command.split()
         if words[0] == "management":

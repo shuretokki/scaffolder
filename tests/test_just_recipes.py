@@ -1,8 +1,13 @@
 """Every rendered project carries a justfile, and the mise recipe follows the Windows route."""
 
+import json
+import os
 import shutil
 import subprocess
+import sys
 import tomllib
+from textwrap import dedent
+from unittest.mock import Mock, call
 
 import pytest
 from copier import run_copy
@@ -49,13 +54,15 @@ def test_linux_only_has_justfile(render, management):
     project = render(platforms=["linux"], management_tools=management)
     justfile = (project / "justfile").read_text()
     assert "check:" in justfile
-    assert (project / "management.just").exists() is management
-    assert ("mod management" in justfile) is management
+    module = project / ".config/just/management.just"
+    assert module.exists() is management
+    assert not (project / "management.just").exists()
+    assert ("mod management '.config/just/management.just'" in justfile) is management
     reuse = (project / "REUSE.toml").read_text()
     assert '"justfile"' in reuse
-    assert ('"management.just"' in reuse) is management
+    assert ('".config/just/management.just"' in reuse) is management
     if management:
-        assert 'skills tools="agents,claude":' in (project / "management.just").read_text()
+        assert 'skills tools="agents,claude":' in module.read_text()
     assert '".config/mise.toml"' not in reuse
     assert not (project / ".config/mise.toml").exists()
     assert "drift" not in justfile
@@ -88,6 +95,7 @@ RECIPE_ARGUMENTS = {
         "management::bootstrap", "management::changes", "management::init", "management::ready",
         "management::skills", "management::sync", "agents::install", "agents::list", "agents::doctor",
     ), ()),
+    "management::close": ("example-id",),
     "management::validate": ("example-change",),
     "agents::skill": ("example/repo", "example-skill"),
     "agents::mcp": ("example", "https://example.org/mcp"),
@@ -96,14 +104,85 @@ RECIPE_ARGUMENTS = {
 }
 
 
-def test_recipe_parity(render, just):
-    project = render(platforms=["linux", "windows"], management_tools=True, agent_setup=True)
-    assert set(just(project, "--summary").stdout.split()) == RECIPE_ARGUMENTS.keys()
+@pytest.mark.parametrize("docker_development", [False, True])
+def test_recipe_parity(render, just, docker_development):
+    project = render(
+        platforms=["linux", "windows"], management_tools=True, agent_setup=True,
+        docker_development=docker_development,
+    )
+    recipes = dict(RECIPE_ARGUMENTS)
+    if docker_development and os.name != "nt":
+        recipes["image"] = ()
+    assert set(just(project, "--summary").stdout.split()) == recipes.keys()
     listing = just(project, "--list", "--list-submodules").stdout
-    for recipe, args in RECIPE_ARGUMENTS.items():
+    for recipe, args in recipes.items():
         assert f"    {recipe.split('::')[-1]}" in listing
         just(project, "--yes", "--dry-run", recipe, *args)
     just(project, "fmt-check")
+
+
+@pytest.mark.parametrize(("local", "remote", "failed"), [
+    ("closed", "CLOSED", False),
+    ("open", "CLOSED", True),
+    ("closed", "OPEN", True),
+])
+def test_close_verifies_both_trackers(render, just, monkeypatch, local, remote, failed):
+    project = render(management_tools=True)
+    recipe = just(project, "--show", "management::close").stdout
+    script = dedent(recipe.split("\nclose *ids:\n", 1)[1])
+    url = "https://github.com/acme/widget/issues/7"
+    commands = Mock()
+    commands.check_output.side_effect = map(json.dumps, [
+        {"value": "acme/widget"},
+        [{"status": local, "external_ref": url}],
+        {"state": remote},
+        [{"status": "closed", "external_ref": "github:8"}],
+        {"state": "CLOSED"},
+    ])
+    monkeypatch.setattr(subprocess, "run", commands.run)
+    monkeypatch.setattr(subprocess, "check_output", commands.check_output)
+    monkeypatch.setattr(sys, "argv", ["close", "demo-one", "demo-two"])
+    monkeypatch.setenv("GITHUB_TOKEN", "token")
+
+    with pytest.raises(SystemExit) as result:
+        exec(script, {})
+
+    assert result.value.code == failed
+    assert commands.mock_calls == [
+        call.check_output(("bd", "config", "get", "github.repository", "--json"), encoding="utf-8"),
+        call.run(["bd", "close", "--force", "--reason", "Completed", "--", "demo-one", "demo-two"], check=True),
+        call.run(["bd", "github", "sync", "--prefer-local", "--issues", "demo-one,demo-two"], check=True),
+        call.check_output(("bd", "show", "--json", "--", "demo-one"), encoding="utf-8"),
+        call.check_output(("gh", "issue", "view", url, "--json", "state"), encoding="utf-8"),
+        call.check_output(("bd", "show", "--json", "--", "demo-two"), encoding="utf-8"),
+        call.check_output(("gh", "issue", "view", "8", "--repo", "acme/widget", "--json", "state"), encoding="utf-8"),
+    ]
+
+
+def test_close_reads_repository_and_token_from_environment(render, just, monkeypatch):
+    project = render(management_tools=True)
+    recipe = just(project, "--show", "management::close").stdout
+    script = dedent(recipe.split("\nclose *ids:\n", 1)[1])
+    url = "https://github.com/acme/widget/issues/7"
+    commands = Mock()
+    commands.check_output.side_effect = [
+        json.dumps({"value": ""}),
+        "secret\n",
+        json.dumps([{"status": "closed", "external_ref": url}]),
+        json.dumps({"state": "CLOSED"}),
+    ]
+    monkeypatch.setattr(subprocess, "run", commands.run)
+    monkeypatch.setattr(subprocess, "check_output", commands.check_output)
+    monkeypatch.setattr(sys, "argv", ["close", "demo-one"])
+    monkeypatch.setenv("GITHUB_REPOSITORY", "acme/widget")
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+
+    with pytest.raises(SystemExit) as result:
+        exec(script, {})
+
+    assert result.value.code is False
+    assert commands.mock_calls[1] == call.check_output(["gh", "auth", "token"], encoding="utf-8")
+    assert commands.mock_calls[3] == call.run(["bd", "github", "sync", "--prefer-local", "--issues", "demo-one"], check=True)
 
 
 @pytest.mark.parametrize("platforms", [["linux"], ["linux", "windows"]])
