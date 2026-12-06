@@ -64,6 +64,74 @@ pinact:
 links mode="--offline" *args:
     {{ require("lychee") }} {{ mode }} --no-progress {{ args }} .
 
+# Regenerate Gitignore parts from the pinned revision or verify them with check.
+[arg("mode", pattern="generate|check")]
+[group("development")]
+[script("uv", "run", "--no-project", "--script")]
+gitignore mode="generate":
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    revision = "34e7fdd2349595fbbdfa2fb4958a1bd2fb0d9303"
+    upstream = "https://github.com/github/gitignore.git"
+    parts = {
+        "linux": ("Linux", "GitHub Global: Linux", ()),
+        "macos": ("macOS", "GitHub Global: macOS", ()),
+        "windows": ("Windows", "GitHub Global: Windows", ()),
+        "python": ("Python", "GitHub: Python", ()),
+        "nuxt": ("Node", "Web: Nuxt, bun, node ", (
+            ".nuxt/", ".output/", ".data/", "dist/", "logs/", ".fleet/", ".idea/",
+        )),
+        "typescript": ("Node", "Web: TypeScript, node", (
+            "coverage/", "playwright-report/", "test-results/", ".stryker-tmp/",
+        )),
+    }
+
+    with TemporaryDirectory() as scratch:
+        env = os.environ.copy()
+        cache = Path(scratch)
+        if sys.platform == "darwin":
+            env["HOME"] = scratch
+            cache = cache / "Library" / "Caches"
+        else:
+            env.update(LOCALAPPDATA=scratch, XDG_CACHE_HOME=scratch)
+        checkout = cache / "gibo" / "gitignore-boilerplates"
+        subprocess.run(["git", "init", "--quiet", str(checkout)], check=True)
+        subprocess.run(
+            ["git", "fetch", "--quiet", "--depth=1", "--no-tags", upstream, revision],
+            cwd=checkout, check=True,
+        )
+        subprocess.run(
+            ["git", "checkout", "--quiet", "--detach", revision], cwd=checkout, check=True,
+        )
+        boilerplates = {
+            name: subprocess.check_output(["gibo", "dump", name], env=env)
+            for name in dict.fromkeys(name for name, _, _ in parts.values())
+        }
+
+    output = {}
+    for part, (name, title, local) in parts.items():
+        border = "###" + "-" * (len(title) + 4) + "###"
+        banner = f"{border}\n###  {title}  ###\n{border}\n\n"
+        content = banner.encode() + boilerplates[name].replace(b"\r\n", b"\n")
+        if local:
+            content += ("\n# Project-specific patterns\n" + "\n".join(local) + "\n").encode()
+        output[Path("parts/gitignore") / f"{part}.gitignore"] = content
+
+    if "{{ mode }}" == "check":
+        stale = [
+            str(path) for path, content in output.items()
+            if not path.is_file() or path.read_bytes() != content
+        ]
+        if stale:
+            raise SystemExit("Run just gitignore to regenerate: " + ", ".join(stale))
+    else:
+        for path, content in output.items():
+            path.write_bytes(content)
+
 # Check licence headers.
 [group("checks")]
 [unix]
@@ -119,6 +187,7 @@ doctor:
 drift:
     set -euo pipefail
     declare -A command_of=([beads]=bd)
+    declare -A version_arg=([gibo]=version)
     pattern='^"([^"]+)" = "([^"]+)"'
     failed=0
     while IFS= read -r line; do
@@ -132,7 +201,7 @@ drift:
             failed=1
             continue
         fi
-        have="$("$bin" --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
+        have="$("$bin" "${version_arg[$bin]:---version}" 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
         if [[ "${have%.*}" != "${pin%.*}" ]]; then
             echo "drift: $bin is $have, mise.toml pins $pin"
             failed=1

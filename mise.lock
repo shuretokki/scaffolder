@@ -200,6 +200,26 @@ url = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4
 url_api = "https://api.github.com/repos/gastownhall/beads/releases/assets/708951016"
 provenance = "github-attestations"
 
+[[tools."github:simonwhitaker/gibo"]]
+version = "3.0.22"
+backend = "github:simonwhitaker/gibo"
+specifiers = ["3.0.22"]
+
+[tools."github:simonwhitaker/gibo"."platforms.linux-x64"]
+checksum = "sha256:be027bc5522e58c65e774174c72b52b94c2a5ba561a978cfe242ce5ff1489c6e"
+url = "https://github.com/simonwhitaker/gibo/releases/download/v3.0.22/gibo_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/simonwhitaker/gibo/releases/assets/410100040"
+
+[tools."github:simonwhitaker/gibo"."platforms.macos-arm64"]
+checksum = "sha256:2d96762d78637d02ff3b081f0fa04c3bb790ddce5bbe016991fc7853236c4086"
+url = "https://github.com/simonwhitaker/gibo/releases/download/v3.0.22/gibo_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/simonwhitaker/gibo/releases/assets/410100048"
+
+[tools."github:simonwhitaker/gibo"."platforms.windows-x64"]
+checksum = "sha256:ac29ea2d4cecce4aa22d290bc88b5f14185cf12beb957b9a097b3d38c279a0d5"
+url = "https://github.com/simonwhitaker/gibo/releases/download/v3.0.22/gibo_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/simonwhitaker/gibo/releases/assets/410100454"
+
 [[tools."npm:@fission-ai/openspec"]]
 version = "1.16.0"
 aube = { path = ".mise/locks/npm-fission-ai-openspec/1.16.0", digest = "sha256:2dec81d1b0572cce18d982a411ee8778ab5c25a6e54f8f6a5fb8af96c166baa3" }

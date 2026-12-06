@@ -2,6 +2,7 @@ pkgs: with pkgs; [
   actionlint
   beads
   copier
+  gibo
   git
   gitleaks
   just
