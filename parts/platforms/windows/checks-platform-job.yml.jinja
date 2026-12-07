@@ -19,8 +19,9 @@
         run: mise ls
       - name: Print the tool versions
         run: just doctor
+{%- endraw %}{{ modules.fragments('windows-check-steps.yml.jinja') }}{% raw %}
       - name: Run the shared checks
         run: just check
       - name: Install the commit hook
         run: just hooks
-{%- endraw %}{{ modules.fragments('windows-check-steps.yml.jinja') }}{{ "" -}}
+{%- endraw -%}
