@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.4 (2026-12-07)
+
+### Fixes
+
+- remap broken specscore index links (#139)
+
 ## 0.1.3 (2026-12-06)
 
 ### Fixes
