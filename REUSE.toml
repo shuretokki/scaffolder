@@ -67,6 +67,7 @@ path = [
   "template/.config/yamllint.yaml.jinja",
   "template/.config/rumdl.toml.jinja",
   "template/.config/gitleaks.toml",
+  "template/.config/lychee.toml.jinja",
   "template/.config/just/.gitkeep",
   "template/justfile.jinja",
   "template/{% yield feature_file from feature_files %}{{ feature_file.target }}{% endyield %}.jinja",

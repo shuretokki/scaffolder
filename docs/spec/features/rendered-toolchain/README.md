@@ -82,6 +82,16 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 - **THEN** User files in `.beads/` and `docs/spec/` stay in the project.
 - **AND** If you keep the files, add your own `REUSE.toml` entries to cover them.
 
+### SpecScore index links resolve
+
+- **WHEN** the workflow or `just links` runs Lychee in a rendered project.
+- **THEN** Lychee loads `.config/lychee.toml`.
+- **AND** with `management_tools` true, the config remaps the two exact Features Index and Ideas Index format URLs to their respective specification pages in the upstream repository.
+- **AND** with `management_tools` false, the config has no remap entries.
+- **AND** SpecScore keeps its canonical format URLs in the index READMEs.
+
+SpecScore requires those URLs in the index frontmatter and footers, but the canonical routes return HTTP 404. Remove the remaps once SpecScore publishes or redirects both routes.
+
 ## Open Questions
 
 None at this time.

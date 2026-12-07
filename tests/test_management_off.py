@@ -1,5 +1,7 @@
 """Turning the management tools off keeps the management folders and drops the tool lines."""
 
+import tomllib
+
 from conftest import TAG, commit_all, git
 from copier import run_copy, run_update
 
@@ -64,3 +66,18 @@ def test_render_uses_pm_module(tmp_path, scratch_template, answers):
         if file.is_file():
             assert "okf" not in file.name.lower(), file
             assert b"okf" not in file.read_bytes().lower(), file
+
+
+def test_render_without_management_has_no_lychee_remaps(tmp_path, scratch_template, answers):
+    project = tmp_path / "project"
+    run_copy(
+        str(scratch_template),
+        project,
+        data={**answers, "management_tools": False},
+        defaults=True,
+        vcs_ref=TAG,
+    )
+
+    config = tomllib.loads((project / ".config/lychee.toml").read_text(encoding="utf-8"))
+    assert config["remap"] == []
+    assert not (project / "lychee.toml").exists()
