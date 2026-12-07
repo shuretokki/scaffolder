@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.7 (2026-12-07)
+
+### Fixes
+
+- title release commits as chore: release (#155)
+
 ## 0.1.6 (2026-12-07)
 
 ### Features
