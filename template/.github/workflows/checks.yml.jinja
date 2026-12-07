@@ -59,6 +59,7 @@ jobs:
         with:
           args: >-
             --no-progress
+            --config .config/lychee.toml
             {% endraw %}{{ modules.fragments('checks-link-args.yml.jinja') }}{% raw %}--accept '200..=299,429' '**/*.md'
 
   lint:

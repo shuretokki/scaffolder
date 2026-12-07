@@ -1,6 +1,7 @@
 answers:
   management_tools: true
 contains:
+  .config/lychee.toml: 'features-index-specification$'
   AGENTS.md: Tasks live in `.beads`
   docs/specscore.yaml: 'project:'
   docs/spec/README.md: '# Specifications'
