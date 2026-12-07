@@ -38,11 +38,19 @@ def assert_docker_enabled(project, management_tools=False):
     definition = (nix / "image.nix").read_text()
     assert "import ./packages.nix pkgs" in definition
     assert definition.startswith("{ pkgs, nixpkgs }:")
-    assert 'User = "1000:1000"' in definition
+    root_definition = (ROOT / "nix/image.nix").read_text()
+    for image_definition in (definition, root_definition):
+        assert 'tag = "dev"' in image_definition
+        assert "'dev:x:1000:1000:Dev:/tmp:/bin/sh'" in image_definition
+        assert "'dev:x:1000:'" in image_definition
+        assert 'User = "1000:1000"' in image_definition
+    assert '"org.opencontainers.image.title" = "demo-project dev environment";' in definition
+    assert '"org.opencontainers.image.title" = "Scaffolder dev environment";' in root_definition
     assert '"TMPDIR=/tmp"' in definition
     assert '"io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.rev;' in definition
     builder = (project / "justfile").read_text()
     assert '[script("sh")]\n[unix]\nimage *args:' in builder
+    assert "# Build and load the dev image on Linux or WSL." in builder
     assert '--no-update-lock-file --print-out-paths "path:/build-context#$1"' in builder
     recipe = (ROOT / "parts/integrations/docker/just-recipes.just.jinja").read_text().strip()
     assert recipe in builder
@@ -53,6 +61,7 @@ def assert_docker_enabled(project, management_tools=False):
     guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
     assert 'CONTAINER_ENGINE="$engine" just image' in guide
     assert "just image [package] [context...]" in guide
+    assert "Both default builds load `demo-project:dev`." in guide
 
 
 @pytest.mark.parametrize("docker_answer", [{}, {"docker_development": False}])
@@ -85,6 +94,7 @@ def test_render_docker_module(tmp_path, scratch_template, answers, management_to
     assert ("pkgs.beads" in packages) is management_tools
     guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
     assert ("Linux-backed volume" in guide) is management_tools
+    assert ("demo-project:dev bd bootstrap --yes" in guide) is management_tools
 
 
 def test_docker_render_starts_with_the_same_lock(tmp_path, scratch_template, answers):

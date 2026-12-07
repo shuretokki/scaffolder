@@ -215,7 +215,7 @@ drift:
     done < .config/mise.toml
     exit "$failed"
 
-# Build and load the contributor image on Linux or WSL.
+# Build and load the dev image on Linux or WSL.
 [group("development")]
 [positional-arguments]
 [script("sh")]

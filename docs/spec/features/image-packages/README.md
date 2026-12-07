@@ -35,7 +35,7 @@ symlinks, and entries other than directories and regular files.
 ### Default image
 
 - **WHEN** a contributor runs `just image`.
-- **THEN** the recipe builds and loads the contributor image.
+- **THEN** the recipe builds and loads the project's `dev` image.
 
 ### Deployment image
 
