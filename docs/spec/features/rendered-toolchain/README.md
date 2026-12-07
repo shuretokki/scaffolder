@@ -23,6 +23,10 @@ Rendered projects carry the same checks as this repository.
 
 Every rendered project SHALL carry a Nix development shell with the check tools, the git hooks that run them, and a checks workflow.
 
+### TypeScript checks use locked dependencies
+
+When `typescript` is selected, the Linux TypeScript job and any rendered Windows job SHALL run `bun install --frozen-lockfile` before `just check`. The project SHALL include the `bun.lock` produced during the setup described in its contribution guide.
+
 ### Management tools follow an answer
 
 Answer `management_tools` SHALL decide whether SpecScore, `bd`, and the `pm` module render.
@@ -44,6 +48,13 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 - **WHEN** the workflow renders.
 - **THEN** every action is pinned to a full commit SHA.
 - **AND** `permissions: {}` sits at the top, with grants per job.
+
+### TypeScript checks run on Linux and Windows
+
+- **WHEN** a TypeScript project renders with Linux and Windows selected.
+- **THEN** the Linux TypeScript job and the Windows job each install the locked Bun dependencies before `just check`.
+- **WHEN** a TypeScript project renders with only Linux selected.
+- **THEN** the Linux TypeScript job installs the locked dependencies and runs `just check`.
 
 ### Answer is yes
 
