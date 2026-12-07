@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.6 (2026-12-07)
+
+### Features
+
+- build named flake image packages (#151)
+
 ## 0.1.5 (2026-12-07)
 
 ### Fixes
