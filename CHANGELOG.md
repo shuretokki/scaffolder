@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.5 (2026-12-07)
+
+### Fixes
+
+- install dependencies and check typescript (#140)
+
 ## 0.1.4 (2026-12-07)
 
 ### Fixes
