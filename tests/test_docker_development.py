@@ -1,9 +1,13 @@
 """Exercise the opt-in Docker module through Copier copy and update."""
 
+import os
 import shutil
+import subprocess
+import sys
+from textwrap import dedent
 
 import pytest
-from conftest import TAG, commit_all, git
+from conftest import ROOT, TAG, commit_all, git
 from copier import run_copy, run_update
 from yaml import safe_load
 
@@ -39,12 +43,16 @@ def assert_docker_enabled(project, management_tools=False):
     assert '"io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.rev;' in definition
     builder = (project / "justfile").read_text()
     assert '[script("sh")]\n[unix]\nimage *args:' in builder
-    assert "--no-update-lock-file --print-out-paths path:/build-context#image" in builder
+    assert '--no-update-lock-file --print-out-paths "path:/build-context#$1"' in builder
+    recipe = (ROOT / "parts/integrations/docker/just-recipes.just.jinja").read_text().strip()
+    assert recipe in builder
+    assert recipe in (ROOT / "justfile").read_text()
     assert not (project / "scripts/build-image").exists()
     assert (project / "flake.lock").is_file()
     assert not (project / "devenv.lock").exists()
     guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
     assert 'CONTAINER_ENGINE="$engine" just image' in guide
+    assert "just image [package] [context...]" in guide
 
 
 @pytest.mark.parametrize("docker_answer", [{}, {"docker_development": False}])
@@ -86,6 +94,95 @@ def test_docker_render_starts_with_the_same_lock(tmp_path, scratch_template, ans
 
     first, second = (project / "flake.lock" for project in projects)
     assert first.read_bytes() == second.read_bytes()
+
+
+@pytest.fixture
+def image_recipe(tmp_path, scratch_template, answers, monkeypatch):
+    if sys.platform != "linux":
+        pytest.skip("The image recipe runs on Linux or WSL")
+    just = shutil.which("just")
+    assert just, "Install just to test the image recipe."
+    project = tmp_path / "project"
+    render(scratch_template, project, {**answers, "docker_development": True})
+    monkeypatch.setenv("CONTAINER_ENGINE", "unavailable")
+
+    def run(*args):
+        return subprocess.run([just, "image", *args], cwd=project, capture_output=True, text=True)
+
+    return project, run
+
+
+@pytest.mark.parametrize(("args", "package", "extra_files"), [
+    ((), "image", {}),
+    (("deploy", "dist", "./generated/site assets/"), "deploy", {
+        "dist/index.html": "page", "generated/site assets/main.css": "styles",
+    }),
+])
+def test_image_passes_package_and_context_to_engine(image_recipe, tmp_path, monkeypatch, args, package, extra_files):
+    project, run = image_recipe
+    for name, content in extra_files.items():
+        file = project / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(content)
+
+    engine = tmp_path / "podman"
+    engine.write_text(dedent("""\
+        #!/bin/sh
+        set -eu
+        case $1 in
+            run)
+                context=${6%:/build-context:ro,Z}
+                printf '%s\\n' "${13}"
+                cd "$context"
+                find . -type f -print | sort
+                ;;
+            load)
+                [ "$2" = -i ]
+                cat "$3"
+                ;;
+            *) exit 1 ;;
+        esac
+        """))
+    engine.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path}{os.pathsep}{os.environ['PATH']}")
+    monkeypatch.setenv("CONTAINER_ENGINE", "podman")
+
+    result = run(*args)
+    assert result.returncode == 0, result.stderr
+    loaded_package, *files = result.stdout.splitlines()
+    assert loaded_package == package
+    assert set(files) == {
+        "./flake.nix", "./flake.lock", "./nix/image.nix", "./nix/packages.nix",
+        *(f"./{file}" for file in extra_files),
+    }
+
+
+@pytest.mark.parametrize(("path", "message"), [
+    ("dist", "Missing dist/ directory. Create it before running just image."),
+    ("linked", "Refusing a symlinked linked/ build context."),
+    ("linked/assets", "Refusing a symlinked linked/ build context."),
+    ("output", "Expected regular files in output/."),
+    ("../outside", "Expected a project-relative build context directory: ../outside"),
+    ("/outside", "Expected a project-relative build context directory: /outside"),
+])
+def test_image_rejects_invalid_context_before_engine(image_recipe, path, message):
+    project, run = image_recipe
+    (project / "output/assets").mkdir(parents=True)
+    (project / "linked").symlink_to("output", target_is_directory=True)
+    (project / "output/link").symlink_to("assets", target_is_directory=True)
+    result = run("deploy", path)
+    assert result.returncode != 0
+    assert message in result.stderr
+
+
+@pytest.mark.parametrize(("arg", "status", "stream"), [
+    ("--help", 0, "stdout"), ("--unknown", 2, "stderr"), ("", 2, "stderr"),
+])
+def test_image_argument_usage_before_engine(image_recipe, arg, status, stream):
+    _, run = image_recipe
+    result = run(arg)
+    assert result.returncode == status
+    assert "just image [package] [context...]" in getattr(result, stream)
 
 
 @pytest.mark.parametrize("existing_lock", [False, True])
