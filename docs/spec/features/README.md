@@ -19,6 +19,7 @@ Feature specifications for this project.
 | [Secret scan](secret-scan/README.md) | Stable | Gitleaks scans staged changes locally and full history in CI. |
 | [Template update tests](template-update-tests/README.md) | Stable | Update tests verify that Copier changes the files for each selected feature and preserves project data. |
 | [Web language](web-language/README.md) | Stable | Nuxt projects start with Bun, Git ignore rules, and a check job. |
+| [Image packages](image-packages/README.md) | Implementing | Build and load different image packages from the same flake. |
 
 ## Open Questions
 

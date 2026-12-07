@@ -29,13 +29,21 @@ Nix sandboxing disabled.
 CONTAINER_ENGINE="$engine" just image
 ```
 
-Both routes load `{{ project_name }}:contributor`. The image defaults to uid
-and gid 1000. Run checks with a read-only checkout and networking disabled:
+Use `just image [package] [context...]` to build another flake package that
+produces an image archive. For example, if your flake defines `deploy` and reads
+from `dist/`, prepare `dist/` and run `just image deploy dist`. Each extra
+directory keeps its path relative to the project root. Use project-relative
+paths without `..`, and include only regular files and directories. The recipe
+rejects symlinks and reports missing directories before starting the engine.
+Run `just image --help` to see the usage.
+
+Both default builds load `{{ project_name }}:dev`. The `dev` user and group have
+UID and GID 1000. Run checks with a read-only checkout and networking disabled:
 
 ```sh
 "$engine" run --rm --pull=never --network=none \
   --mount "type=bind,source=$PWD,target=/workspace,readonly" \
-  {{ project_name }}:contributor
+  {{ project_name }}:dev
 ```
 
 Add `--userns=keep-id` with rootless Podman on Linux to run as your host user.

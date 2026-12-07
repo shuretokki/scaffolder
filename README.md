@@ -141,7 +141,7 @@ mise exec -- uv run --project tests pytest tests
 
 With Nix, run `nix develop .#tests -c uv run --project tests pytest tests`.
 
-Add Nix packages to `nix/packages.nix`. Both the flake shell and the contributor image
+Add Nix packages to `nix/packages.nix`. Both the flake shell and the dev image
 use that list. Add the corresponding native tool pin to `.config/mise.toml` when needed.
 
 ### Run Scaffolder checks in a Linux container
@@ -181,13 +181,13 @@ CONTAINER_ENGINE="$engine" just image
 #### Run the checks
 
 Both builds use the package revisions in `flake.lock` and load
-`scaffolder:contributor`. Run its default `just check` command with the checkout
+`scaffolder:dev`. Run its default `just check` command with the checkout
 mounted read-only and networking disabled. The image defaults to uid and gid 1000.
 
 ```sh
 "$engine" run --rm --pull=never --network=none \
   --mount "type=bind,source=$PWD,target=/workspace,readonly" \
-  scaffolder:contributor
+  scaffolder:dev
 ```
 
 If your checkout permissions require your host identity, use `--userns=keep-id`

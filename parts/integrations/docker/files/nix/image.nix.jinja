@@ -5,14 +5,14 @@ let
 in
 pkgs.dockerTools.buildLayeredImage {
   name = {{ project_name | tojson }};
-  tag = "contributor";
+  tag = "dev";
 
   extraCommands = ''
     mkdir -p bin etc tmp workspace
     ln -s ${pkgs.bashInteractive}/bin/sh bin/sh
     chmod 1777 tmp
-    printf '%s\n' 'root:x:0:0:root:/root:/bin/sh' 'contributor:x:1000:1000:Contributor:/tmp:/bin/sh' > etc/passwd
-    printf '%s\n' 'root:x:0:' 'contributor:x:1000:' > etc/group
+    printf '%s\n' 'root:x:0:0:root:/root:/bin/sh' 'dev:x:1000:1000:Dev:/tmp:/bin/sh' > etc/passwd
+    printf '%s\n' 'root:x:0:' 'dev:x:1000:' > etc/group
   '';
 
   config = {
@@ -26,7 +26,7 @@ pkgs.dockerTools.buildLayeredImage {
       "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
     ];
     Labels = {
-      "org.opencontainers.image.title" = {{ (project_name ~ ' contributor environment') | tojson }};
+      "org.opencontainers.image.title" = {{ (project_name ~ ' dev environment') | tojson }};
       "io.github.shuretokki.scaffolder.nixpkgs-revision" = nixpkgs.rev;
     };
   };
