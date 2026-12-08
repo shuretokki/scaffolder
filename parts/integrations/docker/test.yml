@@ -1,5 +1,6 @@
 answers:
   docker_development: true
 contains:
+  .github/CONTRIBUTING.md: 'just image [package] [context...]'
   flake.nix: import ./nix/image.nix
   justfile: 'image *args:'

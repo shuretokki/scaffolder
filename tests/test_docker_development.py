@@ -4,7 +4,9 @@ import os
 import shutil
 import subprocess
 import sys
+from itertools import takewhile
 from textwrap import dedent
+from unittest.mock import Mock
 
 import pytest
 from conftest import ROOT, TAG, commit_all, git
@@ -13,6 +15,7 @@ from yaml import safe_load
 
 NEXT_TAG = "v0.0.2"
 DOCKER_FILES = {"packages.nix", "image.nix"}
+WINDOWS_IMAGE_RECIPE = "[windows]\nimage *args:\n"
 
 
 def render(source, project, answers):
@@ -25,7 +28,7 @@ def render(source, project, answers):
     )
 
 
-def assert_docker_enabled(project, management_tools=False):
+def assert_docker_enabled(project, management_tools=False, windows=False):
     nix = project / "nix"
     assert nix.is_dir()
     expected = DOCKER_FILES | ({"pkgs"} if management_tools else set())
@@ -52,9 +55,15 @@ def assert_docker_enabled(project, management_tools=False):
     assert '[script("sh")]\n[unix]\nimage *args:' in builder
     assert "# Build and load the dev image on Linux or WSL." in builder
     assert '--no-update-lock-file --print-out-paths "path:/build-context#$1"' in builder
-    recipe = (ROOT / "parts/integrations/docker/just-recipes.just.jinja").read_text().strip()
-    assert recipe in builder
-    assert recipe in (ROOT / "justfile").read_text()
+    fragment = (ROOT / "parts/integrations/docker/just-recipes.just.jinja").read_text()
+    linux_recipe, conditional = fragment.split("{% if 'windows' in platforms %}", 1)
+    windows_recipe = conditional.split("{% endif %}", 1)[0].strip()
+    assert linux_recipe.strip() in builder
+    assert (WINDOWS_IMAGE_RECIPE in builder) is windows
+    assert (windows_recipe in builder) is windows
+    root_builder = (ROOT / "justfile").read_text()
+    assert linux_recipe.strip() in root_builder
+    assert windows_recipe in root_builder
     assert not (project / "scripts/build-image").exists()
     assert (project / "flake.lock").is_file()
     assert not (project / "devenv.lock").exists()
@@ -62,6 +71,7 @@ def assert_docker_enabled(project, management_tools=False):
     assert 'CONTAINER_ENGINE="$engine" just image' in guide
     assert "just image [package] [context...]" in guide
     assert "Both default builds load `demo-project:dev`." in guide
+    assert ("IMAGE_WSL_DISTRO" in guide) is windows
 
 
 @pytest.mark.parametrize("docker_answer", [{}, {"docker_development": False}])
@@ -81,15 +91,16 @@ def test_docker_is_off_by_default(tmp_path, scratch_template, answers, docker_an
 
 
 @pytest.mark.parametrize("management_tools", [False, True])
-def test_render_docker_module(tmp_path, scratch_template, answers, management_tools):
+@pytest.mark.parametrize("platform", ["linux", "windows"])
+def test_render_docker_module(tmp_path, scratch_template, answers, management_tools, platform):
     project = tmp_path / "project"
     render(
         scratch_template,
         project,
-        {**answers, "docker_development": True, "management_tools": management_tools},
+        {**answers, "docker_development": True, "management_tools": management_tools, "platforms": [platform]},
     )
 
-    assert_docker_enabled(project, management_tools)
+    assert_docker_enabled(project, management_tools, windows=platform == "windows")
     packages = (project / "nix/packages.nix").read_text()
     assert ("pkgs.beads" in packages) is management_tools
     guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
@@ -104,6 +115,62 @@ def test_docker_render_starts_with_the_same_lock(tmp_path, scratch_template, ans
 
     first, second = (project / "flake.lock" for project in projects)
     assert first.read_bytes() == second.read_bytes()
+
+
+@pytest.fixture
+def windows_image_script(tmp_path, scratch_template, answers, monkeypatch):
+    project = tmp_path / "project with spaces"
+    render(scratch_template, project, {**answers, "docker_development": True, "platforms": ["windows"]})
+    builder = (project / "justfile").read_text()
+    lines = builder.split(WINDOWS_IMAGE_RECIPE, 1)[1].splitlines()
+    body = takewhile(lambda line: not line or line.startswith("    "), lines)
+    monkeypatch.chdir(project)
+    return dedent("\n".join(body))
+
+
+@pytest.mark.parametrize(("distro", "engine", "args", "status"), [
+    (None, None, (), 0),
+    ("Build Distro", "podman", ("deploy", "dist", "./site's $assets/"), 23),
+])
+def test_windows_image_passes_arguments_to_wsl(windows_image_script, monkeypatch, distro, engine, args, status):
+    for name, value in {"IMAGE_WSL_DISTRO": distro, "CONTAINER_ENGINE": engine}.items():
+        if value is None:
+            monkeypatch.delenv(name, raising=False)
+        else:
+            monkeypatch.setenv(name, value)
+    monkeypatch.setattr(shutil, "which", Mock(return_value="wsl.exe"))
+    run = Mock(return_value=Mock(returncode=status))
+    monkeypatch.setattr(subprocess, "run", run)
+    monkeypatch.setattr(sys, "argv", ["image", *args])
+
+    with pytest.raises(SystemExit) as result:
+        exec(windows_image_script, {})
+
+    assert result.value.code == status
+    run.assert_called_once()
+    (command,) = run.call_args.args
+    assert not run.call_args.kwargs
+    distribution = ["--distribution", distro] if distro else []
+    dispatch_index = 5 + len(distribution)
+    assert command[:dispatch_index] == ["wsl.exe", *distribution, "--exec", "sh", "-eu", "-c"]
+    dispatch = command[dispatch_index]
+    assert 'wslpath -u "$1"' in dispatch
+    assert 'cd "$root"' in dispatch
+    assert 'exec env "$@"' in dispatch
+    engine_env = [f"CONTAINER_ENGINE={engine}"] if engine else []
+    assert command[dispatch_index + 1:] == ["sh", os.getcwd(), *engine_env, "just", "image", *args]
+    assert all(arg not in dispatch for arg in args)
+
+
+def test_windows_image_reports_missing_wsl(windows_image_script, monkeypatch):
+    monkeypatch.setattr(shutil, "which", Mock(return_value=None))
+    run = Mock()
+    monkeypatch.setattr(subprocess, "run", run)
+
+    with pytest.raises(SystemExit, match=r"Install or enable WSL \(wsl\.exe\)"):
+        exec(windows_image_script, {})
+
+    run.assert_not_called()
 
 
 @pytest.fixture
@@ -226,7 +293,7 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
         overwrite=True,
     )
 
-    assert_docker_enabled(project)
+    assert_docker_enabled(project, windows=True)
     assert downstream in flake.read_text()
     assert lock.read_bytes() == (downstream_lock if existing_lock else template_lock)
     assert "aarch64-darwin" in flake.read_text()
