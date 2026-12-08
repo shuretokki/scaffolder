@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.8 (2026-12-08)
+
+### Features
+
+- run Windows image builds through WSL (#164)
+
 ## 0.1.7 (2026-12-07)
 
 ### Fixes
