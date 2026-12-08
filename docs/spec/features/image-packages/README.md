@@ -17,6 +17,8 @@ Build and load different image packages from the same flake.
 
 Projects that ship a second image, such as a deployment image built from
 `dist/`, need to select a different flake package and include its build inputs.
+Contributors working in native Windows need to run the same recipe from their
+checkout without switching to a WSL terminal.
 
 ## Behavior
 
@@ -29,6 +31,15 @@ its image archive. Without arguments, the recipe SHALL build `image` from
 Each extra directory SHALL retain its project-relative path in the build
 context. The recipe SHALL reject missing directories, paths outside the project,
 symlinks, and entries other than directories and regular files.
+
+### Native Windows entry point
+
+Copier SHALL render the Windows entry point when the Docker module is enabled
+and Windows is selected. The entry point SHALL use the default WSL distribution
+unless `IMAGE_WSL_DISTRO` names a different one. It SHALL convert the checkout
+path with `wslpath` and invoke the Linux recipe there, preserving each package
+and context argument, including arguments with spaces. The build and image load
+SHALL use the container engine inside that distribution.
 
 ## Acceptance Criteria
 
@@ -47,6 +58,18 @@ symlinks, and entries other than directories and regular files.
 
 - **WHEN** an extra context directory is missing or symlinked.
 - **THEN** the recipe reports the offending path before starting the engine.
+
+### Native Windows build
+
+- **WHEN** a contributor runs `just image` or `just image deploy dist` from a
+  native Windows checkout with WSL and a working container engine.
+- **THEN** the recipe builds and loads the same images as the Linux commands.
+
+### Missing runtime
+
+- **WHEN** `wsl.exe` is missing on Windows or the Linux recipe cannot find its
+  container engine.
+- **THEN** the recipe fails with a message naming the missing executable.
 
 ## Open Questions
 

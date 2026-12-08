@@ -1,7 +1,6 @@
 """Every rendered project carries a justfile, and the mise recipe follows the Windows route."""
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -152,7 +151,7 @@ def test_recipe_parity(render, just, docker_development):
         docker_development=docker_development,
     )
     recipes = dict(RECIPE_ARGUMENTS)
-    if docker_development and os.name != "nt":
+    if docker_development:
         recipes["image"] = ()
     assert set(just(project, "--summary").stdout.split()) == recipes.keys()
     listing = just(project, "--list", "--list-submodules").stdout
