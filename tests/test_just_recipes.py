@@ -93,13 +93,18 @@ def test_modules_use_root_windows_shell(render, platforms):
 def test_windows_ci_bootstraps_before_ready(render, management):
     project = render(platforms=["windows"], management_tools=management)
     workflow = safe_load((project / ".github/workflows/checks.yml").read_text())
-    commands = [step.get("run") for step in workflow["jobs"]["windows"]["steps"]]
+    steps = workflow["jobs"]["windows"]["steps"]
+    checkout = next(step for step in steps if step.get("uses", "").startswith("actions/checkout@"))
+    assert checkout["with"]["persist-credentials"] is False
+    step_names = [step.get("name") for step in steps]
+    bootstrap_name = "Bootstrap the issue database"
     if management:
-        ready = commands.index("just pm ready")
-        assert ready > 0 and commands[ready - 1] == "just pm bootstrap"
+        bootstrap = step_names.index(bootstrap_name)
+        assert steps[bootstrap]["run"].rstrip().endswith("just pm bootstrap")
+        assert steps[bootstrap + 1]["run"] == "just pm ready"
     else:
-        assert "just pm bootstrap" not in commands
-        assert "just pm ready" not in commands
+        assert bootstrap_name not in step_names
+        assert all(step.get("run") != "just pm ready" for step in steps)
 
 
 @pytest.mark.parametrize("windows", [False, True])
