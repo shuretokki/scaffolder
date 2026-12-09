@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/idea-specification
-status: Draft
+status: Approved
 ---
 
 # Idea: Release automatically while the repository is private
 
-**Status:** Draft
+**Status:** Approved
 **Date:** 2026-12-07
 **Owner:** shuretokki
 **Promotes To:** —
