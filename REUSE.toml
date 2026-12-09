@@ -57,7 +57,7 @@ path = [
   "knope.toml",
   ".config/mise.toml",
   "justfile",
-  ".config/just/pm.just",
+  "template/.config/{% if management_tools %}just{% endif %}/pm.just",
   ".github/workflows/**",
   "flake.nix",
   "nix/*.nix",

@@ -12,7 +12,7 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 
 [group("pm")]
-mod pm '.config/just/pm.just'
+mod pm 'template/.config/{% if management_tools %}just{% endif %}/pm.just'
 
 root := justfile_directory()
 system := os() + "/" + arch()

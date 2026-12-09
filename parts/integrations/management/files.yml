@@ -1,4 +1,3 @@
-.config/just/pm.just: files/.config/just/pm.just.jinja
 docs/.gitignore: files/docs/.gitignore
 docs/specscore.yaml: files/docs/specscore.yaml.jinja
 docs/spec/README.md: files/docs/spec/README.md
