@@ -59,8 +59,7 @@ test:
 # Run the unit tests and enforce line and function coverage thresholds.
 [group("checks")]
 coverage:
-    {{ coverage }}
-{{ modules.fragments('typescript-testing-recipes.just.jinja', reverse=true) }}
+    {{ coverage }}{{ modules.fragments('typescript-testing-recipes.just.jinja', block=true, reverse=true) }}
 
 # Find unused files, exports, and dependencies.
 [group("checks")]

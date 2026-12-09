@@ -1,10 +1,9 @@
-{% raw %}set working-directory := "../.."
-
 [windows]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 
-# Create the management folders in a fresh project.
+# Create management folders in a fresh project.
 [group("pm")]
+[working-directory: justfile_directory()]
 init:
     bd init --skip-agents --skip-hooks
     bd config set export.auto true
@@ -12,16 +11,19 @@ init:
 
 # Rebuild the issue database from .beads/issues.jsonl after a clone.
 [group("pm")]
+[working-directory: justfile_directory()]
 bootstrap:
     bd bootstrap --yes
 
 # List issues that are ready to start.
 [group("pm")]
+[working-directory: justfile_directory()]
 ready:
     bd ready
 
 # Close issues and verify their state in Beads and GitHub.
 [group("pm")]
+[working-directory: justfile_directory()]
 [positional-arguments]
 [script("uv", "run", "--no-project", "--script")]
 close *ids:
@@ -78,16 +80,19 @@ close *ids:
 [arg("selector", pattern="--harness")]
 [arg("harness", pattern="claude")]
 [group("pm")]
+[working-directory: justfile_directory()]
 skills selector="--harness" harness="claude":
     specscore skills sync --no-telemetry --dir .{{ harness }}/skills
 
 # Export issues to the JSONL file.
 [group("pm")]
+[working-directory: justfile_directory()]
 sync:
     bd export -o .beads/issues.jsonl
 
 # Pull GitHub issues into Beads, keeping local state, and export the JSONL file.
 [group("pm")]
+[working-directory: justfile_directory()]
 [script("uv", "run", "--no-project", "--script")]
 triage:
     import json
@@ -108,11 +113,12 @@ triage:
 
 # Validate the specification tree.
 [group("pm")]
+[working-directory: justfile_directory()]
 validate:
     specscore spec lint --project docs --severity warning --no-telemetry
 
 # List open changes.
 [group("pm")]
+[working-directory: justfile_directory()]
 changes:
     specscore idea list --project docs --no-telemetry
-{% endraw %}

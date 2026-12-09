@@ -1,10 +1,11 @@
-{%- macro fragments(name, prefix='', reverse=false) -%}
+{%- macro fragments(name, prefix='', block=false, reverse=false) -%}
     {%- for module in (feature_modules | reverse if reverse else feature_modules) -%}
         {%- set fragment -%}
             {%- include 'parts/' ~ module ~ '/' ~ name ignore missing -%}
         {%- endset -%}
+        {%- set fragment = fragment.strip('\r\n') if block else fragment -%}
         {%- if fragment -%}
-            {{- prefix ~ fragment -}}
+            {{- ('\n\n' if block else prefix) ~ fragment -}}
         {%- endif -%}
     {%- endfor -%}
 {%- endmacro -%}

@@ -12,7 +12,8 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 [windows]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
-{% endraw %}{{ modules.fragments('just-import.just.jinja') }}{% raw %}
+{%- endraw %}{{ modules.fragments('just-import.just.jinja', block=true) }}{% raw %}
+
 root := justfile_directory()
 system := os() + "/" + arch()
 in_ci := env("CI", "false")
@@ -138,7 +139,8 @@ doctor:
     {{ require("zizmor") }} --version
     {{ require("pinact") }} --version
     {{ require("lychee") }} --version
-{% endraw %}{{ modules.fragments('just-recipes.just.jinja') }}{% raw %}
+{%- endraw %}{{ modules.fragments('just-recipes.just.jinja', block=true) }}{% raw %}
+
 [group("info")]
 fmt-check:
     just --unstable --fmt --check

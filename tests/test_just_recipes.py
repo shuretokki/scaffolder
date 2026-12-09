@@ -12,7 +12,7 @@ import pytest
 from copier import run_copy
 from yaml import safe_load
 
-from conftest import TAG, git
+from conftest import ROOT, TAG, git
 
 
 @pytest.fixture
@@ -89,6 +89,20 @@ def test_modules_use_root_windows_shell(render, platforms):
         assert shell in module.read_text(), module
 
 
+def test_pm_uses_one_source(render, just):
+    source = ROOT / "template/.config/{% if management_tools %}just{% endif %}/pm.just"
+    copies = {path for path in ROOT.rglob("pm.just*") if path.is_file()}
+    assert copies == {source}
+    assert f"mod pm '{source.relative_to(ROOT).as_posix()}'" in (ROOT / "justfile").read_text()
+
+    project = render(
+        management_tools=True, project_name="scaffolder", release=True,
+        github_repo="shuretokki/scaffolder",
+    )
+    assert (project / ".config/just/pm.just").read_bytes() == source.read_bytes()
+    assert just(ROOT, "--list", "pm").stdout == just(project, "--list", "pm").stdout
+
+
 @pytest.mark.parametrize("management", [False, True])
 def test_windows_ci_bootstraps_before_ready(render, management):
     project = render(platforms=["windows"], management_tools=management)
@@ -163,6 +177,23 @@ def test_recipe_parity(render, just, docker_development):
     for recipe, args in recipes.items():
         assert f"    {recipe.split('::')[-1]}" in listing
         just(project, "--yes", "--dry-run", recipe, *args)
+    just(project, "fmt-check")
+
+
+@pytest.mark.parametrize("options", [
+    {"languages": ["typescript"]},
+    {
+        "platforms": ["linux", "macos", "windows"],
+        "languages": ["typescript", "python", "nuxt"],
+        "management_tools": True,
+        "agent_setup": True,
+        "renovate": True,
+        "release": True,
+        "github_repo": "example/demo-project",
+    },
+], ids=["typescript-docker", "all-options"])
+def test_composed_recipes_format(render, just, options):
+    project = render(docker_development=True, **options)
     just(project, "fmt-check")
 
 
