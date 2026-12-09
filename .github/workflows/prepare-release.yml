@@ -54,4 +54,4 @@ jobs:
             exit 1
           fi
           printf '%s\n' "$output"
-          gh pr merge release --squash --auto
+          gh pr merge release --squash --auto || gh pr merge release --squash
