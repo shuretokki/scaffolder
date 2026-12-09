@@ -10,6 +10,11 @@
 
 #### Update from OpenSpec
 
-After `copier update`, activate the updated toolchain. Copier adds the SpecScore starter files and preserves your existing `openspec/` files. Convert living requirements into SpecScore Features under `docs/spec/features/` and pending work into Ideas under `docs/spec/ideas/`. Use `specscore feature new --project docs` and `specscore idea new <slug> --project docs` to create the new documents.
+After `copier update`, activate the updated toolchain.
+Copier adds the SpecScore starter files and preserves your existing `openspec/` files.
+Convert living requirements into SpecScore Features under `docs/spec/features/` and pending work into Ideas under `docs/spec/ideas/`.
+Use `specscore feature new --project docs` and `specscore idea new <slug> --project docs` to create the new documents.
 
-Run `just pm validate` to check the converted specs. Once they pass and you have committed or backed up the originals, remove `openspec/` and any old generated OpenSpec skills and commands. Run `just pm skills --harness claude` to install the new Claude skills in the checkout.{{ "" -}}
+Run `just pm validate` to check the converted specs.
+Once validation passes, commit or back up the originals before removing `openspec/` and its old generated skills and commands.
+Run `just pm skills --harness claude` to install the new Claude skills in the checkout.{{ "" -}}

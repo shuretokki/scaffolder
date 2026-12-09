@@ -1,9 +1,27 @@
 {% import 'parts/modules.jinja' as modules with context -%}
 # Contributing to {{ project_name }}
 
-This guide is for people who want to change {{ project_name }}.
-Changes arrive as [pull requests](https://docs.github.com/pull-requests) on GitHub.
-You need a GitHub account and basic knowledge of Git.
+## Proposing a change
+
+Run `just check` from the project root after [setting up the tools](#tools).
+
+1. [Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the repository and clone your fork.
+2. Create a branch from the default branch. Name it after the change, for example `fix/broken-link`.
+3. Make one logical change per commit. Run the checks before pushing your branch.
+4. Open a pull request, fill in the template, and link the issue it closes.
+
+| Task | Edit |
+| --- | --- |
+| Change application code | Source files, for example under `src/` |
+| Add or update tests | The project's test directory, for example `test/` or `tests/` |
+| Add a recipe | `justfile`{{ modules.fragments('contributing-recipe-note.md.jinja') }} |
+| Add a tool or package | `nix/packages.nix`{{ modules.fragments('contributing-pin-note.md.jinja') }} |
+| Change a check | `justfile` and `.github/workflows/checks.yml` |{% if 'integrations/management' in feature_modules %}
+| Change a spec | `docs/spec/` |{% endif %}{% if 'integrations/agents' in feature_modules %}
+| Change shared skills or MCP servers | `agents.toml` |{% endif %}{{ modules.fragments('contributing-edit-table.md.jinja') }}
+
+Edit the source files for generated output. Update lockfiles through their tools.
+Keep generated build output, local files and secrets out of commits.
 
 By taking part, you agree to follow the [code of conduct](./CODE_OF_CONDUCT.md).
 Report a security problem as described in the [security policy](./SECURITY.md), not in a public issue.
@@ -13,14 +31,6 @@ Report a security problem as described in the [security policy](./SECURITY.md), 
 1. Search the existing issues first.
 2. Open a new issue and pick the form that fits: bug report, feature request or documentation request.
 3. Fill in each field. Maintainers can act faster on a report that has steps to reproduce.
-
-## Proposing a change
-
-1. [Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the repository and clone your fork.
-2. Create a branch from the default branch. Name it after the change, for example `fix/broken-link`.
-3. Make one logical change per commit.
-4. Run the project checks before you push. The pull request template lists them.
-5. Open a pull request, fill in the template, and link the issue it closes.
 
 ## Commit messages and pull request titles
 
@@ -38,8 +48,11 @@ A pull request merges as one squashed commit once the required checks pass.
 
 ### Tools
 
-With Nix, run commands inside `nix develop`. If you use nix-direnv, run `direnv allow` once to enter the shell automatically.
-Without Nix, install the tools listed in `nix/packages.nix` for the project.{{ modules.fragments('contributing-tools.md.jinja') }}
+Without Nix, use the project's mise pins when available. Otherwise, install the tools listed in `nix/packages.nix`.
+Run `just check` with the tools on `PATH`.{{ modules.fragments('contributing-tools.md.jinja') }}
+
+With Nix, enter `nix develop` and run `just check` there.
+If you use nix-direnv, run `direnv allow` once to enter the shell automatically.{{ modules.fragments('contributing.md.jinja') }}
 {%- set setup = modules.fragments('contributing-init.md.jinja') %}
 {%- if setup %}
 
@@ -48,22 +61,31 @@ Without Nix, install the tools listed in `nix/packages.nix` for the project.{{ m
 Run `git init` in the new project before initializing the integrations.{{ modules.fragments('contributing-init-platform.md.jinja') }}{{ setup }}
 {%- endif %}
 
-### Commands
+### Local checks
 
-- `just --list` shows every recipe.
 - `just check` runs the project checks in parallel.
 - `just lint` runs the text and YAML linters.
-- `just hooks` installs the pre-commit hook. It runs REUSE, typos, actionlint, yamllint, rumdl and Gitleaks against staged changes.{{ modules.fragments('contributing-commands.md.jinja') }}{{ modules.fragments('contributing-release-command.md.jinja') }}{{ modules.fragments('contributing-agent-commands.md.jinja') }}
-- `copier update` pulls template changes into this project.
+- `just actions` runs actionlint, zizmor and pinact.
+- `just links` checks links offline by default.
+- `just reuse` checks licence metadata separately from `just check`.
 
-### Where to edit
+### Git hooks
 
-| Task | Edit |
-| --- | --- |
-| Add a recipe | `justfile`{{ modules.fragments('contributing-recipe-note.md.jinja') }} |
-| Add a tool or package | `nix/packages.nix`{{ modules.fragments('contributing-pin-note.md.jinja') }} |
-| Change a check | `justfile` and `.github/workflows/checks.yml` |{{ modules.fragments('contributing-edit-table.md.jinja') }}
-| Pull template changes | `copier update` |{{ modules.fragments('contributing-management.md.jinja') }}
+Run `just hooks` to install the project's prek hooks. The pre-commit hook runs REUSE, typos, actionlint, yamllint, rumdl and Gitleaks.
+See `.config/prek.yaml` for the file filters and hook stages.
+
+### CI
+
+GitHub Actions runs the jobs in `.github/workflows/checks.yml` on pull requests and pushes to `main`.
+CI runs REUSE in a separate job and checks external links online.
+
+### Other commands
+
+- `just --list` lists top-level recipes and modules. Use `just --list --list-submodules` to include module recipes.
+- `just doctor` prints the platform, project root and core tool versions.
+- `just fmt-check` checks the justfile's formatting.
+- `just pin` rewrites workflow files to pin actions to commit SHAs.
+- `just clean` removes caches listed in its confirmation prompt.{{ modules.fragments('contributing-commands.md.jinja') }}{{ modules.fragments('contributing-release-command.md.jinja') }}{{ modules.fragments('contributing-agent-commands.md.jinja') }}
 
 ### Add a recipe
 
@@ -75,9 +97,9 @@ Add each tool to `nix/packages.nix`{{ modules.fragments('contributing-pin-instru
 
 ### Update from the template
 
-Run `copier update` to pull template changes. Hand edits to generated files conflict like any other change, so resolve them in the diff.
+Run `copier update` to pull template changes. Review the diff and resolve conflicts with your project's edits to files from the template.
 If your previous template revision still declares setup tasks, review it first and pass `--trust` together with `--skip-tasks` for the one-time upgrade to a task-free revision.
-If devenv installed your old hook, remove its generated pre-commit hook before running `just hooks` again.{{ modules.fragments('contributing.md.jinja') }}
+If devenv installed your old hook, remove its generated pre-commit hook before running `just hooks` again.{{ modules.fragments('contributing-management.md.jinja') }}
 
 ## Licence
 

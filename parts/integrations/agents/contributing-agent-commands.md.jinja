@@ -1,3 +1,8 @@
 
+- `just --list agents` lists the agent recipes.
+- `just agents list` shows declared skills and MCP servers.
 - `just agents install` installs the skills and MCP servers that `agents.toml` lists.
-- `just agents skill <source> [names]` adds skills, and `just agents mcp <name> <url>` adds an MCP server.{{ "" -}}
+- `just agents skill <source> [names]` adds skills, and `just agents mcp <name> <url>` adds an MCP server.
+- `just agents remove <name>` removes a skill, a plugin or every dependency from a source.
+- `just agents mcp-remove <name>` removes a server declaration. Remove any leftover entry from `.mcp.json`.
+- `just agents doctor` checks the agent setup and applies repairs.{{ "" -}}

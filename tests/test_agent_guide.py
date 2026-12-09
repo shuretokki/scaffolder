@@ -38,7 +38,7 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
     guide = (project / "AGENTS.md").read_text()
     contributing = (project / ".github" / "CONTRIBUTING.md").read_text()
 
-    assert ".github/CONTRIBUTING.md" in guide
+    assert "[contributor guide](.github/CONTRIBUTING.md)" in guide
     assert len(guide.splitlines()) <= 8
     assert ("docs/spec/" in guide) is management
     assert ("`pm` Just module" in guide) is management
