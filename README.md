@@ -14,6 +14,8 @@ Copier template for new projects: checks, CI, and community files.
 
 ## Security
 
+See the [Scaffolder security policy](.github/SECURITY.md) for supported releases and private vulnerability reporting.
+
 Rendered projects use gitleaks to scan for committed secrets and zizmor to audit GitHub Actions workflows for unsafe patterns.
 The workflows pin actions to full commit SHAs, and `pinact` checks those pins.
 Enable Renovate to get updates for dependencies and action pins.
