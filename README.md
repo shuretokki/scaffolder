@@ -32,22 +32,19 @@ See [GitHub's guide to configuring private vulnerability reporting](https://docs
 Every new repository needs the same files. These are CI, linters, a licence check, a secret scan and a code of conduct. You also need a way to update them later.
 Copier renders the files from one source. Run `copier update` to bring later changes into a rendered project.
 
-You can install the tools in 2 ways:
-
-- Nix route: `nix develop` provides the tools. On Windows, use WSL2.
-- Non-Nix route: `mise` and `just` provide the tools on native Windows and on systems without Nix.
-
 ## Install
 
 You need `git` and [Copier](https://copier.readthedocs.io) 9.5 or later.
 
-To work on the template itself, clone it and open the default shell. For a smaller shell with Copier and Git, run `nix develop .#copier`.
+To work on the template itself, clone it and let [mise](https://mise.jdx.dev) install the pinned tools, including `just`. This works on Linux, macOS and native Windows.
 
 ```sh
 git clone https://github.com/shuretokki/scaffolder
 cd scaffolder
-nix develop
+mise install
 ```
+
+With Nix, open the default shell instead: `nix develop`. For a smaller shell with Copier and Git, run `nix develop .#copier`. On Windows, use WSL2 for Nix.
 
 ## Usage
 
