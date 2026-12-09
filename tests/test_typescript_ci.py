@@ -28,12 +28,12 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
     if "typescript" in jobs:
         linux = jobs["typescript"]
         assert linux["runs-on"] == "ubuntu-latest"
-        assert linux["timeout-minutes"] == 8
+        assert linux["timeout-minutes"] == 20
         shared_checks = next(step for step in linux["steps"] if step.get("name") == "Run the shared checks")
-        assert shared_checks["timeout-minutes"] == 3
+        assert shared_checks["timeout-minutes"] == 15
         assert shared_checks["run"] == (
             "nix develop --command just --shell timeout "
-            "--shell-arg=--verbose --shell-arg=--kill-after=5s --shell-arg=60s "
+            "--shell-arg=--verbose --shell-arg=--kill-after=5s --shell-arg=300s "
             "--shell-arg=bash --shell-arg=-euo --shell-arg=pipefail --shell-arg=-c "
             "check </dev/null"
         )

@@ -29,7 +29,7 @@ When `typescript` is selected, the Linux TypeScript job and any rendered Windows
 
 ### TypeScript shared checks have execution limits
 
-For issue #167, the `depcruise` recipe SHALL run dependency-cruiser under Node using `bunx --no-install`. The Linux TypeScript CI job SHALL set job, step, and command timeouts for the shared checks and run them with standard input closed.
+For issue #167, the `depcruise` recipe SHALL run dependency-cruiser under Node using `bunx --no-install`. The Linux TypeScript CI job SHALL set job, step, and command timeouts for the shared checks and run them with standard input closed. The limits sit well above the normal runtime of the shared checks and exist only to turn a hang into a failure within minutes.
 
 ### Management tools follow an answer
 
@@ -64,8 +64,8 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 
 - **WHEN** a TypeScript project renders with Linux selected.
 - **THEN** the `depcruise` recipe invokes `bunx --no-install depcruise` without `--bun`.
-- **AND** the `typescript` job times out after 8 minutes and its shared checks step after 3 minutes.
-- **AND** the shared checks step closes standard input with `</dev/null` and uses GNU `timeout` to limit each recipe command to 60 seconds, with a 5-second grace period before forced termination.
+- **AND** the `typescript` job times out after 20 minutes and its shared checks step after 15 minutes.
+- **AND** the shared checks step closes standard input with `</dev/null` and uses GNU `timeout` to limit each recipe command to 300 seconds, with a 5-second grace period before forced termination.
 
 ### Answer is yes
 
