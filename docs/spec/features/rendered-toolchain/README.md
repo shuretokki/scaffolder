@@ -35,6 +35,10 @@ For issue #167, the `depcruise` recipe SHALL run dependency-cruiser under Node u
 
 Answer `management_tools` SHALL decide whether SpecScore, `bd`, and the `pm` module render.
 
+### Shared Just recipes have one source
+
+Each shared recipe file SHALL have one source in the template. The Scaffolder justfile SHALL load the shared `pm` file directly with `mod`, and Copier SHALL copy its contents verbatim for projects with management tools enabled.
+
 ### Windows authenticates Git during bootstrap
 
 When management tools are enabled, the Windows job SHALL use its read-only `GITHUB_TOKEN` to authenticate Git during `just pm bootstrap`. The bootstrap step SHALL mask the encoded credential and pass the authorization header through the process environment for the GitHub server. Checkout SHALL keep `persist-credentials: false`.
@@ -78,6 +82,12 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 - **AND** the root justfile loads `.config/just/pm.just` from the project root with its recipes in the `pm` group.
 - **AND** `docs/spec/` exists, `docs/` is the SpecScore project root, and `just pm validate` passes.
 - **AND** Beads initializes with `--skip-agents`.
+
+### Management recipes match the repository
+
+- **WHEN** a project renders with management tools enabled.
+- **THEN** its `pm.just` has the same contents as the source loaded by Scaffolder.
+- **AND** `just --list pm` shows the same recipes, groups, and descriptions in both projects.
 
 ### Windows bootstrap on a private repository
 
