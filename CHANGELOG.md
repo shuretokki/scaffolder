@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.12 (2026-12-09)
+
+### Fixes
+
+- merge the release pull request directly when it is already clean (#187)
+
 ## 0.1.11 (2026-12-09)
 
 ### Fixes
