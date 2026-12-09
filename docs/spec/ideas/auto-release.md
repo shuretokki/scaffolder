@@ -26,7 +26,7 @@ knope opens a release pull request after every push to `main` that holds a `feat
 
 <!-- 2–3 paragraphs: what and why, over the alternatives. -->
 
-`prepare-release` squash-merges the release pull request right after knope opens or refreshes it, with the same App token. `release` then tags and publishes as before, and the changelog keeps knope's format.
+`prepare-release` enables auto-merge with a squash on the release pull request right after knope opens or refreshes it, with the same App token, so it merges once any required checks pass. A push without releasable commits ends the job successfully, because knope reports `releases::no_release`. `release` then tags and publishes as before, and the changelog keeps knope's format.
 
 While the repository is private, `checks`, `windows`, `update-tests` and `renovate` stay disabled, and `main` requires no status check. Once the repository is public, they are enabled again and `lint` becomes a required check.
 
