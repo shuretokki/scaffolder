@@ -31,6 +31,10 @@ When `typescript` is selected, the Linux TypeScript job and any rendered Windows
 
 Answer `management_tools` SHALL decide whether SpecScore, `bd`, and the `pm` module render.
 
+### Windows authenticates Git during bootstrap
+
+When management tools are enabled, the Windows job SHALL use its read-only `GITHUB_TOKEN` to authenticate Git during `just pm bootstrap`. The bootstrap step SHALL mask the encoded credential and pass the authorization header through the process environment for the GitHub server. Checkout SHALL keep `persist-credentials: false`.
+
 ### Update survives an answer change
 
 Changing `management_tools` with `copier update` SHALL add or remove only the management integration.
@@ -63,6 +67,14 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 - **AND** the root justfile loads `.config/just/pm.just` from the project root with its recipes in the `pm` group.
 - **AND** `docs/spec/` exists, `docs/` is the SpecScore project root, and `just pm validate` passes.
 - **AND** Beads initializes with `--skip-agents`.
+
+### Windows bootstrap on a private repository
+
+- **WHEN** a freshly rendered private repository with Windows and management tools enabled runs its first pull request workflow.
+- **THEN** the Windows job passes, with `just pm bootstrap` succeeding and `just pm ready` running immediately after it.
+- **AND** checkout uses `persist-credentials: false`.
+- **WHEN** the workflow renders with Windows enabled and management tools disabled.
+- **THEN** the Windows job omits both management steps.
 
 ### Answer is no
 

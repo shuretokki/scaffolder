@@ -1,6 +1,15 @@
 {% raw %}
       - name: Bootstrap the issue database
-        run: just pm bootstrap
+        shell: pwsh
+        run: |
+          $credential = [Convert]::ToBase64String(
+            [Text.Encoding]::UTF8.GetBytes("x-access-token:$env:GITHUB_TOKEN")
+          )
+          Write-Output "::add-mask::$credential"
+          $env:GIT_CONFIG_COUNT = '1'
+          $env:GIT_CONFIG_KEY_0 = "http.${env:GITHUB_SERVER_URL}/.extraheader"
+          $env:GIT_CONFIG_VALUE_0 = "AUTHORIZATION: basic $credential"
+          just pm bootstrap
       - name: List ready issues
         run: just pm ready
 {%- endraw -%}
