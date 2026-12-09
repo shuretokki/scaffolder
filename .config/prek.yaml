@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Tri Rianto Utomo
+# SPDX-License-Identifier: Apache-2.0
+
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      - id: reuse
+        name: REUSE
+        language: system
+        entry: >-
+          sh -c 'if command -v reuse >/dev/null 2>&1; then exec reuse lint; fi;
+          exec uvx --from "reuse[charset-normalizer]==6.2.0" reuse lint'
+        pass_filenames: false
+      - id: typos
+        name: typos
+        language: system
+        entry: typos --config .config/typos.toml --force-exclude --
+        types: [text]
+        exclude: '^\.beads/'
+      - id: actionlint
+        name: actionlint
+        language: system
+        entry: actionlint --
+        files: '^\.github/workflows/'
+        types: [yaml]
+      - id: yamllint
+        name: yamllint
+        language: system
+        entry: yamllint --strict --config-file .config/yamllint.yaml --
+        types: [yaml]
+      - id: rumdl
+        name: rumdl
+        language: system
+        entry: rumdl check --config .config/rumdl.toml --
+        files: '\.md$'
+        require_serial: true
+      - id: gitleaks
+        name: Gitleaks
+        language: system
+        entry: gitleaks git --config .config/gitleaks.toml --pre-commit --redact --staged --verbose
+        pass_filenames: false
+        always_run: true

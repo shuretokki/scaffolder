@@ -125,6 +125,8 @@ To contribute:
 2. Write commit messages in Conventional Commits form.
 3. Run `just check` before you push.
 
+Run `just hooks` to install the pre-commit checks for spelling, workflows, YAML, Markdown, secrets, and license metadata.
+
 Write a change spec under `docs/spec/` before work that alters tools, recipes or checks. Use `docs/` as the SpecScore project root and validate the spec with `just pm validate`.
 See [the contributor guide](.github/CONTRIBUTING.md) to add a template module.
 

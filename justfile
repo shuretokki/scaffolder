@@ -160,15 +160,43 @@ clean:
 # Install a pre-commit hook that runs the fast checks.
 [group("fixes")]
 [unix]
+[script("bash", "-euo", "pipefail")]
 hooks:
-    hook="$(git rev-parse --git-path hooks/pre-commit)"; if [ -e "$hook" ] && ! grep -q "written by just hooks" "$hook"; then echo "$hook exists and was not written by just hooks."; exit 1; fi; printf '#!/bin/sh\n# written by just hooks\nexec just lint actionlint\n' > "$hook"; chmod +x "$hook"
+    hook="$(git rev-parse --git-path hooks/pre-commit)"
+    if [ -L "$hook" ] || { [ -e "$hook" ] && { [ ! -f "$hook" ] || ! grep -Fq "written by just hooks" "$hook"; }; }; then
+        echo "$hook exists and was not written by just hooks." >&2
+        exit 1
+    fi
+    mkdir -p -- "$(dirname -- "$hook")"
+    printf '%s\n' '#!/bin/sh' '# written by just hooks' \
+        'if command -v mise >/dev/null 2>&1; then' \
+        '    exec mise exec -- prek run --config .config/prek.yaml --stage pre-commit' \
+        'fi' \
+        'exec prek run --config .config/prek.yaml --stage pre-commit' > "$hook"
+    chmod +x "$hook"
 
-# Any hook that it did not write stays untouched.
 # Install a pre-commit hook that runs the fast checks.
 [group("fixes")]
 [windows]
 hooks:
-    $hook = git rev-parse --git-path hooks/pre-commit; if ((Test-Path $hook) -and -not (Select-String -Quiet 'written by just hooks' $hook)) { Write-Error "$hook exists and was not written by just hooks."; exit 1 }; Set-Content -NoNewline -Encoding ascii $hook "#!/bin/sh`n# written by just hooks`nexec just lint actionlint`n"
+    $ErrorActionPreference = 'Stop'; \
+    $hook = git rev-parse --git-path hooks/pre-commit; \
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; \
+    $existing = Get-Item -LiteralPath $hook -Force -ErrorAction SilentlyContinue; \
+    if ($existing -and ($existing.LinkType -or $existing.PSIsContainer -or \
+        -not (Select-String -Quiet -SimpleMatch -CaseSensitive -Pattern 'written by just hooks' -LiteralPath $hook))) { \
+        Write-Error "$hook exists and was not written by just hooks."; \
+    }; \
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $hook) | Out-Null; \
+    $shim = @( \
+        '#!/bin/sh', \
+        '# written by just hooks', \
+        'if command -v mise >/dev/null 2>&1; then', \
+        '    exec mise exec -- prek run --config .config/prek.yaml --stage pre-commit', \
+        'fi', \
+        'exec prek run --config .config/prek.yaml --stage pre-commit' \
+    ); \
+    Set-Content -LiteralPath $hook -NoNewline -Encoding ascii -Value (($shim -join "`n") + "`n")
 
 # Print platform, project root and tool versions.
 [group("info")]
