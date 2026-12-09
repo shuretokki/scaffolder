@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.10 (2026-12-09)
+
+### Fixes
+
+- run depcruise on node and bound linux checks (#175)
+
 ## 0.1.9 (2026-12-09)
 
 ### Fixes
