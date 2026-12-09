@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.13 (2026-12-09)
+
+### Features
+
+- add pm triage recipe and mirror issues (#192)
+
 ## 0.1.12 (2026-12-09)
 
 ### Fixes
