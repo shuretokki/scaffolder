@@ -100,7 +100,7 @@ SPDX-FileCopyrightText = "NONE"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = ["docs/**", "README.md"]
+path = ["docs/**", "README.md", "LICENSE"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Tri Rianto Utomo"
 SPDX-License-Identifier = "Apache-2.0"

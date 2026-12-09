@@ -195,7 +195,7 @@ with rootless Podman or `--user "$(id -u):$(id -g)"` with Docker on Linux.
 
 ## License
 
-This project is licensed under the **MIT**, **Apache-2.0**, or **CC0-1.0** license, depending on the file. The Code of Conduct is licensed under **CC-BY-SA-4.0**.
+This project is licensed under the **MIT**, **Apache-2.0**, or **CC0-1.0** license, depending on the file. The root [`LICENSE`](./LICENSE) file holds the Apache-2.0 text that covers the project's own code and documentation. The Code of Conduct is licensed under **CC-BY-SA-4.0**.
 
 - See [`REUSE.toml`](./REUSE.toml) for the exact license mapping of every file path.
 - See the [`LICENSES/`](./LICENSES/) directory for the full text of each license.
