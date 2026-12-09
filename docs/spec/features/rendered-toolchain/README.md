@@ -27,6 +27,10 @@ Every rendered project SHALL carry a Nix development shell with the check tools,
 
 When `typescript` is selected, the Linux TypeScript job and any rendered Windows job SHALL run `bun install --frozen-lockfile` before `just check`. The project SHALL include the `bun.lock` produced during the setup described in its contribution guide.
 
+### TypeScript shared checks have execution limits
+
+For issue #167, the `depcruise` recipe SHALL run dependency-cruiser under Node using `bunx --no-install`. The Linux TypeScript CI job SHALL set job, step, and command timeouts for the shared checks and run them with standard input closed.
+
 ### Management tools follow an answer
 
 Answer `management_tools` SHALL decide whether SpecScore, `bd`, and the `pm` module render.
@@ -55,6 +59,13 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 - **THEN** the Linux TypeScript job and the Windows job each install the locked Bun dependencies before `just check`.
 - **WHEN** a TypeScript project renders with only Linux selected.
 - **THEN** the Linux TypeScript job installs the locked dependencies and runs `just check`.
+
+### TypeScript shared checks time out without waiting for input
+
+- **WHEN** a TypeScript project renders with Linux selected.
+- **THEN** the `depcruise` recipe invokes `bunx --no-install depcruise` without `--bun`.
+- **AND** the `typescript` job times out after 8 minutes and its shared checks step after 3 minutes.
+- **AND** the shared checks step closes standard input with `</dev/null` and uses GNU `timeout` to limit each recipe command to 60 seconds, with a 5-second grace period before forced termination.
 
 ### Answer is yes
 
