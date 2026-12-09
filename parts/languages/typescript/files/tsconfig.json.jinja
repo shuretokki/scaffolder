@@ -22,7 +22,7 @@
     "src/**/*.ts",
     "test/**/*.ts",
     ".config/commitlint.config.ts",
-    ".config/oxlint.config.ts",
-    ".config/playwright.config.ts"
+    ".config/oxlint.config.ts"{% if integration_e2e %},
+    ".config/playwright.config.ts"{% endif %}
   ]
 }

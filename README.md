@@ -65,6 +65,7 @@ Copier asks for the project settings:
 | `conduct_contact`    | Address or link for conduct reports. It must receive mail                                                                                 |
 | `platforms`          | `linux`, `macos` and `windows`. Default: `linux`                                                                                          |
 | `languages`          | `typescript` (Bun), `python` or `nuxt` (Bun). Default: none                                                                               |
+| `skip_typescript_sample` | Leaves out the TypeScript starter source file and its sample unit test. Default: off                                                 |
 | `management_tools`   | Adds SpecScore, `bd` and the `pm` Just module. Default: on                                                                                |
 | `agent_setup`        | Adds the `agents` Just module for dotagents. Default: off                                                                                 |
 | `docker_development` | Adds a Nix-built Linux development image for checks in Docker or Podman. Default: off                                                     |
@@ -72,6 +73,8 @@ Copier asks for the project settings:
 | `release`            | Adds Knope with a release pull request and a tag workflow. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
 | `github_repo`        | GitHub repository as `owner/name` for Knope to open the release pull request. Required when `release` is on. No default                   |
 | `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
+| `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
+| `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
@@ -98,6 +101,8 @@ If your saved template revision still declares setup tasks, review that revision
 first. Copier requires `--trust` for that one update even when `--skip-tasks`
 prevents task execution. Pass both flags together when updating to the task-free
 release. Review the diff before committing the update.
+
+When moving from a release before 0.1.14 to 0.1.14 or later, review the option migration and pass `--trust`. Copier keeps browser and mutation testing enabled for existing TypeScript projects unless you supply different answers.
 
 If you rendered your project before the template removed devenv, run `nix develop` after updating to enter the new tool shell.
 If you use direnv, allow the updated `.envrc`, which runs `use flake`.

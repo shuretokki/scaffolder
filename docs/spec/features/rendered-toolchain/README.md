@@ -31,6 +31,18 @@ When `typescript` is selected, the Linux TypeScript job and any rendered Windows
 
 For issue #167, the `depcruise` recipe SHALL run dependency-cruiser under Node using `bunx --no-install`. The Linux TypeScript CI job SHALL set job, step, and command timeouts for the shared checks and run them with standard input closed. The limits sit well above the normal runtime of the shared checks and exist only to turn a hang into a failure within minutes.
 
+### TypeScript browser tests follow an answer
+
+Answer `integration_e2e` SHALL add the Playwright config, smoke test, dependency pin, `just e2e` recipe, formatting input and guide instructions when enabled. New TypeScript copies SHALL default to off. On update, projects that already selected TypeScript SHALL keep browser testing when they have no saved or supplied answer for `integration_e2e`.
+
+### TypeScript mutation tests follow an answer
+
+Answer `integration_mutation` SHALL add the Stryker config, dependency pin, `just mutate` recipe, formatting input and guide instructions when enabled. New TypeScript copies SHALL default to off. On update, projects that already selected TypeScript SHALL keep mutation testing when they have no saved or supplied answer for `integration_mutation`.
+
+### TypeScript sample files follow an answer
+
+Answer `skip_typescript_sample` SHALL default to false. When true, the template SHALL skip the `languages/typescript-sample` module, which provides `src/index.ts`, `test/unit/parse-label.test.ts` and their dependency pins. The checks SHALL accept a project that has yet to add source or unit tests.
+
 ### Management tools follow an answer
 
 Answer `management_tools` SHALL decide whether SpecScore, `bd`, and the `pm` module render.
@@ -70,6 +82,28 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 - **THEN** the `depcruise` recipe invokes `bunx --no-install depcruise` without `--bun`.
 - **AND** the `typescript` job times out after 20 minutes and its shared checks step after 15 minutes.
 - **AND** the shared checks step closes standard input with `</dev/null` and uses GNU `timeout` to limit each recipe command to 300 seconds, with a 5-second grace period before forced termination.
+
+### Browser testing is optional
+
+- **WHEN** a TypeScript project enables `integration_e2e` on its own or with all other integrations.
+- **THEN** the Playwright config, smoke test, pin, recipe and guide instructions render.
+- **WHEN** a TypeScript project uses the new-copy default.
+- **THEN** it omits these browser-testing contributions.
+
+### Mutation testing is optional
+
+- **WHEN** a TypeScript project enables `integration_mutation` on its own or with all other integrations.
+- **THEN** the Stryker config, pin, recipe and guide instructions render.
+- **WHEN** a TypeScript project uses the new-copy default.
+- **THEN** it omits these mutation-testing contributions.
+
+### TypeScript starter can be omitted
+
+- **WHEN** a TypeScript project copies or updates with `skip_typescript_sample` true.
+- **THEN** the template omits the sample source and unit test.
+- **AND** an enabled Playwright smoke test runs independently of the sample source.
+- **WHEN** a TypeScript project uses the default answer.
+- **THEN** the starter source and its unit test render.
 
 ### Answer is yes
 

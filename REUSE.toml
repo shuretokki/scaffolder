@@ -76,6 +76,7 @@ path = [
   "template/{% yield feature_file from feature_files %}{{ feature_file.target }}{% endyield %}.jinja",
   "template/AGENTS.md.jinja",
   "parts/modules.jinja",
+  "parts/migrate-split-options.py",
   "parts/integrations/**",
   "parts/languages/**",
   "parts/platforms/**",

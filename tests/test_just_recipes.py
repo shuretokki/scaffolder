@@ -330,6 +330,27 @@ def test_drift_checks_installed_versions(render, just):
     assert "drift: just is" in drift.stdout
 
 
+def test_typescript_recipes_wait_for_source_and_tests(render, just):
+    project = render(languages=["typescript"], skip_typescript_sample=True)
+
+    for recipe, message in (
+        ("test", "Add unit tests under test/unit/"),
+        ("coverage", "Add unit tests under test/unit/"),
+        ("ast-grep", "Add source under src/ to run the scan."),
+        ("depcruise", "Add source under src/ or tests under test/"),
+        ("semgrep", "Add source under src/ or tests under test/"),
+    ):
+        result = just(project, "--dry-run", recipe)
+        assert message in result.stderr + result.stdout
+
+    (project / "src").mkdir()
+    (project / "test/unit").mkdir(parents=True)
+    result = just(project, "--dry-run", "test")
+    assert "bun test" in result.stderr + result.stdout
+    result = just(project, "--dry-run", "depcruise")
+    assert "/.config/.dependency-cruiser-reporter.mjs' src test" in result.stderr + result.stdout
+
+
 @pytest.mark.parametrize("optional", [False, True])
 def test_reuse_lints_rendered_project(render, just, optional):
     project = render(

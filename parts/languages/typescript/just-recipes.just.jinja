@@ -1,4 +1,40 @@
-{% raw %}
+{% import 'parts/modules.jinja' as modules with context -%}
+{% macro just_expression(expression) -%}
+    {{ '{{ ' ~ expression ~ ' }}' }}
+{%- endmacro -%}
+{% macro run_when(condition, command, setup) -%}
+    {{ just_expression('if ' ~ condition ~ ' { ' ~ command ~ ' } else { "echo ' ~ setup ~ '" }') }}
+{%- endmacro -%}
+{% set setup_variables = '' -%}
+{% set format_paths = 'src test' -%}
+{% set test = 'bun test' -%}
+{% set coverage = test ~ ' --coverage' -%}
+{% set ast_grep = 'bunx --no-install ast-grep scan --config .config/sgconfig.yml src' -%}
+{% set depcruise_prefix = "bunx --no-install depcruise --config .config/.dependency-cruiser.cjs --output-type 'plugin:file:///" -%}
+{% set reporter = "/.config/.dependency-cruiser-reporter.mjs' " -%}
+{% set reporter_root %}replace(root, "\\", "/"){% endset -%}
+{% set semgrep_bin = 'require("semgrep")' -%}
+{% set semgrep_args = ' scan --config .config/.semgrep.yml --metrics=off --disable-version-check --disable-nosem --strict --error ' -%}
+{% if skip_typescript_sample -%}
+{% set setup_variables %}
+typescript_paths := trim((if path_exists("src") == "true" { "src " } else { "" }) + (if path_exists("test") == "true" { "test" } else { "" }))
+{% endset -%}
+{% set format_paths = just_expression('typescript_paths') -%}
+{% set have_unit_tests = 'path_exists("test/unit") == "true"' -%}
+{% set have_source = 'path_exists("src") == "true"' -%}
+{% set have_paths = 'typescript_paths != ""' -%}
+{% set unit_setup = 'Add unit tests under test/unit/ to run this check.' -%}
+{% set paths_setup = 'Add source under src/ or tests under test/ to run this check.' -%}
+{% set test = run_when(have_unit_tests, '"' ~ test ~ '"', unit_setup) -%}
+{% set coverage = run_when(have_unit_tests, '"' ~ coverage ~ '"', unit_setup) -%}
+{% set ast_grep = run_when(have_source, '"' ~ ast_grep ~ '"', 'Add source under src/ to run the scan.') -%}
+{% set depcruise = run_when(have_paths, '"' ~ depcruise_prefix ~ '" + ' ~ reporter_root ~ ' + "' ~ reporter ~ '" + typescript_paths', paths_setup) -%}
+{% set semgrep = run_when(have_paths, semgrep_bin ~ ' + "' ~ semgrep_args ~ '" + typescript_paths', paths_setup) -%}
+{% else -%}
+{% set depcruise = depcruise_prefix ~ just_expression(reporter_root) ~ reporter ~ format_paths -%}
+{% set semgrep = just_expression(semgrep_bin) ~ semgrep_args ~ format_paths -%}
+{% endif -%}
+{{ setup_variables }}{% raw %}
 # Check TypeScript types with the strict compiler settings.
 [group("checks")]
 typecheck:
@@ -13,27 +49,18 @@ lint-ts: (format "--check")
 [arg("mode", pattern="--write|--check")]
 [group("fixes")]
 format mode="--write":
-    bunx --no-install oxfmt {{ mode }} src test package.json tsconfig.json .config/commitlint.config.ts .config/oxlint.config.ts .config/oxlint-plugin.mjs .config/playwright.config.ts .config/.dependency-cruiser.cjs .config/.dependency-cruiser-reporter.mjs .config/knip.json .config/stryker.config.json
+    bunx --no-install oxfmt {{ mode }} {% endraw %}{{ format_paths }} package.json tsconfig.json .config/commitlint.config.ts .config/oxlint.config.ts .config/oxlint-plugin.mjs{{ modules.fragments('typescript-format-ts-paths.just.jinja') }} .config/.dependency-cruiser.cjs .config/.dependency-cruiser-reporter.mjs .config/knip.json{{ modules.fragments('typescript-format-json-paths.just.jinja') }}{% raw %}
 
 # Run the Bun unit tests.
 [group("checks")]
 test:
-    bun test
+{% endraw %}    {{ test }}
 
 # Run the unit tests and enforce line and function coverage thresholds.
 [group("checks")]
 coverage:
-    bun test --coverage
-
-# Report how many source mutations the unit tests catch.
-[group("checks")]
-mutate:
-    bunx --no-install stryker run .config/stryker.config.json
-
-# Run the Playwright smoke tests.
-[group("checks")]
-e2e:
-    bunx --no-install playwright test --config .config/playwright.config.ts
+    {{ coverage }}
+{{ modules.fragments('typescript-testing-recipes.just.jinja', reverse=true) }}
 
 # Find unused files, exports, and dependencies.
 [group("checks")]
@@ -43,16 +70,16 @@ knip:
 # Check the source and test dependency graph.
 [group("checks")]
 depcruise:
-    bunx --no-install depcruise --config .config/.dependency-cruiser.cjs --output-type 'plugin:file:///{{ replace(root, "\\", "/") }}/.config/.dependency-cruiser-reporter.mjs' src test
+    {{ depcruise }}
 
 # Scan the source tree and test the ast-grep rules.
 [group("checks")]
 ast-grep:
-    bunx --no-install ast-grep scan --config .config/sgconfig.yml src
+    {{ ast_grep }}
     bunx --no-install ast-grep test --config .config/sgconfig.yml --skip-snapshot-tests
 
 # Scan source and tests with the Semgrep rules.
 [group("checks")]
 semgrep:
-    {{ require("semgrep") }} scan --config .config/.semgrep.yml --metrics=off --disable-version-check --disable-nosem --strict --error src test
-{% endraw %}
+    {{ semgrep }}
+

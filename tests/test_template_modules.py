@@ -40,7 +40,10 @@ def test_each_module_renders_alone(tmp_path, scratch_template, answers, module):
     selected = MODULES[module]["answers"]
     run_copy(str(scratch_template), tmp_path, data={**answers, **OFF, **selected}, defaults=True)
     for candidate in MODULES:
-        assert_module_output(tmp_path, candidate, enabled=candidate == module)
+        enabled = all(
+            selected.get(key) == value for key, value in MODULES[candidate]["answers"].items()
+        )
+        assert_module_output(tmp_path, candidate, enabled=enabled)
 
 
 @pytest.mark.parametrize("enabled", [False, True], ids=["all-off", "all-on"])
@@ -49,7 +52,10 @@ def test_modules_render_together(tmp_path, scratch_template, answers, enabled):
     if enabled:
         for case in MODULES.values():
             for key, value in case["answers"].items():
-                selected[key] = selected[key] + value if isinstance(value, list) else value
+                if isinstance(value, list):
+                    selected[key] = list(dict.fromkeys(selected[key] + value))
+                else:
+                    selected[key] = value
     run_copy(str(scratch_template), tmp_path, data={**answers, **selected}, defaults=True)
     for module in MODULES:
         assert_module_output(tmp_path, module, enabled=enabled)

@@ -1,5 +1,5 @@
-{%- macro fragments(name, prefix='') -%}
-    {%- for module in feature_modules -%}
+{%- macro fragments(name, prefix='', reverse=false) -%}
+    {%- for module in (feature_modules | reverse if reverse else feature_modules) -%}
         {%- set fragment -%}
             {%- include 'parts/' ~ module ~ '/' ~ name ignore missing -%}
         {%- endset -%}
