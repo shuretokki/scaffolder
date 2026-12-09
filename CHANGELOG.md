@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.9 (2026-12-09)
+
+### Fixes
+
+- authenticate git during the windows issue database bootstrap (#174)
+
 ## 0.1.8 (2026-12-08)
 
 ### Features
