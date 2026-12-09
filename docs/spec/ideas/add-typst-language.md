@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/idea-specification
-status: Draft
+status: In Review
 ---
 
 # Idea: Add Typst Language
 
-**Status:** Draft
+**Status:** In Review
 **Date:** 2026-12-06
 **Owner:** shuretokki
 **Promotes To:** —
