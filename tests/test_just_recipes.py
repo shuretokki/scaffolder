@@ -138,7 +138,7 @@ RECIPE_ARGUMENTS = {
         "actionlint", "actions", "check", "clean", "doctor", "drift", "fmt-check", "hooks",
         "links", "lint", "pin", "pinact", "reuse", "typos", "yamllint", "zizmor",
         "pm::bootstrap", "pm::changes", "pm::init", "pm::ready",
-        "pm::sync", "pm::validate", "agents::init", "agents::install", "agents::list", "agents::doctor",
+        "pm::sync", "pm::triage", "pm::validate", "agents::init", "agents::install", "agents::list", "agents::doctor",
     ), ()),
     "pm::close": ("example-id",),
     "pm::skills": ("--harness", "claude"),

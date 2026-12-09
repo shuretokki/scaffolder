@@ -18,7 +18,7 @@ How might we turn accepted outside requests into tracked work?
 
 ## Context
 
-The triage proposal merged in PR #15. The acceptance workflow remains unimplemented.
+The triage proposal merged in PR #15. The acceptance workflow remains unimplemented. The `just pm triage` recipe now pulls every GitHub issue into Beads, keeping local state. Accepting, declining and reviewing requests remain open.
 
 ## Recommended Direction
 
