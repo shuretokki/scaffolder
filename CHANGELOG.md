@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.11 (2026-12-09)
+
+### Fixes
+
+- end prepare-release cleanly when nothing is releasable and wait for checks (#179)
+
 ## 0.1.10 (2026-12-09)
 
 ### Fixes
