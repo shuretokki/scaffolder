@@ -1,6 +1,11 @@
 """The release question adds the Knope files when on and nothing when off."""
 
-from conftest import TAG
+from pathlib import Path
+
+from pytest_copie.plugin import Copie
+from yaml import safe_load
+
+from conftest import ROOT, TAG
 
 FILES = (
     "knope.toml",
@@ -33,6 +38,37 @@ def test_render_with_release(copie, scratch_template, answers):
     assert '"knope.toml"' in reuse
     assert '"version.txt"' in reuse
     assert "pkgs.knope" in (project / "nix/packages.nix").read_text()
+
+
+def test_prepare_release_uses_temporary_push_credentials(
+    copie: Copie, scratch_template: Path, answers: dict[str, object]
+) -> None:
+    project = render(copie, scratch_template, answers, True)
+    workflow_path = ".github/workflows/prepare-release.yml"
+    for root in (ROOT, project):
+        workflow = (root / workflow_path).read_text(encoding="utf-8")
+        assert "git remote set-url" not in workflow
+        steps = safe_load(workflow)["jobs"]["prepare-release"]["steps"]
+        checkout = next(
+            step for step in steps
+            if step.get("uses", "").startswith("actions/checkout@")
+        )
+        assert checkout["with"]["persist-credentials"] is False
+        prepare = next(
+            step for step in steps
+            if "knope prepare-release" in step.get("run", "")
+        )
+        assert prepare["env"]["GITHUB_TOKEN"] == (
+            "${{ steps.app-token.outputs.token }}"
+        )
+        commands = prepare["run"]
+        assert "git remote get-url --push origin" in commands
+        assert "GIT_CONFIG_COUNT=1" in commands
+        assert 'GIT_CONFIG_KEY_0="http.$push_url.extraheader"' in commands
+        assert (
+            'GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $push_auth"'
+            in commands
+        )
 
 
 def test_render_without_release(copie, scratch_template, answers):
