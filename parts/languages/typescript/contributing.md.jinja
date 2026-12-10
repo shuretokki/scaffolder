@@ -1,17 +1,18 @@
-
+{% import 'parts/modules.jinja' as modules with context %}
 
 ### TypeScript
 
 Run `bun install` before the checks. If you use mise to provide Bun, run `mise exec -- bun install`.
 Commit the generated `bun.lock` with dependency changes.
 Edit application code under `src/` and tests under `test/`.
+{% if skip_typescript_sample %}Add unit tests under `test/unit/` when you add source files.
+{% endif %}
 
 - `just typecheck` checks types, and `just test` runs the unit tests.
 - Use `just lint-ts` to lint and check formatting. Use `just format` to apply the formatter.
 - `just knip` finds unused code and dependencies. Use `just depcruise` to check the dependency graph.
 - `just ast-grep` and `just semgrep` run the rule-based code checks.
-- `just coverage` enforces coverage thresholds, and `just mutate` runs mutation tests.
-- `just e2e` runs the Playwright smoke test. Install Chromium first with `bunx --no-install playwright install chromium`.
-
+- `just coverage` enforces coverage thresholds{{ modules.fragments('typescript-coverage-guide.md.jinja') }}.
+{{ modules.fragments('typescript-testing-guide.md.jinja') }}
 The TypeScript pre-commit hooks run `just lint-ts` and `just typecheck` for matching files.
 The commit-msg hook checks Conventional Commits, and the pre-push hook runs `just check`.{{ "" -}}

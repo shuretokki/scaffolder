@@ -1,15 +1,14 @@
 package.json: files/package.json.jinja
 bunfig.toml: files/bunfig.toml
-tsconfig.json: files/tsconfig.json
+tsconfig.json: files/tsconfig.json.jinja
 .semgrepignore: files/.semgrepignore
 .config/.dependency-cruiser.cjs: files/.config/.dependency-cruiser.cjs
 .config/.dependency-cruiser-reporter.mjs: files/.config/.dependency-cruiser-reporter.mjs
 .config/.semgrep.yml: files/.config/.semgrep.yml
 .config/commitlint.config.ts: files/.config/commitlint.config.ts
-.config/knip.json: files/.config/knip.json
+.config/knip.json: files/.config/knip.json.jinja
 .config/oxlint.config.ts: files/.config/oxlint.config.ts
 .config/oxlint-plugin.mjs: files/.config/oxlint-plugin.mjs
-.config/playwright.config.ts: files/.config/playwright.config.ts
 .config/rules/boundary-only-api.yml: files/.config/rules/boundary-only-api.yml
 .config/rules/export-result-async.yml: files/.config/rules/export-result-async.yml
 .config/rules/no-as-assertion.yml: files/.config/rules/no-as-assertion.yml
@@ -19,7 +18,3 @@ tsconfig.json: files/tsconfig.json
 .config/rule-tests/no-as-assertion-test.yml: files/.config/rule-tests/no-as-assertion-test.yml
 .config/rule-tests/no-suppression-directive-test.yml: files/.config/rule-tests/no-suppression-directive-test.yml
 .config/sgconfig.yml: files/.config/sgconfig.yml
-.config/stryker.config.json: files/.config/stryker.config.json
-src/index.ts: files/src/index.ts
-test/unit/parse-label.test.ts: files/test/unit/parse-label.test.ts
-test/e2e/smoke.spec.ts: files/test/e2e/smoke.spec.ts

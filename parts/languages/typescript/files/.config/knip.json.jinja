@@ -7,12 +7,12 @@
   ],
   "project": ["{src,test}/**/*.{ts,tsx,mts,cts}", ".config/oxlint*"],
   "commitlint": { "config": [".config/commitlint.config.ts"] },
-  "playwright": { "config": [".config/playwright.config.ts"] },
-  "ignoreDependencies": [
+{% if integration_e2e %}  "playwright": { "config": [".config/playwright.config.ts"] },
+{% endif %}  "ignoreDependencies": [
     "@ast-grep/cli",
     "@commitlint/cli",
-    "@stryker-mutator/core",
-    "dependency-cruiser",
+{% if integration_mutation %}    "@stryker-mutator/core",
+{% endif %}    "dependency-cruiser",
     "oxfmt"
   ]
 }

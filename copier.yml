@@ -10,6 +10,17 @@ _skip_if_exists:
     - README.md
     - flake.lock
 
+_migrations:
+    - version: 0.1.14
+      when: "{{ _stage == 'before' }}"
+      command:
+          - "{{ _copier_python }}"
+          - "{{ pathjoin(_copier_conf.src_path | string, 'parts', 'migrate-split-options.py', mode='native') }}"
+          - "{{ _copier_conf.answers_file }}"
+          - typescript
+          - integration_e2e
+          - integration_mutation
+
 project_name:
     type: str
     help: Name of the new project, in lower case with hyphens.
@@ -45,6 +56,12 @@ languages:
         Python: python
         Nuxt (bun): nuxt
     default: []
+
+skip_typescript_sample:
+    type: bool
+    help: Skip the TypeScript starter source file and its sample unit test.
+    when: "{{ 'typescript' in languages }}"
+    default: false
 
 management_tools:
     type: bool
@@ -84,6 +101,18 @@ copyright_holder:
     placeholder: Your Name
     validator: "{% if not copyright_holder.strip() %}Enter a name.{% endif %}"
 
+integration_e2e:
+    type: bool
+    help: Add Playwright and a browser smoke test for TypeScript.
+    when: "{{ 'typescript' in languages }}"
+    default: false
+
+integration_mutation:
+    type: bool
+    help: Add Stryker and a mutation testing recipe for TypeScript.
+    when: "{{ 'typescript' in languages }}"
+    default: false
+
 feature_modules:
     type: yaml
     when: false
@@ -93,6 +122,7 @@ feature_modules:
           {% if management_tools %}"integrations/management",{% endif %}
           {% if agent_setup %}"integrations/agents",{% endif %}
           {% for language in languages | unique | sort(reverse=true) %}"languages/{{ language }}",{% endfor %}
+          {% if 'typescript' in languages and not skip_typescript_sample %}"languages/typescript-sample",{% endif %}
           {% if docker_development %}"integrations/docker",{% endif %}
           {% if renovate %}"integrations/renovate",{% endif %}
           {% if release %}"integrations/release",{% endif %}
