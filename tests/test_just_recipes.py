@@ -150,7 +150,7 @@ def test_flake_always_installs_just(render, platforms):
 RECIPE_ARGUMENTS = {
     **dict.fromkeys((
         "actionlint", "actions", "check", "clean", "doctor", "drift", "fmt-check", "hooks",
-        "links", "lint", "pin", "pinact", "reuse", "typos", "yamllint", "zizmor",
+        "links", "lint", "pin", "pinact", "reuse", "typos", "update", "yamllint", "zizmor",
         "pm::bootstrap", "pm::changes", "pm::init", "pm::ready",
         "pm::sync", "pm::triage", "pm::validate", "agents::init", "agents::install", "agents::list", "agents::doctor",
     ), ()),

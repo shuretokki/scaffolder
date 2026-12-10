@@ -55,6 +55,10 @@ Each shared recipe file SHALL have one source in the template. The Scaffolder ju
 
 When management tools are enabled, the Windows job SHALL use its read-only `GITHUB_TOKEN` to authenticate Git during `just pm bootstrap`. The bootstrap step SHALL mask the encoded credential and pass the authorization header through the process environment for the GitHub server. Checkout SHALL keep `persist-credentials: false`.
 
+### The answers file lives under .config
+
+New projects SHALL save their Copier answers in `.config/.copier.yml`. The rendered `just update` recipe SHALL pass `--answers-file .config/.copier.yml` to `copier update`, because Copier reads the answers file name from the command line during an update. The first update of an existing project without the flag SHALL read `.copier-answers.yml` and write `.config/.copier.yml` in its place.
+
 ### Update survives an answer change
 
 Changing `management_tools` with `copier update` SHALL add or remove only the management integration.

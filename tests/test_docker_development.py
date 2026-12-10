@@ -79,7 +79,7 @@ def test_docker_is_off_by_default(tmp_path, scratch_template, answers, docker_an
     project = tmp_path / "project"
     render(scratch_template, project, {**answers, **docker_answer})
 
-    saved = safe_load((project / ".copier-answers.yml").read_text())
+    saved = safe_load((project / ".config" / ".copier.yml").read_text())
     assert saved["docker_development"] is False
     assert {file.name for file in (project / "nix").iterdir()} == {"packages.nix"}
     assert not (project / "scripts").exists()
@@ -287,6 +287,7 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
     commit_all(source, "Tag the next template version")
     git(source, "tag", NEXT_TAG)
     run_update(
+        answers_file=".config/.copier.yml",
         dst_path=project,
         data={"docker_development": True},
         defaults=True,
@@ -300,7 +301,7 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
     assert "devShells.default" in flake.read_text()
     assert mise.read_bytes() == native_mise
     assert checks.read_bytes() == native_checks
-    saved = safe_load((project / ".copier-answers.yml").read_text())
+    saved = safe_load((project / ".config" / ".copier.yml").read_text())
     assert saved["_commit"] == NEXT_TAG
     assert saved["docker_development"] is True
     assert not list(project.rglob("*.rej"))

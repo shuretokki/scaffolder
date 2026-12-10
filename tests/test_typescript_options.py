@@ -15,7 +15,7 @@ SAMPLE_FILES = ("src/index.ts", "test/unit/parse-label.test.ts")
 
 
 def saved_answers(project: Path) -> dict:
-    return safe_load((project / ".copier-answers.yml").read_text(encoding="utf-8"))
+    return safe_load((project / ".config" / ".copier.yml").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize(("module", "paths"), [
@@ -53,7 +53,7 @@ def test_legacy_typescript_keeps_split_module(
     config.write_bytes(current)
     commit_all(source, "Make the split module optional")
     git(source, "tag", SPLIT_TAG)
-    args = [sys.executable, "-m", "copier", "update", "--defaults", "--trust"]
+    args = [sys.executable, "-m", "copier", "update", "--answers-file", ".config/.copier.yml", "--defaults", "--trust"]
     if use_data_file:
         data_file = tmp_path / "answers.yml"
         data_file.write_text("agent_setup: true\n", encoding="utf-8")
@@ -82,7 +82,7 @@ def test_new_typescript_defaults_survive_update(tmp_path, scratch_template, answ
 
     git(source, "commit", "--allow-empty", "-q", "-m", "Tag the split release")
     git(source, "tag", SPLIT_TAG)
-    run_update(dst_path=project, defaults=True, overwrite=True, unsafe=True)
+    run_update(answers_file=".config/.copier.yml", dst_path=project, defaults=True, overwrite=True, unsafe=True)
 
     saved = saved_answers(project)
     assert saved["_commit"] == SPLIT_TAG
@@ -116,7 +116,7 @@ def test_typescript_sample_answer_survives_update(
     commit_all(source, "Revise the starter source")
     next_tag = "v0.0.2"
     git(source, "tag", next_tag)
-    run_update(dst_path=project, defaults=True, overwrite=True, vcs_ref=next_tag)
+    run_update(answers_file=".config/.copier.yml", dst_path=project, defaults=True, overwrite=True, vcs_ref=next_tag)
 
     saved = saved_answers(project)
     assert saved["_commit"] == next_tag

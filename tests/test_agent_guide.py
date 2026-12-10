@@ -62,7 +62,7 @@ def test_guide_matches_the_render(copie, scratch_template, answers, platforms, l
             assert words[0] in main, command
 
     for token in re.findall(r"`([^`\s]+)`", guide + contributing):
-        if FILE_TOKEN.match(token) and token != ".copier-answers.yml":
+        if FILE_TOKEN.match(token) and token != ".config/.copier.yml":
             assert (project / token).exists(), token
 
 

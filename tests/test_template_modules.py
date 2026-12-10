@@ -73,7 +73,7 @@ def test_modules_render_together(tmp_path, scratch_template, answers, enabled):
         renovate = (tmp_path / ".github/renovate.json").read_text(encoding="utf-8")
         assert '"matchDepTypes": ["devDependencies"]' in renovate
     assert not (tmp_path / "parts").exists()
-    saved = safe_load((tmp_path / ".copier-answers.yml").read_text(encoding="utf-8"))
+    saved = safe_load((tmp_path / ".config" / ".copier.yml").read_text(encoding="utf-8"))
     assert "feature_modules" not in saved
     assert "feature_files" not in saved
 
@@ -109,13 +109,14 @@ def test_platform_fragment_update_preserves_downstream_flake(
     git(source, "tag", NEXT_TAG)
 
     run_update(
+        answers_file=".config/.copier.yml",
         dst_path=project,
         defaults=True,
         overwrite=True,
     )
 
     assert flake.read_text() == downstream.replace(old_system, "")
-    saved = safe_load((project / ".copier-answers.yml").read_text())
+    saved = safe_load((project / ".config" / ".copier.yml").read_text())
     assert saved["_src_path"] == str(source)
     assert saved["_commit"] == NEXT_TAG
     assert saved["platforms"] == ["linux", "macos"]
@@ -153,13 +154,14 @@ def test_update_from_task_enabled_revision(tmp_path, scratch_template, answers):
     git(source, "tag", latest_tag)
 
     with pytest.raises(UnsafeTemplateError):
-        run_update(dst_path=project, defaults=True, overwrite=True, vcs_ref=latest_tag)
+        run_update(answers_file=".config/.copier.yml", dst_path=project, defaults=True, overwrite=True, vcs_ref=latest_tag)
     run_update(
+        answers_file=".config/.copier.yml",
         dst_path=project, defaults=True, overwrite=True, unsafe=True, skip_tasks=True,
         vcs_ref=latest_tag,
     )
 
-    assert safe_load((project / ".copier-answers.yml").read_text())["_commit"] == latest_tag
+    assert safe_load((project / ".config" / ".copier.yml").read_text())["_commit"] == latest_tag
     assert "Downstream content." in readme.read_text()
     assert (beads / "issues.jsonl").read_text() == "Existing issue data\n"
     for license_file in licenses.iterdir():
