@@ -97,7 +97,7 @@ Add each tool to `nix/packages.nix`{{ modules.fragments('contributing-pin-instru
 
 ### Update from the template
 
-Run `copier update` to pull template changes. Review the diff and resolve conflicts with your project's edits to files from the template.
+Run `just update` to pull template changes. It runs `copier update --answers-file .config/.copier.yml`; Copier reads the answers file name from the command line during an update. Review the diff and resolve conflicts with your project's edits to files from the template.
 If your previous template revision still declares setup tasks, review it first and pass `--trust` together with `--skip-tasks` for the one-time upgrade to a task-free revision.
 If devenv installed your old hook, remove its generated pre-commit hook before running `just hooks` again.{{ modules.fragments('contributing-management.md.jinja') }}
 

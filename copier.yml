@@ -1,6 +1,6 @@
 _min_copier_version: "9.5.0"
 _subdirectory: template
-_answers_file: .copier-answers.yml
+_answers_file: .config/.copier.yml
 
 # Each entry renders to one gitignore-style pattern for the generated project.
 _exclude:

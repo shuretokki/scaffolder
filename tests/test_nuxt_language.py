@@ -3,7 +3,7 @@
 from conftest import TAG, commit_all, git, update_project
 
 NUXT_FILES = {
-    ".copier-answers.yml",
+    ".config/.copier.yml",
     ".gitattributes",
     ".gitignore",
     ".github/workflows/checks.yml",
@@ -46,7 +46,7 @@ def test_render_with_nuxt(copie, scratch_template, answers):
 def test_render_without_nuxt(copie, scratch_template, answers):
     """A project without nuxt carries no trace of it."""
     project = render(copie, scratch_template, answers, [])
-    for name in NUXT_FILES - {".copier-answers.yml"}:
+    for name in NUXT_FILES - {".config/.copier.yml"}:
         text = (project / name).read_text()
         assert "pkgs.bun" not in text, name
         assert "pkgs.nodejs" not in text, name

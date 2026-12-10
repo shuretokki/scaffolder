@@ -94,8 +94,10 @@ Then set up the rendered project:
 Start with a clean Git checkout of the rendered project:
 
 ```sh
-copier update
+copier update --answers-file .config/.copier.yml
 ```
+
+Copier reads the answers file name from the command line during an update. Rendered projects wrap the flag in `just update`. A project rendered before 0.1.15 keeps its answers in `.copier-answers.yml`. Its first update runs without the flag, reads that file, and writes `.config/.copier.yml` in its place. Later updates use the flag.
 
 If your saved template revision still declares setup tasks, review that revision
 first. Copier requires `--trust` for that one update even when `--skip-tasks`

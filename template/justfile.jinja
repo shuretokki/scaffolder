@@ -81,6 +81,11 @@ reuse:
 pin:
     {{ require("pinact") }} run
 
+# Pull template changes into this project. Extra flags go to copier, such as --trust.
+[group("fixes")]
+update *flags:
+    {{ require("copier") }} update --answers-file .config/.copier.yml {{ flags }}
+
 {% endraw %}{% set clean_dirs = ['.direnv'] + (modules.fragments('clean-dirs.yml.jinja') | from_yaml or []) %}# Delete caches and build folders.
 [confirm("Delete {{ clean_dirs | join(' ') }}?")]
 [group("fixes")]
