@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.15 (2026-12-10)
+
+### Features
+
+- move the answers file under .config (#197)
+
 ## 0.1.14 (2026-12-10)
 
 ### Features
