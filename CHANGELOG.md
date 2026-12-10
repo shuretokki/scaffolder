@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.14 (2026-12-10)
+
+### Features
+
+- make browser and mutation testing and the starter sample optional (#195)
+
 ## 0.1.13 (2026-12-09)
 
 ### Features
