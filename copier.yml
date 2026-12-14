@@ -121,7 +121,11 @@ feature_modules:
           {% for platform in platforms | unique | sort %}"platforms/{{ platform }}",{% endfor %}
           {% if management_tools %}"integrations/management",{% endif %}
           {% if agent_setup %}"integrations/agents",{% endif %}
-          {% for language in languages | unique | sort(reverse=true) %}"languages/{{ language }}",{% endfor %}
+          {% for language in languages | unique | sort(reverse=true) %}
+          {% set js_toolchain = language == 'typescript' or (language == 'nuxt' and 'typescript' not in languages) %}
+          {% if js_toolchain %}"languages/js-toolchain",{% endif %}
+          "languages/{{ language }}",
+          {% endfor %}
           {% if 'typescript' in languages and not skip_typescript_sample %}"languages/typescript-sample",{% endif %}
           {% if docker_development %}"integrations/docker",{% endif %}
           {% if renovate %}"integrations/renovate",{% endif %}

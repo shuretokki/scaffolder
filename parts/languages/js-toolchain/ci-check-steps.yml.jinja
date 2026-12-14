@@ -1,0 +1,13 @@
+
+      - name: Install Bun dependencies
+{% if 'nuxt' in languages %}{% raw %}        if: ${{ hashFiles('package.json') != '' }}
+{% endraw %}{% endif %}        run: nix develop --command bun install --frozen-lockfile
+      - name: Run the shared checks
+{% if 'nuxt' in languages %}{% raw %}        if: ${{ hashFiles('package.json') != '' }}
+{% endraw %}{% endif %}        timeout-minutes: 15
+        run: >-
+          nix develop --command just
+          --shell timeout
+          --shell-arg=--verbose --shell-arg=--kill-after=5s --shell-arg=300s
+          --shell-arg=bash --shell-arg=-euo --shell-arg=pipefail --shell-arg=-c
+          check </dev/null{{ '' -}}

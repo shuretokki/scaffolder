@@ -29,11 +29,11 @@ Projects rendered with `nuxt` SHALL ignore Nuxt output and mark the bun lock fil
 
 ### Web check job waits for the app
 
-Job `nuxt` SHALL run its steps only when `package.json` exists.
+Job `nuxt` SHALL install dependencies and run checks only when `package.json` exists.
 
-### Adding web through an update changes only language files
+### Updates can enable Nuxt
 
-Updates that add `nuxt` SHALL touch no file outside the language files.
+Updates that add `nuxt` SHALL add Nuxt configuration and update shared toolchain files.
 
 ## Acceptance Criteria
 
@@ -61,12 +61,12 @@ Updates that add `nuxt` SHALL touch no file outside the language files.
 ### Nuxt app present
 
 - **WHEN** `package.json` exists.
-- **THEN** the job installs with a frozen lock file and runs `lint` and `typecheck` when the scripts exist.
+- **THEN** CI installs dependencies with a frozen lock file and runs `just check`.
 
 ### Update adds web
 
 - **WHEN** `copier update` adds `nuxt` to a rendered project.
-- **THEN** only the answers file, `.gitignore`, `.gitattributes`, module-specific tools, and the Nuxt workflow and licence metadata change.
+- **THEN** Copier adds [Nuxt lint configuration](../nuxt-toolchain/README.md) and updates language metadata, shared checks and CI.
 
 ## Open Questions
 

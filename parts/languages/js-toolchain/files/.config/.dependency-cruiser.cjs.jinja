@@ -19,8 +19,8 @@ module.exports = {
     {
       name: "no-source-to-test",
       severity: "error",
-      from: { path: "^src/" },
-      to: { path: "^test/" },
+      from: { path: "{{ '^(?:src|app|server|shared)/' if 'nuxt' in languages else '^src/' }}" },
+      to: { path: "{{ '^tests?/' if 'nuxt' in languages else '^test/' }}" },
     },
     {
       name: "no-unexported-package-subpaths",
@@ -31,8 +31,13 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "(?:^|/)node_modules/" },
-    tsConfig: { fileName: "tsconfig.json" },
-    tsPreCompilationDeps: true,
+{% if 'nuxt' in languages %}    tsConfig: {
+      fileName: require("node:fs").existsSync(".nuxt/tsconfig.json")
+        ? ".nuxt/tsconfig.json"
+        : "tsconfig.json",
+    },
+{% else %}    tsConfig: { fileName: "tsconfig.json" },
+{% endif %}    tsPreCompilationDeps: true,
     enhancedResolveOptions: {
       exportsFields: ["exports"],
       conditionNames: ["bun", "browser", "import", "require", "default"],

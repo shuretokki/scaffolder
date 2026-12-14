@@ -20,6 +20,7 @@ Feature specifications for this project.
 | [Template update tests](template-update-tests/README.md) | Stable | Update tests verify that Copier changes the files for each selected feature and preserves project data. |
 | [Web language](web-language/README.md) | Stable | Nuxt projects start with Bun, Git ignore rules, and a check job. |
 | [Image packages](image-packages/README.md) | Implementing | Build and load different image packages from the same flake. |
+| [Nuxt lint toolchain](nuxt-toolchain/README.md) | Implementing | Nuxt and TypeScript share lint and analysis tools. Nuxt adds ESLint for Vue and Tailwind CSS. |
 | [Staged hooks](staged-hooks/README.md) | Implementing | Scaffolder contributors can install a pre-commit hook that checks staged changes through prek. |
 
 ## Open Questions
