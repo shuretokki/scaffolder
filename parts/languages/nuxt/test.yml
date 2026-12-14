@@ -3,3 +3,5 @@ answers:
 contains:
   .gitignore: "Web: Nuxt, bun, node"
   .github/workflows/checks.yml: Check the Nuxt app
+  eslint.config.mjs: oxlint.buildFromConfigFile(oxlintConfig)
+  justfile: bunx --no-install eslint . --max-warnings 0

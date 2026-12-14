@@ -1,0 +1,28 @@
+{% set pins %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
+{
+  "$schema": "https://unpkg.com/knip@{{ (pins | from_yaml).devDependencies.knip }}/schema.json",
+  "entry": [
+{% if 'nuxt' in languages %}    "tests/**/*.{test,spec}.{ts,tsx,mts,cts}",
+{% endif %}{% if 'typescript' in languages %}    "{src/index,test/**/*.{test,spec}}.{ts,tsx,mts,cts}",
+{% endif %}    ".config/oxlint.config.ts",
+    ".config/oxlint-plugin.mjs"
+  ],
+{% if 'nuxt' in languages and 'typescript' in languages %}  "project": [
+    "{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}",
+    "{src,test}/**/*.{ts,tsx,mts,cts}",
+    ".config/oxlint*"
+  ],
+{% else %}  "project": ["{{ '{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}' if 'nuxt' in languages else '{src,test}/**/*.{ts,tsx,mts,cts}' }}", ".config/oxlint*"],
+{% endif %}  "commitlint": { "config": [".config/commitlint.config.ts"] },
+{% if integration_e2e %}  "playwright": { "config": [".config/playwright.config.ts"] },
+{% endif %}  "ignoreDependencies": [
+    "@ast-grep/cli",
+    "@commitlint/cli",
+{% if integration_mutation %}    "@stryker-mutator/core",
+{% endif %}    "dependency-cruiser",
+{% if 'nuxt' in languages %}    "eslint",
+    "tsrs",
+    "vue-tsc",
+{% endif %}    "oxfmt"
+  ]
+}

@@ -182,6 +182,7 @@ def test_recipe_parity(render, just, docker_development):
 
 @pytest.mark.parametrize("options", [
     {"languages": ["typescript"]},
+    {"languages": ["nuxt"]},
     {
         "platforms": ["linux", "macos", "windows"],
         "languages": ["typescript", "python", "nuxt"],
@@ -191,7 +192,7 @@ def test_recipe_parity(render, just, docker_development):
         "release": True,
         "github_repo": "example/demo-project",
     },
-], ids=["typescript-docker", "all-options"])
+], ids=["typescript-docker", "nuxt-docker", "all-options"])
 def test_composed_recipes_format(render, just, options):
     project = render(docker_development=True, **options)
     just(project, "fmt-check")
@@ -380,6 +381,25 @@ def test_typescript_recipes_wait_for_source_and_tests(render, just):
     assert "bun test" in result.stderr + result.stdout
     result = just(project, "--dry-run", "depcruise")
     assert "/.config/.dependency-cruiser-reporter.mjs' src test" in result.stderr + result.stdout
+
+
+def test_nuxt_recipes_use_app_paths(render, just):
+    project = render(languages=["nuxt"])
+    result = just(project, "--dry-run", "lint-ts")
+    assert "Add package.json" in result.stderr + result.stdout
+
+    (project / "package.json").write_text("{}")
+    (project / "nuxt.config.ts").touch()
+    for name in ("app", "server", "tests"):
+        (project / name).mkdir()
+
+    result = just(project, "--dry-run", "lint-ts")
+    commands = result.stderr + result.stdout
+    assert "oxfmt --check app server tests" in commands
+    assert commands.index("nuxt prepare") < commands.index("oxlint --config")
+    assert commands.index("oxlint --config") < commands.index("eslint . --max-warnings 0")
+    result = just(project, "--dry-run", "depcruise")
+    assert "/.config/.dependency-cruiser-reporter.mjs' app server tests" in result.stderr + result.stdout
 
 
 @pytest.mark.parametrize("optional", [False, True])

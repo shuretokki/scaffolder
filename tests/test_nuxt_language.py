@@ -1,6 +1,10 @@
-"""The nuxt language adds its parts when chosen and nothing when it is absent."""
+"""Render Nuxt alone, alongside TypeScript and through updates."""
 
-from conftest import TAG, commit_all, git, update_project
+from json import loads
+
+import pytest
+from conftest import ROOT, TAG, commit_all, git, update_project
+from yaml import safe_load
 
 NUXT_FILES = {
     ".config/.copier.yml",
@@ -14,6 +18,9 @@ NUXT_FILES = {
     "justfile",
     ".github/CONTRIBUTING.md",
 }
+JS_FILES = safe_load((ROOT / "parts/languages/js-toolchain/files.yml").read_text())
+NUXT_CONFIGS = safe_load((ROOT / "parts/languages/nuxt/files.yml").read_text())
+CHECKS = ("typecheck", "lint-ts", "test", "knip", "depcruise", "ast-grep", "semgrep")
 
 
 def render(copie, scratch_template, answers, languages):
@@ -43,9 +50,48 @@ def test_render_with_nuxt(copie, scratch_template, answers):
     assert "package.json" in workflow
 
 
+@pytest.mark.parametrize("languages", [["nuxt"], ["typescript", "nuxt"], ["typescript"]])
+def test_javascript_toolchain_composition(copie, scratch_template, answers, languages):
+    project = render(copie, scratch_template, answers, languages)
+    for path in JS_FILES:
+        assert (project / path).is_file(), path
+    nuxt = "nuxt" in languages
+    for path in NUXT_CONFIGS:
+        assert (project / path).is_file() is nuxt, path
+    assert (project / "package.json").is_file() is ("typescript" in languages)
+
+    justfile = (project / "justfile").read_text()
+    check = next(line for line in justfile.splitlines() if line.startswith("check:"))
+    for recipe in CHECKS:
+        assert check.split().count(recipe) == 1
+        assert justfile.count(f"\n{recipe}:") == 1
+    assert justfile.count('\nformat mode="--write":') == 1
+    assert justfile.count("\ncoverage:") == 1
+    assert ("eslint . --max-warnings 0" in justfile) is nuxt
+
+    prek = safe_load((project / ".config/prek.yaml").read_text())
+    hooks = [hook["id"] for repo in prek["repos"] for hook in repo["hooks"]]
+    for hook in ("lint-ts", "typecheck", "commitlint", "check"):
+        assert hooks.count(hook) == 1
+    attributes = (project / ".gitattributes").read_text()
+    assert attributes.splitlines().count("bun.lock linguist-generated=true") == 1
+    if nuxt:
+        eslint = (project / "eslint.config.mjs").read_text()
+        assert "strictTypeChecked" in eslint
+        assert "stylisticTypeChecked" in eslint
+        assert "./.config/oxlint.config.ts" in eslint
+        assert eslint.index("...typedPresets") < eslint.index("oxlint.buildFromConfigFile")
+        pins = loads((project / ".config/nuxt/package.json").read_text())["devDependencies"]
+        for part in ("js-toolchain", "nuxt"):
+            source = ROOT / f"parts/languages/{part}/package.json"
+            assert loads(source.read_text())["devDependencies"].items() <= pins.items()
+
+
 def test_render_without_nuxt(copie, scratch_template, answers):
     """A project without nuxt carries no trace of it."""
     project = render(copie, scratch_template, answers, [])
+    for name in JS_FILES.keys() | NUXT_CONFIGS.keys():
+        assert not (project / name).exists(), name
     for name in NUXT_FILES - {".config/.copier.yml"}:
         text = (project / name).read_text()
         assert "pkgs.bun" not in text, name
@@ -68,4 +114,9 @@ def test_add_nuxt(copie, scratch_template, answers):
 
     git(project, "add", "-A")
     changed = set(git(project, "diff", "--cached", "--name-only").split())
-    assert changed <= NUXT_FILES, changed
+    assert JS_FILES.keys() | NUXT_CONFIGS.keys() <= changed
+    assert changed <= NUXT_FILES | JS_FILES.keys() | NUXT_CONFIGS.keys() | {
+        ".config/prek.yaml",
+        ".github/renovate.json",
+        "REUSE.toml",
+    }, changed

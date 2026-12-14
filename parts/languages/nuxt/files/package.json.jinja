@@ -1,0 +1,9 @@
+{% set shared %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
+{% set nuxt %}{% include 'parts/languages/nuxt/package.json' %}{% endset -%}
+{% set tools = dict((shared | from_yaml).devDependencies, **(nuxt | from_yaml).devDependencies) -%}
+{
+  "private": true,
+  "devDependencies": {
+{% for name, version in tools | dictsort %}    "{{ name }}": "{{ version }}"{{ ',' if not loop.last else '' }}
+{% endfor %}  }
+}

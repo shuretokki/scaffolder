@@ -1,0 +1,17 @@
+.semgrepignore: files/.semgrepignore
+.config/.dependency-cruiser.cjs: files/.config/.dependency-cruiser.cjs.jinja
+.config/.dependency-cruiser-reporter.mjs: files/.config/.dependency-cruiser-reporter.mjs
+.config/.semgrep.yml: files/.config/.semgrep.yml
+.config/commitlint.config.ts: files/.config/commitlint.config.ts
+.config/knip.json: files/.config/knip.json.jinja
+.config/oxlint.config.ts: files/.config/oxlint.config.ts.jinja
+.config/oxlint-plugin.mjs: files/.config/oxlint-plugin.mjs
+.config/rules/boundary-only-api.yml: files/.config/rules/boundary-only-api.yml
+.config/rules/export-result-async.yml: files/.config/rules/export-result-async.yml
+.config/rules/no-as-assertion.yml: files/.config/rules/no-as-assertion.yml
+.config/rules/no-suppression-directive.yml: files/.config/rules/no-suppression-directive.yml
+.config/rule-tests/boundary-only-api-test.yml: files/.config/rule-tests/boundary-only-api-test.yml
+.config/rule-tests/export-result-async-test.yml: files/.config/rule-tests/export-result-async-test.yml
+.config/rule-tests/no-as-assertion-test.yml: files/.config/rule-tests/no-as-assertion-test.yml
+.config/rule-tests/no-suppression-directive-test.yml: files/.config/rule-tests/no-suppression-directive-test.yml
+.config/sgconfig.yml: files/.config/sgconfig.yml
