@@ -1,0 +1,52 @@
+{% raw %}
+# Check CSS and HTML rules and formatting.
+[group("checks")]
+[positional-arguments]
+[script("uv", "run", "--no-project", "--script")]
+lint-styles *paths:
+    import shutil
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    def main():
+        require_node()
+        paths = sys.argv[1:]
+        if not paths:
+            paths = subprocess.check_output([
+                "git", "ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                "--", "*.css", "*.vue", "*.html",
+            ]).decode("utf-8").split("\0")
+        files = {Path(path) for path in paths if path and Path(path).is_file()}
+        if files:
+            run_checks([path.as_posix() if path.is_absolute() else f"./{path.as_posix()}" for path in sorted(files)])
+
+    def require_node():
+        node = shutil.which("node")
+        if node:
+            result = subprocess.run([node, "-p", "process.versions.node"], capture_output=True, text=True)
+            version = result.stdout.strip().split(".")
+            if result.returncode == 0 and len(version) == 3 and all(part.isdecimal() for part in version):
+                major, minor, patch = map(int, version)
+                if (major == 22 and (minor, patch) >= (22, 2)) or (major == 24 and minor >= 15) or major >= 26:
+                    return
+        raise SystemExit("Install Node.js 22.22.2+ on Node 22, 24.15.0+ on Node 24, or Node 26+ to run style checks.")
+
+    def run_checks(files):
+        bun = shutil.which("bun")
+        if not bun or not Path("node_modules/stylelint/package.json").is_file():
+            raise SystemExit("Install Bun and run `bun install` to set up style checks.")
+
+        commands = (
+            (["stylelint"], files),
+            (["html-validate", "--config", "htmlvalidate.config.mjs"], [path for path in files if path.endswith(".html")]),
+            (["oxfmt", "--check"], files),
+        )
+        for command, inputs in commands:
+            for start in range(0, len(inputs), 50):
+                result = subprocess.run([bun, "x", "--no-install", *command, "--", *inputs[start:start + 50]])
+                if result.returncode:
+                    raise SystemExit(result.returncode)
+
+    main()
+{%- endraw -%}

@@ -5,7 +5,9 @@
 {% if 'nuxt' in languages %}    "tests/**/*.{test,spec}.{ts,tsx,mts,cts}",
 {% endif %}{% if 'typescript' in languages %}    "{src/index,test/**/*.{test,spec}}.{ts,tsx,mts,cts}",
 {% endif %}    ".config/oxlint.config.ts",
-    ".config/oxlint-plugin.mjs"
+    ".config/oxlint-plugin.mjs"{% if integration_strict_styles %},
+    "htmlvalidate.config.mjs",
+    "stylelint.config.mjs"{% endif %}
   ],
 {% if 'nuxt' in languages and 'typescript' in languages %}  "project": [
     "{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}",

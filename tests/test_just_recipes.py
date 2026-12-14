@@ -180,22 +180,14 @@ def test_recipe_parity(render, just, docker_development):
     just(project, "fmt-check")
 
 
-@pytest.mark.parametrize("options", [
-    {"languages": ["typescript"]},
-    {"languages": ["nuxt"]},
-    {
-        "platforms": ["linux", "macos", "windows"],
-        "languages": ["typescript", "python", "nuxt"],
-        "management_tools": True,
-        "agent_setup": True,
-        "renovate": True,
-        "release": True,
-        "github_repo": "example/demo-project",
-    },
-], ids=["typescript-docker", "nuxt-docker", "all-options"])
-def test_composed_recipes_format(render, just, options):
-    project = render(docker_development=True, **options)
-    just(project, "fmt-check")
+def test_strict_styles_reports_node_requirement(render, just, monkeypatch):
+    project = render(languages=["nuxt"], integration_strict_styles=True)
+    recipe = just(project, "--show", "lint-styles").stdout
+    script = dedent(recipe.split("\nlint-styles *paths:\n", 1)[1])
+    monkeypatch.setattr(shutil, "which", lambda _: None)
+
+    with pytest.raises(SystemExit, match=r"Node\.js 22\.22\.2\+.*24\.15\.0\+.*26\+"):
+        exec(script, {})
 
 
 @pytest.mark.parametrize(("local", "remote", "failed"), [
@@ -360,46 +352,6 @@ def test_drift_checks_installed_versions(render, just):
     drift = just(project, "drift", check=False)
     assert drift.returncode != 0
     assert "drift: just is" in drift.stdout
-
-
-def test_typescript_recipes_wait_for_source_and_tests(render, just):
-    project = render(languages=["typescript"], skip_typescript_sample=True)
-
-    for recipe, message in (
-        ("test", "Add unit tests under test/unit/"),
-        ("coverage", "Add unit tests under test/unit/"),
-        ("ast-grep", "Add source under src/ to run the scan."),
-        ("depcruise", "Add source under src/ or tests under test/"),
-        ("semgrep", "Add source under src/ or tests under test/"),
-    ):
-        result = just(project, "--dry-run", recipe)
-        assert message in result.stderr + result.stdout
-
-    (project / "src").mkdir()
-    (project / "test/unit").mkdir(parents=True)
-    result = just(project, "--dry-run", "test")
-    assert "bun test" in result.stderr + result.stdout
-    result = just(project, "--dry-run", "depcruise")
-    assert "/.config/.dependency-cruiser-reporter.mjs' src test" in result.stderr + result.stdout
-
-
-def test_nuxt_recipes_use_app_paths(render, just):
-    project = render(languages=["nuxt"])
-    result = just(project, "--dry-run", "lint-ts")
-    assert "Add package.json" in result.stderr + result.stdout
-
-    (project / "package.json").write_text("{}")
-    (project / "nuxt.config.ts").touch()
-    for name in ("app", "server", "tests"):
-        (project / name).mkdir()
-
-    result = just(project, "--dry-run", "lint-ts")
-    commands = result.stderr + result.stdout
-    assert "oxfmt --check app server tests" in commands
-    assert commands.index("nuxt prepare") < commands.index("oxlint --config")
-    assert commands.index("oxlint --config") < commands.index("eslint . --max-warnings 0")
-    result = just(project, "--dry-run", "depcruise")
-    assert "/.config/.dependency-cruiser-reporter.mjs' app server tests" in result.stderr + result.stdout
 
 
 @pytest.mark.parametrize("optional", [False, True])

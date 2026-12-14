@@ -1,0 +1,225 @@
+import json
+import os
+import subprocess
+import tomllib
+
+import pytest
+from conftest import TAG, git
+from copier import run_copy
+from test_just_recipes import just
+from yaml import safe_load
+
+
+PINS = {
+    "html-validate": "11.28.0",
+    "postcss-html": "2.0.1",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
+}
+STYLE_CONFIGS = {"htmlvalidate.config.mjs", "stylelint.config.mjs"}
+
+
+def tool_manifests(languages):
+    return [path for language, path in (
+        ("typescript", "package.json"), ("nuxt", ".config/nuxt/package.json")
+    ) if language in languages]
+
+
+def render(project, scratch_template, answers, languages, enabled=None):
+    data = {**answers, "languages": languages}
+    if enabled is not None:
+        data["integration_strict_styles"] = enabled
+    run_copy(str(scratch_template), project, data=data, defaults=True, vcs_ref=TAG)
+
+
+@pytest.mark.parametrize(("languages", "css_dir"), [
+    (["typescript"], "src/styles"),
+    (["nuxt"], "app/assets/css"),
+    (["typescript", "nuxt"], "app/assets/css"),
+])
+def test_enabled_styles(tmp_path, scratch_template, answers, languages, css_dir):
+    data = {**answers, "platforms": ["linux", "windows"], "renovate": True}
+    render(tmp_path, scratch_template, data, languages, enabled=True)
+
+    for manifest in tool_manifests(languages):
+        package = json.loads((tmp_path / manifest).read_text(encoding="utf-8"))
+        tools = package["devDependencies"]
+        assert {name: tools[name] for name in PINS} == PINS
+        assert tools["oxfmt"] == "0.81.0"
+    assert (tmp_path / "package.json").exists() == ("typescript" in languages)
+    renovate = json.loads((tmp_path / ".github/renovate.json").read_text(encoding="utf-8"))
+    assert "config:recommended" in renovate["extends"]
+    config = (tmp_path / "stylelint.config.mjs").read_text(encoding="utf-8")
+    assert f"./{css_dir}/theme.css" in config
+    assert f"./{css_dir}/density.css" in config
+    knip = json.loads((tmp_path / ".config/knip.json").read_text(encoding="utf-8"))
+    assert STYLE_CONFIGS.issubset(knip["entry"])
+
+    justfile = (tmp_path / "justfile").read_text(encoding="utf-8")
+    check = next(line for line in justfile.splitlines() if line.startswith("check:"))
+    assert "lint-styles" in check.split()
+    hooks = safe_load((tmp_path / ".config/prek.yaml").read_text(encoding="utf-8"))
+    hook = next(hook for hook in hooks["repos"][0]["hooks"] if hook["id"] == "lint-styles")
+    assert hook["entry"] == "just lint-styles --"
+    assert hook["files"] == r"\.(css|vue|html)$"
+    assert hook["stages"] == ["pre-commit"]
+
+    jobs = safe_load((tmp_path / ".github/workflows/checks.yml").read_text(encoding="utf-8"))["jobs"]
+    ci_job = "nuxt" if "nuxt" in languages else "typescript"
+    steps = jobs[ci_job]["steps"]
+    assert ("typescript" in jobs) == (ci_job == "typescript")
+    commands = "\n".join(step["run"] for step in steps if "run" in step)
+    assert commands.index("bun install --frozen-lockfile") < commands.index("nix develop --command just")
+    assert "check </dev/null" in commands
+    windows = [step["run"] for step in jobs["windows"]["steps"] if "run" in step]
+    installs = [index for index, command in enumerate(windows) if "bun install --frozen-lockfile" in command]
+    assert len(installs) == 1
+    assert installs[0] < windows.index("just check")
+    pins = tomllib.loads((tmp_path / ".config/mise.toml").read_text(encoding="utf-8"))["tools"]
+    assert pins["node"] == "24.16.0"
+    assert pins["bun"] == "1.3.13"
+
+
+@pytest.mark.parametrize(("languages", "enabled"), [
+    (["typescript"], None),
+    (["nuxt"], None),
+    (["python"], True),
+])
+def test_inactive_styles(tmp_path, scratch_template, answers, languages, enabled):
+    render(tmp_path, scratch_template, answers, languages, enabled)
+
+    assert all(not (tmp_path / path).exists() for path in STYLE_CONFIGS)
+    assert "lint-styles" not in (tmp_path / "justfile").read_text(encoding="utf-8")
+    assert "lint-styles" not in (tmp_path / ".config/prek.yaml").read_text(encoding="utf-8")
+    saved = safe_load((tmp_path / ".config/.copier.yml").read_text(encoding="utf-8"))
+    if enabled is None:
+        assert saved["integration_strict_styles"] is False
+        knip = json.loads((tmp_path / ".config/knip.json").read_text(encoding="utf-8"))
+        assert STYLE_CONFIGS.isdisjoint(knip["entry"])
+    for manifest in tool_manifests(languages):
+        package = tmp_path / manifest
+        assert PINS.keys().isdisjoint(json.loads(package.read_text(encoding="utf-8"))["devDependencies"])
+    assert (tmp_path / "package.json").exists() == ("typescript" in languages)
+    assert (tmp_path / ".config/nuxt/package.json").exists() == ("nuxt" in languages)
+
+
+@pytest.mark.parametrize("options", [
+    {"languages": ["typescript"]},
+    {"languages": ["nuxt"]},
+    {
+        "platforms": ["linux", "macos", "windows"],
+        "languages": ["typescript", "python", "nuxt"],
+        "management_tools": True,
+        "agent_setup": True,
+        "renovate": True,
+        "release": True,
+        "integration_strict_styles": True,
+        "github_repo": "example/demo-project",
+    },
+], ids=["typescript-docker", "nuxt-docker", "all-options"])
+def test_composed_recipes_format(tmp_path, scratch_template, answers, just, options):
+    data = {**answers, **options, "docker_development": True}
+    render(tmp_path, scratch_template, data, options["languages"])
+    just(tmp_path, "fmt-check")
+
+
+def test_typescript_recipes_wait_for_source_and_tests(tmp_path, scratch_template, answers, just):
+    render(tmp_path, scratch_template, {**answers, "skip_typescript_sample": True}, ["typescript"])
+
+    for recipe, message in (
+        ("test", "Add unit tests under test/unit/"),
+        ("coverage", "Add unit tests under test/unit/"),
+        ("ast-grep", "Add source under src/ to run the scan."),
+        ("depcruise", "Add source under src/ or tests under test/"),
+        ("semgrep", "Add source under src/ or tests under test/"),
+    ):
+        result = just(tmp_path, "--dry-run", recipe)
+        assert message in result.stderr + result.stdout
+
+    (tmp_path / "src").mkdir()
+    (tmp_path / "test/unit").mkdir(parents=True)
+    result = just(tmp_path, "--dry-run", "test")
+    assert "bun test" in result.stderr + result.stdout
+    result = just(tmp_path, "--dry-run", "depcruise")
+    assert "/.config/.dependency-cruiser-reporter.mjs' src test" in result.stderr + result.stdout
+
+
+def test_nuxt_recipes_use_app_paths(tmp_path, scratch_template, answers, just):
+    render(tmp_path, scratch_template, answers, ["nuxt"])
+    result = just(tmp_path, "--dry-run", "lint-ts")
+    assert "Add package.json" in result.stderr + result.stdout
+
+    (tmp_path / "package.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "nuxt.config.ts").touch()
+    for name in ("app", "server", "tests"):
+        (tmp_path / name).mkdir()
+
+    result = just(tmp_path, "--dry-run", "lint-ts")
+    commands = result.stderr + result.stdout
+    assert "oxfmt --check app server tests" in commands
+    assert commands.index("nuxt prepare") < commands.index("oxlint --config")
+    assert commands.index("oxlint --config") < commands.index("eslint . --max-warnings 0")
+    result = just(tmp_path, "--dry-run", "depcruise")
+    assert "/.config/.dependency-cruiser-reporter.mjs' app server tests" in result.stderr + result.stdout
+
+
+@pytest.mark.skipif(
+    os.environ.get("STRICT_STYLES_RUNTIME") != "1",
+    reason="Requires Bun, Node.js, Just, uv, and npm registry access",
+)
+def test_style_recipe(tmp_path, scratch_template, answers):
+    render(tmp_path, scratch_template, answers, ["typescript"], enabled=True)
+    git(tmp_path, "init", "-q", "-b", "main")
+
+    def run(*command):
+        return subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
+
+    listed = run("just", "--list")
+    assert listed.returncode == 0, listed.stderr
+    assert "Check CSS and HTML rules and formatting." in listed.stdout
+    installed = run("bun", "install")
+    assert installed.returncode == 0, installed.stderr
+
+    (tmp_path / "src/styles").mkdir()
+    density = "src/styles/density.css"
+    component = "src/card styles.vue"
+    page = "index.html"
+    (tmp_path / density).write_text(":root {\n  --space-small: 8px;\n}\n", encoding="utf-8")
+    (tmp_path / component).write_text(
+        '<template><div class="card" /></template>\n<style scoped>\n.card { padding: var(--space-small); }\n</style>\n',
+        encoding="utf-8",
+    )
+    (tmp_path / page).write_text(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Sample</title></head>'
+        '<body><main><h1>Sample</h1><img src="card.png" alt="Card" width="64" height="64" /></main></body></html>\n',
+        encoding="utf-8",
+    )
+    formatted = run("bun", "x", "--no-install", "oxfmt", "--write", density, component, page)
+    assert formatted.returncode == 0, formatted.stdout + formatted.stderr
+    clean = run("just", "lint-styles")
+    assert clean.returncode == 0, clean.stdout + clean.stderr
+
+    path = tmp_path / density
+    path.write_text(path.read_text(encoding="utf-8").replace("8px", "7px"), encoding="utf-8")
+    bad_spacing = run("just", "lint-styles", "--", density)
+    assert bad_spacing.returncode != 0
+    assert "design/spacing-scale" in bad_spacing.stdout + bad_spacing.stderr
+    passed_path = run("just", "lint-styles", "--", component)
+    assert passed_path.returncode == 0, passed_path.stdout + passed_path.stderr
+
+    path = tmp_path / component
+    path.write_text(path.read_text(encoding="utf-8").replace("var(--space-small)", "7px"), encoding="utf-8")
+    bad_component = run("just", "lint-styles", "--", component)
+    assert bad_component.returncode != 0
+    assert "design/spacing-tokens-only" in bad_component.stdout + bad_component.stderr
+
+    (tmp_path / "long.css").write_text("/* sample */\n" * 401, encoding="utf-8")
+    long_stylesheet = run("just", "lint-styles", "--", "long.css")
+    assert long_stylesheet.returncode != 0
+    assert "design/max-file-lines" in long_stylesheet.stdout + long_stylesheet.stderr
+
+    path = tmp_path / page
+    path.write_text(path.read_text(encoding="utf-8").replace(' width="64"', ""), encoding="utf-8")
+    bad_markup = run("just", "lint-styles", "--", page)
+    assert bad_markup.returncode != 0
+    assert "design/img-dimensions" in bad_markup.stdout + bad_markup.stderr

@@ -1,6 +1,9 @@
 {% set shared %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
 {% set nuxt %}{% include 'parts/languages/nuxt/package.json' %}{% endset -%}
 {% set tools = dict((shared | from_yaml).devDependencies, **(nuxt | from_yaml).devDependencies) -%}
+{% if integration_strict_styles -%}
+{% set tools = dict(tools, **(shared | from_yaml).optionalDependencies) -%}
+{% endif -%}
 {
   "private": true,
   "devDependencies": {

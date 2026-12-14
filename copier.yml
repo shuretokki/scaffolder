@@ -113,6 +113,12 @@ integration_mutation:
     when: "{{ 'typescript' in languages }}"
     default: false
 
+integration_strict_styles:
+    type: bool
+    help: Add strict CSS and HTML linting and formatting checks for TypeScript or Nuxt.
+    when: "{{ 'typescript' in languages or 'nuxt' in languages }}"
+    default: false
+
 feature_modules:
     type: yaml
     when: false
@@ -132,7 +138,7 @@ feature_modules:
           {% if release %}"integrations/release",{% endif %}
           {% for answer, enabled in _copier_answers | dictsort
              if answer.startswith('integration_') and enabled is sameas true %}
-          "integrations/{{ answer.split('_', 1)[1] }}",
+          "integrations/{{ answer.split('_', 1)[1] | replace('_', '-') }}",
           {% endfor %}
         ]
 
