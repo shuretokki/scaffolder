@@ -172,7 +172,7 @@ def test_style_recipe(tmp_path, scratch_template, answers):
     git(tmp_path, "init", "-q", "-b", "main")
 
     def run(*command):
-        return subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
+        return subprocess.run(command, cwd=tmp_path, capture_output=True, encoding="utf-8", check=False)
 
     listed = run("just", "--list")
     assert listed.returncode == 0, listed.stderr
