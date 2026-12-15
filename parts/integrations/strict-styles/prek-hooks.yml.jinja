@@ -1,0 +1,8 @@
+
+      - id: lint-styles
+        name: CSS and HTML lint and formatting
+        language: system
+        entry: just lint-styles --
+        files: '\.(css|vue|html)$'
+        stages: [pre-commit]
+        require_serial: true{{ "" -}}
