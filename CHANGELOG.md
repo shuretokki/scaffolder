@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.17 (2026-12-15)
+
+### Features
+
+- add optional strict style checks
+
 ## 0.1.16 (2026-12-14)
 
 ### Features
