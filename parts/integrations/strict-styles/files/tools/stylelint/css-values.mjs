@@ -2,9 +2,9 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 
 const requireFromStylelint = createRequire(import.meta.resolve('stylelint/package.json'))
-const { find, findAll, generate, ident, lexer, parse, tokenize, tokenTypes } = requireFromStylelint('css-tree')
+const { definitionSyntax, find, findAll, generate, ident, lexer, parse, tokenize, tokenTypes } = requireFromStylelint('css-tree')
 
-export { find, findAll, generate, lexer }
+export { definitionSyntax, find, findAll, generate, lexer }
 
 export function keyword(value) {
   return ident.decode(value).toLowerCase()

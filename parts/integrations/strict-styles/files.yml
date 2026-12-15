@@ -1,6 +1,7 @@
 stylelint.config.mjs: files/stylelint.config.mjs.jinja
 htmlvalidate.config.mjs: files/htmlvalidate.config.mjs
 tools/stylelint/css-values.mjs: files/tools/stylelint/css-values.mjs
+tools/stylelint/format-ignore: files/tools/stylelint/format-ignore
 tools/stylelint/index.mjs: files/tools/stylelint/index.mjs
 tools/stylelint/max-file-lines.mjs: files/tools/stylelint/max-file-lines.mjs
 tools/stylelint/spacing-rules.mjs: files/tools/stylelint/spacing-rules.mjs

@@ -57,7 +57,8 @@ def test_enabled_styles(tmp_path, scratch_template, answers, languages, css_dir)
 
     justfile = (tmp_path / "justfile").read_text(encoding="utf-8")
     check = next(line for line in justfile.splitlines() if line.startswith("check:"))
-    assert "lint-styles" in check.split()
+    assert "check-styles" in check.split()
+    assert "alias lint-styles := check-styles" in justfile
     hooks = safe_load((tmp_path / ".config/prek.yaml").read_text(encoding="utf-8"))
     hook = next(hook for hook in hooks["repos"][0]["hooks"] if hook["id"] == "lint-styles")
     assert hook["entry"] == "just lint-styles --"
@@ -89,7 +90,10 @@ def test_inactive_styles(tmp_path, scratch_template, answers, languages, enabled
     render(tmp_path, scratch_template, answers, languages, enabled)
 
     assert all(not (tmp_path / path).exists() for path in STYLE_CONFIGS)
-    assert "lint-styles" not in (tmp_path / "justfile").read_text(encoding="utf-8")
+    assert not (tmp_path / "tools/stylelint").exists()
+    justfile = (tmp_path / "justfile").read_text(encoding="utf-8")
+    assert "lint-styles" not in justfile
+    assert "check-styles" not in justfile
     assert "lint-styles" not in (tmp_path / ".config/prek.yaml").read_text(encoding="utf-8")
     saved = safe_load((tmp_path / ".config/.copier.yml").read_text(encoding="utf-8"))
     if enabled is None:
@@ -184,9 +188,15 @@ def test_style_recipe(tmp_path, scratch_template, answers):
     density = "src/styles/density.css"
     component = "src/card styles.vue"
     page = "index.html"
-    (tmp_path / density).write_text(":root {\n  --space-small: 8px;\n}\n", encoding="utf-8")
+    (tmp_path / density).write_text(
+        ":root { --space-small: 8px; --space-alias: var(--space-small, 4px); }\n",
+        encoding="utf-8",
+    )
     (tmp_path / component).write_text(
-        '<template><div class="card" /></template>\n<style scoped>\n.card { padding: var(--space-small); }\n</style>\n',
+        '<template><div class="card" /></template>\n<style scoped>\n'
+        '.card { --space-card: var(--space-alias);\n\n'
+        ' padding: calc(var(--space-card, var(--space-small, 0)) * 2) 0; margin: auto;'
+        ' grid-area: tan; animation-name: blue; container-name: coral; }\n</style>\n',
         encoding="utf-8",
     )
     (tmp_path / page).write_text(
@@ -194,32 +204,66 @@ def test_style_recipe(tmp_path, scratch_template, answers):
         '<body><main><h1>Sample</h1><img src="card.png" alt="Card" width="64" height="64" /></main></body></html>\n',
         encoding="utf-8",
     )
-    formatted = run("bun", "x", "--no-install", "oxfmt", "--write", density, component, page)
-    assert formatted.returncode == 0, formatted.stdout + formatted.stderr
-    clean = run("just", "lint-styles")
+    ignored = [tmp_path / "src" / name / "example.html" for name in ("vendor", ".nuxt")]
+    html = '<p    style="color: red">Example</p>\n'
+    for path in ignored:
+        path.parent.mkdir()
+        path.write_text(html, encoding="utf-8")
+    res = run("just", "format", "--check")
+    assert res.returncode != 0
+    for name in (page, "card styles.vue", "density.css"):
+        assert name in res.stdout + res.stderr
+    res = run("just", "format")
+    assert res.returncode == 0, res.stdout + res.stderr
+    assert all(path.read_text(encoding="utf-8") == html for path in ignored)
+    res = run("just", "format", "--check")
+    assert res.returncode == 0, res.stdout + res.stderr
+    clean = run("just", "check-styles")
     assert clean.returncode == 0, clean.stdout + clean.stderr
+
+    path = tmp_path / page
+    path.write_text(path.read_text(encoding="utf-8").replace(' width="64"', ""), encoding="utf-8")
+    bad_markup = run("just", "check-styles")
+    assert bad_markup.returncode != 0
+    assert "design/img-dimensions" in bad_markup.stdout + bad_markup.stderr
 
     path = tmp_path / density
     path.write_text(path.read_text(encoding="utf-8").replace("8px", "7px"), encoding="utf-8")
-    bad_spacing = run("just", "lint-styles", "--", density)
+    bad_spacing = run("just", "check-styles", "--", density)
     assert bad_spacing.returncode != 0
     assert "design/spacing-scale" in bad_spacing.stdout + bad_spacing.stderr
     passed_path = run("just", "lint-styles", "--", component)
     assert passed_path.returncode == 0, passed_path.stdout + passed_path.stderr
 
+    path.write_text(":root { --offset: 8px; --space-alias: var(--offset); }\n", encoding="utf-8")
+    res = run("just", "check-styles", "--", density)
+    assert res.returncode != 0
+    assert "design/spacing-scale" in res.stdout + res.stderr
+
     path = tmp_path / component
-    path.write_text(path.read_text(encoding="utf-8").replace("var(--space-small)", "7px"), encoding="utf-8")
+    path.write_text(
+        "<style scoped>\n.card { padding: var(--offset); padding-inline: calc(var(--offset) * 2);"
+        " padding-block: var(--space-small, var(--offset)); margin: 7px; color: tan;"
+        " border: solid blue; background: var(--image) coral; outline: var(--width) solid #123; }\n</style>\n",
+        encoding="utf-8",
+    )
     bad_component = run("just", "lint-styles", "--", component)
     assert bad_component.returncode != 0
-    assert "design/spacing-tokens-only" in bad_component.stdout + bad_component.stderr
+    msg = bad_component.stdout + bad_component.stderr
+    assert msg.count("Use a spacing token, unitless zero") == 4
+    assert msg.count("Use a colour, radius, or shadow token") == 4
+
+    path.write_text(
+        "<style scoped>\n.card { --space-card: var(--space-shadow); --accent: rgb(0 0 0); }\n</style>\n",
+        encoding="utf-8",
+    )
+    res = run("just", "check-styles", "--", component)
+    assert res.returncode != 0
+    msg = res.stdout + res.stderr
+    assert "reference a spacing token." in msg
+    assert "Use a colour, radius, or shadow token for --accent." in msg
 
     (tmp_path / "long.css").write_text("/* sample */\n" * 401, encoding="utf-8")
     long_stylesheet = run("just", "lint-styles", "--", "long.css")
     assert long_stylesheet.returncode != 0
     assert "design/max-file-lines" in long_stylesheet.stdout + long_stylesheet.stderr
-
-    path = tmp_path / page
-    path.write_text(path.read_text(encoding="utf-8").replace(' width="64"', ""), encoding="utf-8")
-    bad_markup = run("just", "lint-styles", "--", page)
-    assert bad_markup.returncode != 0
-    assert "design/img-dimensions" in bad_markup.stdout + bad_markup.stderr

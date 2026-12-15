@@ -1,8 +1,7 @@
 import stylelint from 'stylelint'
 import { isDensityBlock, parseValue } from './css-values.mjs'
-import { allowsSpacing, definitionPolicy, usePolicy } from './spacing-values.mjs'
+import { allowsSpacing, definitionPolicy, isSpacingAlias, spacingName, usePolicy } from './spacing-values.mjs'
 
-const spacingName = /^--(?!(?:.*-)?shadow(?:-|$))(?:(?:px|py|ps|pe|pt|pr|pb|pl)-|(?:.*-)?(?:space|spacing|gutter|inset|gap|pad|padding|margin)(?:-|$))/i
 const spacingProperty = /^(?:(?:scroll-)?(?:margin|padding)(?:-(?:top|right|bottom|left|(?:block|inline)(?:-(?:start|end))?))?|inset(?:-(?:block|inline)(?:-(?:start|end))?)?|top|right|bottom|left|(?:grid-)?(?:(?:row|column)-)?gap)$/i
 const scaleRule = 'design/spacing-scale'
 const useRule = 'design/spacing-tokens-only'
@@ -12,11 +11,9 @@ export default [
     if (!stylelint.utils.validateOptions(result, scaleRule, { actual: enabled, possible: [true] })) return
 
     root.walkDecls(spacingName, node => {
-      const value = node.value.trim()
-      const parsed = parseValue(value)
+      const parsed = parseValue(node.value)
       const inDensity = isDensityBlock(node.parent, root.source.input.file, tokenFiles.density)
-      if (!inDensity && /^var\(--space-[\w-]+\)$/.test(value)) return
-      if (inDensity && parsed && allowsSpacing(parsed, definitionPolicy)) return
+      if (parsed && (inDensity ? allowsSpacing(parsed, definitionPolicy) : isSpacingAlias(parsed))) return
 
       stylelint.utils.report({
         ruleName: scaleRule,

@@ -29,11 +29,19 @@ Shared JavaScript tooling SHALL provide strict-style pins as development depende
 
 Stylelint SHALL check CSS and embedded styles in Vue and HTML. It SHALL enforce token boundaries, a spacing ladder, token-based spacing, and a 400-line limit. It SHALL reject `!important` and `vh` heights. Token paths SHALL be configurable in `stylelint.config.mjs`.
 
+Spacing declarations and density token definitions SHALL use spacing token names in every `var()` reference, including math expressions and fallbacks. Spacing declarations SHALL accept unitless zero and CSS spacing keywords. Outside density token blocks, spacing token definitions SHALL use a single `var()` reference to a spacing token without a fallback.
+
+CSS property grammar SHALL distinguish named colors from arbitrary names. Literal color checks SHALL cover shorthands and values mixed with `var()`.
+
 HTML-validate SHALL check standalone HTML for accessible landmarks, image dimensions, and inline-style violations. Oxfmt SHALL check formatting for CSS, Vue, and HTML.
 
 ### Check entry points
 
-`just check` SHALL run `just lint-styles`. A pre-commit hook SHALL pass staged CSS, Vue, and HTML paths to that recipe. TypeScript and Nuxt CI jobs SHALL invoke shared checks. Combined projects SHALL use Nuxt CI for shared checks.
+`just check` SHALL run `just check-styles`. A pre-commit hook SHALL pass staged CSS, Vue, and HTML paths through its `lint-styles` alias. TypeScript and Nuxt CI jobs SHALL invoke shared checks. Combined projects SHALL use Nuxt CI for shared checks.
+
+`just format` in write and check modes SHALL use strict style checks' default file selection for CSS, Vue, and HTML. This selection SHALL include source files at project root and in subdirectories, excluding build output and vendored files.
+
+Scaffolder's Windows pull request job SHALL run strict style runtime tests with pinned Bun and Node.js versions.
 
 ## Acceptance Criteria
 
@@ -53,17 +61,17 @@ For a Nuxt-only project, merge `.config/nuxt/package.json` development dependenc
 ### Spacing ladder
 
 - **WHEN** a density token uses `8px` and styles use that token through `var()`.
-- **THEN** `just lint-styles` accepts a valid, formatted fixture.
+- **THEN** `just check-styles` accepts a valid, formatted fixture.
 
 ### Off-ladder spacing
 
-- **WHEN** that density token uses `7px`.
-- **THEN** `just lint-styles` reports a spacing-scale violation.
+- **WHEN** a density token uses `7px`.
+- **THEN** `just check-styles` reports a spacing-scale violation.
 
 ### Node setup
 
 - **WHEN** Node.js is missing or below its supported version.
-- **THEN** `just lint-styles` fails with a message listing supported versions.
+- **THEN** `just check-styles` fails with a message listing supported versions.
 
 ## Open Questions
 

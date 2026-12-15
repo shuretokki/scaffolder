@@ -1,5 +1,7 @@
 import { findAll, keyword } from './css-values.mjs'
 
+export const spacingName = /^--(?!(?:.*-)?shadow(?:-|$))(?:(?:px|py|ps|pe|pt|pr|pb|pl)-|(?:.*-)?(?:space|spacing|gutter|inset|gap|pad|padding|margin)(?:-|$))/i
+
 const SPACING_LADDER_PX = new Set([0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128])
 const fluidUnits = new Set(['vw', 'vh', 'vi', 'vb', 'svh', 'lvh', 'dvh', 'svw', 'cqi', 'cqw'])
 const mathOperators = new Set([' + ', ' - ', '*', '/'])
@@ -38,6 +40,18 @@ function isVariable(node) {
   return node.type === 'Function' && keyword(node.name) === 'var'
 }
 
+function isSpacingIdentifier(node) {
+  return node?.type === 'Identifier' && spacingName.test(keyword(node.name))
+}
+
+/** Check for one spacing token reference with no fallback. */
+export function isSpacingAlias(value) {
+  const [ref, extra] = value.children.toArray()
+  if (!ref || extra || !isVariable(ref)) return false
+  const [name, comma] = ref.children.toArray()
+  return !comma && isSpacingIdentifier(name)
+}
+
 function isComma(node) {
   return node.type === 'Operator' && node.value === ','
 }
@@ -65,7 +79,7 @@ function functionTerm(node, policy, fallbackGrammar) {
   const terms = node.children.toArray()
   if (isVariable(node)) {
     const [name, comma, fallback] = terms
-    if (name?.type !== 'Identifier' || !keyword(name.name).startsWith('--')) return false
+    if (!isSpacingIdentifier(name)) return false
     return terms.length === 1 || (terms.length === 3 && isComma(comma) && fallback.type === 'Value'
       && fallbackGrammar(fallback.children.toArray(), policy))
   }

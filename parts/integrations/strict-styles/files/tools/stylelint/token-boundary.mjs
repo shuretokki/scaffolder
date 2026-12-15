@@ -1,5 +1,5 @@
 import stylelint from 'stylelint'
-import { find, generate, hasLiteral, isDensityBlock, isDensityFile, isTokenDefinitionBlock, keyword, lexer, parseValue } from './css-values.mjs'
+import { definitionSyntax, find, generate, hasLiteral, isDensityBlock, isDensityFile, isTokenDefinitionBlock, keyword, lexer, parseValue } from './css-values.mjs'
 
 const ruleName = 'design/token-boundary'
 const colorFunctions = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'device-cmyk'])
@@ -9,11 +9,31 @@ const frameToken = /^--(?:breakpoint|frame)(?:-[\w-]+)?$/
 const radiusOrShadow = /^(?:border(?:-[\w-]+)?-radius|box-shadow|text-shadow)$/
 const valueAtRules = /^(?:apply|container|custom-media|media|supports)$/
 
-function isColorLiteral(node) {
-  if (node.type === 'Function') return colorFunctions.has(keyword(node.name))
+function isNamedColor(node) {
   if (node.type !== 'Identifier') return false
   const name = keyword(node.name)
   return !name.startsWith('--') && !symbolicColors.has(name) && Boolean(lexer.matchType('color', name).matched)
+}
+
+function hasColorLiteral(prop, value) {
+  if (find(value, node => node.type === 'Function' && colorFunctions.has(keyword(node.name)))) return true
+  if (!find(value, isNamedColor)) return false
+  const match = lexer.matchProperty(prop, value)
+  if (match.matched) return Boolean(find(value, node => isNamedColor(node) && match.isType(node, 'color')))
+
+  const seen = new Set()
+  let found = false
+  function walk(ast) {
+    if (!ast || found || seen.has(ast)) return
+    seen.add(ast)
+    definitionSyntax.walk(ast, node => {
+      if (node.type === 'Type' && node.name === 'color') found = true
+      else if (node.type === 'Type') walk(lexer.getType(node.name)?.syntax)
+      else if (node.type === 'Property') walk(lexer.getProperty(node.name)?.syntax)
+    })
+  }
+  walk(lexer.getProperty(prop)?.syntax)
+  return found
 }
 
 function isFontSizeLiteral(node) {
@@ -50,7 +70,7 @@ export default stylelint.createPlugin(ruleName, (enabled, tokenFiles) => (root, 
     }
     if (custom && isTokenDefinitionBlock(node.parent, file, tokenFiles)) return
 
-    const hasColor = hasLiteral(node.value, { hex: true }) || (value && find(value, isColorLiteral))
+    const hasColor = hasLiteral(node.value, { hex: true }) || (value && hasColorLiteral(prop, value))
     const hasShape = value && ((radiusOrShadow.test(prop) && find(value, isRadiusOrShadowLiteral))
       || (prop === 'filter' && find(value, isLiteralDropShadow)))
     if (themeToken.test(prop) || hasColor || hasShape) {

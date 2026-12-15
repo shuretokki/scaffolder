@@ -1,25 +1,44 @@
 {% raw %}
+alias lint-styles := check-styles
+
 # Check CSS and HTML rules and formatting.
 [group("checks")]
 [positional-arguments]
 [script("uv", "run", "--no-project", "--script")]
-lint-styles *paths:
+check-styles *paths:
     import shutil
     import subprocess
     import sys
     from pathlib import Path
 
     def main():
-        require_node()
         paths = sys.argv[1:]
+        format_only = paths in (["--write"], ["--check"])
+        if format_only and not Path("package.json").is_file():
+            return
+        if not format_only:
+            require_node()
+        files = [f"./{path.as_posix()}" for path in style_files([] if format_only else paths)]
+        if files:
+            run_checks(files, paths[0] if format_only else None)
+
+    def style_files(paths):
+        suffixes = (".css", ".vue", ".html")
+        excluded = {".nuxt", ".output", ".nitro", "coverage", "dist", "node_modules", "reports", "vendor"}
         if not paths:
             paths = subprocess.check_output([
                 "git", "ls-files", "-z", "--cached", "--others", "--exclude-standard",
-                "--", "*.css", "*.vue", "*.html",
+                "--", *(f"*{ext}" for ext in suffixes),
             ]).decode("utf-8").split("\0")
-        files = {Path(path) for path in paths if path and Path(path).is_file()}
-        if files:
-            run_checks([path.as_posix() if path.is_absolute() else f"./{path.as_posix()}" for path in sorted(files)])
+        root = Path.cwd().resolve()
+        files = set()
+        for name in paths:
+            path = Path(name).resolve()
+            if path.is_relative_to(root) and path.suffix in suffixes and path.is_file():
+                rel = path.relative_to(root)
+                if excluded.isdisjoint(rel.parts[:-1]):
+                    files.add(rel)
+        return sorted(files)
 
     def require_node():
         node = shutil.which("node")
@@ -32,16 +51,17 @@ lint-styles *paths:
                     return
         raise SystemExit("Install Node.js 22.22.2+ on Node 22, 24.15.0+ on Node 24, or Node 26+ to run style checks.")
 
-    def run_checks(files):
+    def run_checks(files, format_mode):
         bun = shutil.which("bun")
-        if not bun or not Path("node_modules/stylelint/package.json").is_file():
+        tool = "oxfmt" if format_mode else "stylelint"
+        if not bun or not Path(f"node_modules/{tool}/package.json").is_file():
             raise SystemExit("Install Bun and run `bun install` to set up style checks.")
 
-        commands = (
+        commands = [(["oxfmt", format_mode], files)] if format_mode else [
             (["stylelint"], files),
             (["html-validate", "--config", "htmlvalidate.config.mjs"], [path for path in files if path.endswith(".html")]),
             (["oxfmt", "--check"], files),
-        )
+        ]
         for command, inputs in commands:
             for start in range(0, len(inputs), 50):
                 result = subprocess.run([bun, "x", "--no-install", *command, "--", *inputs[start:start + 50]])

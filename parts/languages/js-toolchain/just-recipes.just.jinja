@@ -61,13 +61,14 @@ typescript_paths := trim((if path_exists("src") == "true" { "src " } else { "" }
 {% set semgrep = just_expression(semgrep_bin) ~ semgrep_args ~ format_paths -%}
 {% endif -%}
 {% set format_config = ' .config/commitlint.config.ts .config/oxlint.config.ts .config/oxlint-plugin.mjs' ~ modules.fragments('typescript-format-ts-paths.just.jinja') ~ ' .config/.dependency-cruiser.cjs .config/.dependency-cruiser-reporter.mjs .config/knip.json' ~ modules.fragments('typescript-format-json-paths.just.jinja') -%}
+{% set format_flags = '--ignore-path tools/stylelint/format-ignore ' if integration_strict_styles else '' -%}
 {% if nuxt -%}
-{% set format = run_when(have_manifest, '"bunx --no-install oxfmt " + mode + " " + javascript_paths + " " + javascript_config_paths + "' ~ format_config ~ '"', app_setup) -%}
+{% set format = run_when(have_manifest, '"bunx --no-install oxfmt " + mode + " ' ~ format_flags ~ '" + javascript_paths + " " + javascript_config_paths + "' ~ format_config ~ '"', app_setup) -%}
 {% set oxlint = run_when(have_manifest, '"' ~ oxlint ~ '"', app_setup) -%}
 {% set knip = run_when(have_manifest, '"' ~ knip ~ '"', app_setup) -%}
 {% set rule_tests = run_when(have_manifest, '"' ~ rule_tests ~ '"', app_setup) -%}
 {% else -%}
-{% set format = 'bunx --no-install oxfmt ' ~ just_expression('mode') ~ ' ' ~ format_paths ~ ' ' ~ format_manifest ~ format_config -%}
+{% set format = 'bunx --no-install oxfmt ' ~ just_expression('mode') ~ ' ' ~ format_flags ~ format_paths ~ ' ' ~ format_manifest ~ format_config -%}
 {% endif -%}
 {{ setup_variables }}{% raw %}
 # Check TypeScript types with the strict compiler settings.
@@ -85,8 +86,8 @@ lint-ts: {% endraw %}{% if nuxt %}typecheck {% endif %}{% raw %}(format "--check
 # Format JavaScript, TypeScript, and their tool configuration.
 [arg("mode", pattern="--write|--check")]
 [group("fixes")]
-format mode="--write":
-{% endraw %}    {{ format }}{% raw %}
+format mode="--write":{% endraw %}{% if integration_strict_styles %} (check-styles mode){% endif %}
+    {{ format }}{% raw %}
 
 # Run the Bun unit tests.
 [group("checks")]

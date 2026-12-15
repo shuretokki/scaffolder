@@ -182,8 +182,8 @@ def test_recipe_parity(render, just, docker_development):
 
 def test_strict_styles_reports_node_requirement(render, just, monkeypatch):
     project = render(languages=["nuxt"], integration_strict_styles=True)
-    recipe = just(project, "--show", "lint-styles").stdout
-    script = dedent(recipe.split("\nlint-styles *paths:\n", 1)[1])
+    recipe = just(project, "--show", "check-styles").stdout
+    script = dedent(recipe.split("\ncheck-styles *paths:\n", 1)[1])
     monkeypatch.setattr(shutil, "which", lambda _: None)
 
     with pytest.raises(SystemExit, match=r"Node\.js 22\.22\.2\+.*24\.15\.0\+.*26\+"):
