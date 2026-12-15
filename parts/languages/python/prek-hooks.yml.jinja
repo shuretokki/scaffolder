@@ -1,0 +1,17 @@
+
+      - id: python-lint
+        name: Ruff lint
+        language: system
+        entry: >-
+          {% include 'parts/languages/python/ruff-command.jinja' %}
+          check --no-fix --no-fix-only --force-exclude --
+        files: '\.py[iw]?$'
+        stages: [pre-commit]
+      - id: python-format-check
+        name: Ruff format check
+        language: system
+        entry: >-
+          {% include 'parts/languages/python/ruff-command.jinja' %}
+          format --check --force-exclude --
+        files: '\.py[iw]?$'
+        stages: [pre-commit]{{ '' -}}

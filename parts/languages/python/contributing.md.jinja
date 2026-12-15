@@ -1,0 +1,9 @@
+
+
+### Python checks
+
+Run `just python-lint` and `just python-format-check` to check Python sources without editing them.
+When you already configure Ruff at your project root, including in package metadata, both recipes and prek use Ruff discovery.
+Otherwise, both use `.config/ruff.toml`.
+Copier preserves an existing `.config/ruff.toml`.
+These checks need Python 3.11 or later, available through Nix or `uv python install 3.11`.{{ "" -}}

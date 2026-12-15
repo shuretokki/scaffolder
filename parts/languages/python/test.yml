@@ -2,4 +2,8 @@ answers:
   languages: [python]
 contains:
   .gitignore: "GitHub: Python"
-  justfile: .ruff_cache
+  .config/ruff.toml: line-length = 60
+  .config/prek.yaml: "id: python-format-check"
+  .github/workflows/checks.yml: just python-lint python-format-check
+  justfile: python-lint python-format-check
+  nix/packages.nix: ./pkgs/ruff.nix

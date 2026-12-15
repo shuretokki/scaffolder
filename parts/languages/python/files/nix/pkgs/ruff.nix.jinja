@@ -1,0 +1,43 @@
+{
+  fetchurl,
+  stdenvNoCC,
+  versionCheckHook,
+}:
+
+let
+  version = "{% include 'parts/languages/python/ruff-version.jinja' %}";
+  platform = stdenvNoCC.hostPlatform;
+  triples = {
+    aarch64-darwin = "aarch64-apple-darwin";
+    aarch64-linux = "aarch64-unknown-linux-musl";
+    x86_64-darwin = "x86_64-apple-darwin";
+    x86_64-linux = "x86_64-unknown-linux-musl";
+  };
+  hashes = {
+    aarch64-darwin = "sha256-he6vS+vsChUeAw+SMJZhKipOtrVcZ2qIQvQHrS+sXM8=";
+    aarch64-linux = "sha256-iEv6npsxpmeukjVKnthybbAmIC3X5KzIeWxwXCiHk+k=";
+    x86_64-darwin = "sha256-vAL4CvxI0P89B8HqsGaQH1EZKD7agVoxWsDGz7+2BKM=";
+    x86_64-linux = "sha256-8b4RltZjyny0gJ/bn6FzmYfmtL3lo0s7aZ1IkZnNwhI=";
+  };
+in
+stdenvNoCC.mkDerivation {
+  pname = "ruff";
+  inherit version;
+
+  src = fetchurl {
+    url = "https://github.com/astral-sh/ruff/releases/download/${version}/ruff-${triples.${platform.system}}.tar.gz";
+    hash = hashes.${platform.system};
+  };
+
+  dontBuild = true;
+  dontStrip = true;
+  installPhase = ''
+    runHook preInstall
+    install -Dm755 ruff "$out/bin/ruff"
+    runHook postInstall
+  '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  meta.mainProgram = "ruff";
+}
