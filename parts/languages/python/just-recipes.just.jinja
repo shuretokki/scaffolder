@@ -1,0 +1,10 @@
+
+# Check Python lint rules.
+[group("checks")]
+python-lint:
+    {% include 'parts/languages/python/ruff-command.jinja' %} check --no-fix --no-fix-only .
+
+# Check Python formatting.
+[group("checks")]
+python-format-check:
+    {% include 'parts/languages/python/ruff-command.jinja' %} format --check .

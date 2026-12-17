@@ -21,6 +21,7 @@ Feature specifications for this project.
 | [Web language](web-language/README.md) | Stable | Nuxt projects start with Bun, Git ignore rules, and a check job. |
 | [Image packages](image-packages/README.md) | Implementing | Build and load different image packages from the same flake. |
 | [Nuxt lint toolchain](nuxt-toolchain/README.md) | Implementing | Nuxt and TypeScript share lint and analysis tools. Nuxt adds ESLint for Vue and Tailwind CSS. |
+| [Python lint and format checks](python-ruff/README.md) | Implementing | Python projects receive Ruff configuration and checks for lint and formatting. |
 | [Staged hooks](staged-hooks/README.md) | Implementing | Scaffolder contributors can install a pre-commit hook that checks staged changes through prek. |
 | [Strict styles](strict-styles/README.md) | Implementing | TypeScript and Nuxt projects can opt in to CSS and HTML linting and formatting checks. |
 

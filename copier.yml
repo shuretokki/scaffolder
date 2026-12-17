@@ -9,6 +9,7 @@ _exclude:
 _skip_if_exists:
     - README.md
     - flake.lock
+    - /.config/ruff.toml
 
 _migrations:
     - version: 0.1.14
