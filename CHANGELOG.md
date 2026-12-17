@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.18 (2026-12-17)
+
+### Features
+
+- add ruff lint and format checks
+
 ## 0.1.17 (2026-12-15)
 
 ### Features
