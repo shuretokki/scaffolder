@@ -36,7 +36,7 @@ def test_management_off(tmp_path, scratch_template, answers):
     commit_all(project, "chore: render the template")
 
     run_update(
-        answers_file=".config/answer.yml",
+        answers_file=".config/.copier.yml",
         dst_path=project,
         data={"management_tools": False},
         defaults=True,

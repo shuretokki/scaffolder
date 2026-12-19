@@ -8,7 +8,7 @@ from conftest import TAG, commit_all, git, update_project
 from copier import run_copy
 
 ALLOWED = {
-    ".config/answer.yml",
+    ".config/.copier.yml",
     ".gitattributes",
     ".gitignore",
     "justfile",

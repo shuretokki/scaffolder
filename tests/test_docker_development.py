@@ -287,7 +287,7 @@ def test_update_enables_docker_preserving_native_routes(tmp_path, scratch_templa
     commit_all(source, "Tag the next template version")
     git(source, "tag", NEXT_TAG)
     run_update(
-        answers_file=".config/answer.yml",
+        answers_file=".config/.copier.yml",
         dst_path=project,
         data={"docker_development": True},
         defaults=True,

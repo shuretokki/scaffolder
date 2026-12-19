@@ -95,7 +95,7 @@ def test_inactive_styles(tmp_path, scratch_template, answers, languages, enabled
     assert "lint-styles" not in justfile
     assert "check-styles" not in justfile
     assert "lint-styles" not in (tmp_path / ".config/prek.yaml").read_text(encoding="utf-8")
-    saved = safe_load((tmp_path / ".config/answer.yml").read_text(encoding="utf-8"))
+    saved = safe_load((tmp_path / ".config/.copier.yml").read_text(encoding="utf-8"))
     if enabled is None:
         assert saved["integration_strict_styles"] is False
         knip = json.loads((tmp_path / ".config/knip.json").read_text(encoding="utf-8"))

@@ -7,7 +7,7 @@ from conftest import ROOT, TAG, commit_all, git, update_project
 from yaml import safe_load
 
 NUXT_FILES = {
-    ".config/answer.yml",
+    ".config/.copier.yml",
     ".gitattributes",
     ".gitignore",
     ".github/workflows/checks.yml",
@@ -92,7 +92,7 @@ def test_render_without_nuxt(copie, scratch_template, answers):
     project = render(copie, scratch_template, answers, [])
     for name in JS_FILES.keys() | NUXT_CONFIGS.keys():
         assert not (project / name).exists(), name
-    for name in NUXT_FILES - {".config/answer.yml"}:
+    for name in NUXT_FILES - {".config/.copier.yml"}:
         text = (project / name).read_text()
         assert "pkgs.bun" not in text, name
         assert "pkgs.nodejs" not in text, name
