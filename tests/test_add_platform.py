@@ -3,7 +3,7 @@
 from conftest import TAG, commit_all, git, update_project
 
 ALLOWED = {
-    ".config/.copier.yml",
+    ".config/answer.yml",
     ".gitattributes",
     ".github/workflows/checks.yml",
     ".gitignore",
