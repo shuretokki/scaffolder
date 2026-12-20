@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.19 (2026-12-20)
+
+### Features
+
+- add optional Svelte integration (#221)
+
 ## 0.1.18 (2026-12-17)
 
 ### Features
