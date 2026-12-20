@@ -78,6 +78,19 @@ def test_modules_render_together(tmp_path, scratch_template, answers, enabled):
     assert "feature_files" not in saved
 
 
+def test_stale_svelte_answer_without_typescript_is_ignored(
+    tmp_path, scratch_template, answers
+):
+    run_copy(
+        str(scratch_template),
+        tmp_path,
+        data={**answers, "languages": [], "integration_svelte": True},
+        defaults=True,
+    )
+    svelte = next(path for path in MODULES if path.parent.name == "svelte")
+    assert_module_output(tmp_path, svelte, enabled=False)
+
+
 def test_platform_fragment_update_preserves_downstream_flake(
     tmp_path, scratch_template, answers
 ):

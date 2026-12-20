@@ -7,7 +7,8 @@
 {% endif %}    ".config/oxlint.config.ts",
     ".config/oxlint-plugin.mjs"{% if integration_strict_styles %},
     "htmlvalidate.config.mjs",
-    "stylelint.config.mjs"{% endif %}
+    "stylelint.config.mjs"{% endif %}{% if integration_svelte %},
+    ".config/svelte-eslint.config.mjs"{% endif %}
   ],
 {% if 'nuxt' in languages and 'typescript' in languages %}  "project": [
     "{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}",
@@ -22,9 +23,10 @@
     "@commitlint/cli",
 {% if integration_mutation %}    "@stryker-mutator/core",
 {% endif %}    "dependency-cruiser",
-{% if 'nuxt' in languages %}    "eslint",
-    "tsrs",
+{% if 'nuxt' in languages or integration_svelte %}    "eslint",
+{% endif %}{% if 'nuxt' in languages %}    "tsrs",
     "vue-tsc",
+{% endif %}{% if integration_svelte %}    "svelte-check",
 {% endif %}    "oxfmt"
   ]
 }

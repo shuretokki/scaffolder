@@ -36,4 +36,4 @@ repos:
         language: system
         entry: gitleaks git --config .config/gitleaks.toml --pre-commit --redact --staged --verbose
         pass_filenames: false
-        always_run: true{{ modules.fragments('prek-hooks.yml.jinja') }}
+        always_run: true{{ modules.fragments('prek-hooks.yml.jinja', prefix='\n') }}

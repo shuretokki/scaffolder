@@ -1,0 +1,4 @@
+[group("checks")]
+lint-svelte:
+    bunx --no-install svelte-check --tsconfig tsconfig.json
+    bunx --no-install eslint --config .config/svelte-eslint.config.mjs "**/*.svelte" --max-warnings 0{{ "" -}}
