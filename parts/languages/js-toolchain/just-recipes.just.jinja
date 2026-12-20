@@ -11,7 +11,7 @@
 {% set format_paths = 'src test' -%}
 {% set format_manifest = 'package.json tsconfig.json' -%}
 {% set typecheck = 'bunx --no-install tsc --noEmit' -%}
-{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' -%}
+{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' ~ (' --ignore-pattern "**/*.svelte"' if integration_svelte else '') -%}
 {% set knip = 'bunx --no-install knip -c .config/knip.json --no-progress' -%}
 {% set rule_tests = 'bunx --no-install ast-grep test --config .config/sgconfig.yml --skip-snapshot-tests' -%}
 {% set test = 'bun test' -%}

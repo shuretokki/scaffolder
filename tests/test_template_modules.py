@@ -31,7 +31,10 @@ def assert_module_output(project: Path, module: Path, enabled: bool) -> None:
             assert (project / path).is_file() is enabled, path
     for path, text in MODULES[module]["contains"].items():
         output = project / path
-        present = output.is_file() and text in output.read_text(encoding="utf-8")
+        texts = text if isinstance(text, list) else [text]
+        present = output.is_file() and all(
+            item in output.read_text(encoding="utf-8") for item in texts
+        )
         assert present is enabled, (path, text)
 
 

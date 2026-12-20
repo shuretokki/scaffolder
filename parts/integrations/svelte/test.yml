@@ -6,4 +6,6 @@ contains:
   package.json: '"eslint-plugin-svelte": "3.24.1"'
   .config/knip.json: '"svelte-check"'
   .config/prek.yaml: 'entry: just lint-svelte'
-  justfile: 'lint-svelte:'
+  justfile:
+    - 'lint-svelte:'
+    - '--ignore-pattern "**/*.svelte"'
