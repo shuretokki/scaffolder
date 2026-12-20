@@ -1,6 +1,6 @@
 answers:
   languages: [typescript]
-  integration_svelte: true
+  framework: sveltekit
 contains:
   .config/svelte-eslint.config.mjs: 'svelte.configs.recommended'
   tsconfig.svelte.json: '"extensions": [".svelte"]'

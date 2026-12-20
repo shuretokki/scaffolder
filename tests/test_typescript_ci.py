@@ -7,8 +7,13 @@ from yaml import safe_load
 
 
 @pytest.mark.parametrize("platforms", [["linux", "windows"], ["linux"]])
-@pytest.mark.parametrize("languages", [["typescript"], ["nuxt"], ["typescript", "nuxt"], []])
-def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages):
+@pytest.mark.parametrize(
+    ("framework", "languages"),
+    [("none", ["typescript"]), ("nuxt", []), ("nuxt", ["typescript"]), ("none", [])],
+)
+def test_typescript_ci(
+    tmp_path, scratch_template, answers, platforms, framework, languages
+):
     run_copy(
         str(scratch_template),
         tmp_path,
@@ -16,6 +21,7 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
             **answers,
             "platforms": platforms,
             "languages": languages,
+            "framework": framework,
             "management_tools": True,
         },
         defaults=True,
@@ -28,14 +34,18 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
         "|| inputs.mode || 'standard' }}"
     )
 
-    nuxt = "nuxt" in languages
+    nuxt = framework == "nuxt"
     assert ("typescript" in jobs) == ("typescript" in languages and not nuxt)
     assert ("nuxt" in jobs) == nuxt
     if languages:
         linux = jobs["nuxt" if nuxt else "typescript"]
         assert linux["runs-on"] == "ubuntu-latest"
         assert linux["timeout-minutes"] == 20
-        shared_checks = next(step for step in linux["steps"] if step.get("name") == "Run the shared checks")
+        shared_checks = next(
+            step
+            for step in linux["steps"]
+            if step.get("name") == "Run the shared checks"
+        )
         assert shared_checks["timeout-minutes"] == 15
         assert shared_checks["env"]["CHECK_MODE"] == mode
         assert all(
@@ -47,7 +57,7 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
             "nix develop --command just --shell timeout "
             "--shell-arg=--verbose --shell-arg=--kill-after=5s --shell-arg=300s "
             "--shell-arg=bash --shell-arg=-euo --shell-arg=pipefail --shell-arg=-c "
-            "check \"$CHECK_MODE\" </dev/null"
+            'check "$CHECK_MODE" </dev/null'
         )
         commands = [step["run"] for step in linux["steps"] if "run" in step]
         install = "nix develop --command bun install --frozen-lockfile"
@@ -56,7 +66,9 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
             guard = commands[0]
             assert "if [ ! -f package.json ]" in guard
             assert "exit 0" in guard
-            install_step = next(step for step in linux["steps"] if step.get("run") == install)
+            install_step = next(
+                step for step in linux["steps"] if step.get("run") == install
+            )
             condition = "${{ hashFiles('package.json') != '' }}"
             assert install_step["if"] == shared_checks["if"] == condition
             assert all("--if-present" not in command for command in commands)
@@ -82,8 +94,12 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
         if nuxt:
             guarded = next(command for command in commands if install in command)
             assert "Test-Path -PathType Leaf package.json" in guarded
-            assert commands.index(guarded) < commands.index("just check $env:CHECK_MODE")
+            assert commands.index(guarded) < commands.index(
+                "just check $env:CHECK_MODE"
+            )
         elif "typescript" in languages:
-            assert commands.index(install) < commands.index("just check $env:CHECK_MODE")
+            assert commands.index(install) < commands.index(
+                "just check $env:CHECK_MODE"
+            )
         else:
             assert install not in commands

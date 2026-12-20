@@ -1,4 +1,4 @@
-{% if 'nuxt' in languages %}
+{% if framework == 'nuxt' %}
       - name: Install Bun dependencies
         run: |
           if (Test-Path -PathType Leaf package.json) {

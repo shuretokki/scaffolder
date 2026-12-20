@@ -6,12 +6,12 @@
     {{ just_expression('if ' ~ condition ~ ' { ' ~ command ~ ' } else { "echo ' ~ setup ~ '" }') }}
 {%- endmacro -%}
 {% set setup_variables = '' -%}
-{% set nuxt = 'nuxt' in languages -%}
+{% set nuxt = framework == 'nuxt' -%}
 {% set typescript = 'typescript' in languages -%}
 {% set format_paths = 'src test' -%}
-{% set format_manifest = 'package.json tsconfig.json' ~ (' tsconfig.svelte.json' if integration_svelte else '') -%}
-{% set typecheck = ('bunx --no-install tsc --noEmit --project tsconfig.svelte.json --runExternalCode' if integration_svelte else 'bunx --no-install tsc --noEmit') -%}
-{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' ~ (' --ignore-pattern "**/*.svelte" --ignore-pattern "src/app.d.ts"' if integration_svelte else '') -%}
+{% set format_manifest = 'package.json tsconfig.json' ~ (' tsconfig.svelte.json' if framework == 'sveltekit' else '') -%}
+{% set typecheck = ('bunx --no-install tsc --noEmit --project tsconfig.svelte.json --runExternalCode' if framework == 'sveltekit' else 'bunx --no-install tsc --noEmit') -%}
+{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' ~ (' --ignore-pattern "**/*.svelte" --ignore-pattern "src/app.d.ts"' if framework == 'sveltekit' else '') -%}
 {% set knip = 'bunx --no-install knip -c .config/knip.json --no-progress' -%}
 {% set rule_tests = 'bunx --no-install ast-grep test --config .config/sgconfig.yml --skip-snapshot-tests' -%}
 {% set test = 'bun test' -%}

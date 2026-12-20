@@ -1,5 +1,5 @@
 answers:
-  languages: [nuxt]
+  framework: nuxt
 contains:
   .gitignore: "Web: Nuxt, bun, node"
   .github/workflows/checks.yml: Check the Nuxt app
