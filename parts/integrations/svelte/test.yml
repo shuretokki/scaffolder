@@ -3,9 +3,11 @@ answers:
   integration_svelte: true
 contains:
   .config/svelte-eslint.config.mjs: 'svelte.configs.recommended'
+  tsconfig.svelte.json: '"extensions": [".svelte"]'
   package.json: '"eslint-plugin-svelte": "3.24.1"'
   .config/knip.json: '"svelte-check"'
   .config/prek.yaml: 'entry: just lint-svelte'
   justfile:
     - 'lint-svelte:'
+    - 'svelte-check --tsconfig tsconfig.svelte.json'
     - '--ignore-pattern "**/*.svelte"'
