@@ -1,4 +1,4 @@
-{% set css_directory = 'app/assets/css' if 'nuxt' in languages else 'src/styles' -%}
+{% set css_directory = 'app/assets/css' if framework == 'nuxt' else 'src/styles' -%}
 import { fileURLToPath } from 'node:url'
 import { MAX_FILE_LINES_DEFAULT } from './tools/stylelint/max-file-lines.mjs'
 

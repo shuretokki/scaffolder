@@ -64,7 +64,8 @@ Copier asks for the project settings:
 | `description`        | One sentence that says what the project does                                                                                              |
 | `conduct_contact`    | Address or link for conduct reports. It must receive mail                                                                                 |
 | `platforms`          | `linux`, `macos` and `windows`. Default: `linux`                                                                                          |
-| `languages`          | `typescript` (Bun), `python` or `nuxt` (Bun). Default: none                                                                               |
+| `languages`          | `typescript` (Bun) or `python`. Default: none                                                                                            |
+| `framework`          | `none`, `nuxt` or `sveltekit`. Default: `none`                                                                                            |
 | `skip_typescript_sample` | Leaves out the TypeScript starter source file and its sample unit test. Default: off                                                 |
 | `management_tools`   | Adds SpecScore, `bd` and the `pm` Just module. Default: on                                                                                |
 | `agent_setup`        | Adds the `agents` Just module for dotagents. Default: off                                                                                 |

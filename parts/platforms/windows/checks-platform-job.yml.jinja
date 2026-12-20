@@ -8,6 +8,14 @@
       contents: read
     env:
       GITHUB_TOKEN: ${{ github.token }}
+      CHECK_MODE: >-
+        ${{
+        (github.event_name == 'push' &&
+        github.ref == 'refs/heads/main' &&
+        'full') ||
+        inputs.mode ||
+        'standard'
+        }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,7 +29,7 @@
         run: just doctor
 {%- endraw %}{{ modules.fragments('windows-check-steps.yml.jinja') }}{% raw %}
       - name: Run the shared checks
-        run: just check
+        run: just check $env:CHECK_MODE
       - name: Install the commit hook
         run: just hooks
 {%- endraw -%}

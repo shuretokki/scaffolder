@@ -3,18 +3,18 @@
         name: TypeScript lint and formatting
         language: system
         entry: just lint-ts
-        files: '(^|/)[^/]+\.(?:[cm]?[jt]s|[jt]sx|jsonc?{% if "nuxt" in languages %}|vue|css{% endif %})$|^bun\.lock$'
+        files: '(^|/)[^/]+\.(?:[cm]?[jt]s|[jt]sx|jsonc?{% if framework == 'nuxt' %}|vue|css{% endif %})$|^bun\.lock$'
         pass_filenames: false
       - id: typecheck
         name: TypeScript types
         language: system
         entry: just typecheck
-        files: '(^|/)[^/]+\.(?:[cm]?ts|tsx|json{% if "nuxt" in languages %}|vue{% endif %})$|^bun\.lock$'
+        files: '(^|/)[^/]+\.(?:[cm]?ts|tsx|json{% if framework == 'nuxt' %}|vue{% endif %})$|^bun\.lock$'
         pass_filenames: false
       - id: commitlint
         name: Conventional Commits
         language: system
-{% if 'nuxt' in languages %}        entry: >-
+{% if framework == 'nuxt' %}        entry: >-
           bun -e 'if (require("node:fs").existsSync("package.json"))
           process.exit(Bun.spawnSync([process.execPath, "x", "--no-install", "commitlint",
           "--config", ".config/commitlint.config.ts", "--edit", ...process.argv.slice(1)],

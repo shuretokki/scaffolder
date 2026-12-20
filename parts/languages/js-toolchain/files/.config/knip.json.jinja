@@ -2,19 +2,20 @@
 {
   "$schema": "https://unpkg.com/knip@{{ (pins | from_yaml).devDependencies.knip }}/schema.json",
   "entry": [
-{% if 'nuxt' in languages %}    "tests/**/*.{test,spec}.{ts,tsx,mts,cts}",
+{% if framework == 'nuxt' %}    "tests/**/*.{test,spec}.{ts,tsx,mts,cts}",
 {% endif %}{% if 'typescript' in languages %}    "{src/index,test/**/*.{test,spec}}.{ts,tsx,mts,cts}",
 {% endif %}    ".config/oxlint.config.ts",
     ".config/oxlint-plugin.mjs"{% if integration_strict_styles %},
     "htmlvalidate.config.mjs",
-    "stylelint.config.mjs"{% endif %}
+    "stylelint.config.mjs"{% endif %}{% if framework == 'sveltekit' %},
+    ".config/svelte-eslint.config.mjs"{% endif %}
   ],
-{% if 'nuxt' in languages and 'typescript' in languages %}  "project": [
+{% if framework == 'nuxt' and 'typescript' in languages %}  "project": [
     "{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}",
     "{src,test}/**/*.{ts,tsx,mts,cts}",
     ".config/oxlint*"
   ],
-{% else %}  "project": ["{{ '{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}' if 'nuxt' in languages else '{src,test}/**/*.{ts,tsx,mts,cts}' }}", ".config/oxlint*"],
+{% else %}  "project": ["{{ '{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}' if framework == 'nuxt' else '{src,test}/**/*.{ts,tsx,mts,cts}' }}", ".config/oxlint*"],
 {% endif %}  "commitlint": { "config": [".config/commitlint.config.ts"] },
 {% if integration_e2e %}  "playwright": { "config": [".config/playwright.config.ts"] },
 {% endif %}  "ignoreDependencies": [
@@ -22,9 +23,11 @@
     "@commitlint/cli",
 {% if integration_mutation %}    "@stryker-mutator/core",
 {% endif %}    "dependency-cruiser",
-{% if 'nuxt' in languages %}    "eslint",
-    "tsrs",
+{% if framework == 'nuxt' or framework == 'sveltekit' %}    "eslint",
+{% endif %}{% if framework == 'nuxt' %}    "tsrs",
     "vue-tsc",
+{% endif %}{% if framework == 'sveltekit' %}    "svelte-check",
+    "@sveltejs/ts-content-mapper",
 {% endif %}    "oxfmt"
   ]
 }
