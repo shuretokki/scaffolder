@@ -147,7 +147,9 @@ feature_modules:
           {% if js_toolchain %}"languages/js-toolchain",{% endif %}
           "languages/{{ language }}",
           {% endfor %}
-          {% if framework == 'nuxt' and 'typescript' not in languages %}"languages/js-toolchain","languages/nuxt",{% endif %}
+          {% if framework == 'nuxt' and
+             'typescript' not in languages
+          %}"languages/js-toolchain","languages/nuxt",{% endif %}
           {% if framework == 'nuxt' and 'typescript' in languages %}"languages/nuxt",{% endif %}
           {% if 'typescript' in languages and not skip_typescript_sample %}"languages/typescript-sample",{% endif %}
           {% if docker_development %}"integrations/docker",{% endif %}
