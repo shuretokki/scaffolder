@@ -6,7 +6,14 @@
 {% if 'nuxt' in languages %}{% raw %}        if: ${{ hashFiles('package.json') != '' }}
 {% endraw %}{% endif %}        timeout-minutes: 15
 {% raw %}        env:
-          CHECK_MODE: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && 'full') || inputs.mode || 'standard' }}
+          CHECK_MODE: >-
+            ${{
+            (github.event_name == 'push' &&
+            github.ref == 'refs/heads/main' &&
+            'full') ||
+            inputs.mode ||
+            'standard'
+            }}
 {% endraw %}        run: >-
           nix develop --command just
           --shell timeout

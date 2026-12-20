@@ -167,6 +167,22 @@ def test_nuxt_recipes_use_app_paths(tmp_path, scratch_template, answers, just):
     assert "/.config/.dependency-cruiser-reporter.mjs' app server tests" in result.stderr + result.stdout
 
 
+def test_svelte_lint_recipe_ignores_generated_files(
+    tmp_path, scratch_template, answers
+):
+    render(
+        tmp_path,
+        scratch_template,
+        {**answers, "integration_svelte": True},
+        ["typescript"],
+    )
+
+    justfile = (tmp_path / "justfile").read_text(encoding="utf-8")
+    lint_ts = justfile.split("lint-ts:", 1)[1].splitlines()[1]
+    assert '--ignore-pattern "**/*.svelte"' in lint_ts
+    assert '--ignore-pattern "src/app.d.ts"' in lint_ts
+
+
 @pytest.mark.skipif(
     os.environ.get("STRICT_STYLES_RUNTIME") != "1",
     reason="Requires Bun, Node.js, Just, uv, and npm registry access",

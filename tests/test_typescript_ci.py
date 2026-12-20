@@ -23,6 +23,10 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
     )
     workflow = tmp_path / ".github/workflows/checks.yml"
     jobs = safe_load(workflow.read_text(encoding="utf-8"))["jobs"]
+    mode = (
+        "${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && 'full') "
+        "|| inputs.mode || 'standard' }}"
+    )
 
     nuxt = "nuxt" in languages
     assert ("typescript" in jobs) == ("typescript" in languages and not nuxt)
@@ -33,9 +37,11 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
         assert linux["timeout-minutes"] == 20
         shared_checks = next(step for step in linux["steps"] if step.get("name") == "Run the shared checks")
         assert shared_checks["timeout-minutes"] == 15
-        assert shared_checks["env"]["CHECK_MODE"] == (
-            "${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && 'full') "
-            "|| inputs.mode || 'standard' }}"
+        assert shared_checks["env"]["CHECK_MODE"] == mode
+        assert all(
+            len(line) <= 120
+            for line in workflow.read_text(encoding="utf-8").splitlines()
+            if "github.event_name == 'push'" in line
         )
         assert shared_checks["run"] == (
             "nix develop --command just --shell timeout "
@@ -70,6 +76,7 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
 
     assert ("windows" in jobs) == ("windows" in platforms)
     if "windows" in jobs:
+        assert jobs["windows"]["env"]["CHECK_MODE"] == mode
         commands = [step["run"] for step in jobs["windows"]["steps"] if "run" in step]
         install = "bun install --frozen-lockfile"
         if nuxt:
