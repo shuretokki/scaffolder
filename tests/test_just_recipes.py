@@ -51,7 +51,7 @@ def test_linux_only_has_justfile(render, management):
     """A Linux-only project has a justfile and loads pm only with management tools."""
     project = render(platforms=["linux"], management_tools=management)
     justfile = (project / "justfile").read_text()
-    assert "check:" in justfile
+    assert 'check mode="standard":' in justfile
     module = project / ".config/just/pm.just"
     assert module.exists() is management
     assert not (project / "management.just").exists()

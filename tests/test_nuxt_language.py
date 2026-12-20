@@ -20,7 +20,7 @@ NUXT_FILES = {
 }
 JS_FILES = safe_load((ROOT / "parts/languages/js-toolchain/files.yml").read_text())
 NUXT_CONFIGS = safe_load((ROOT / "parts/languages/nuxt/files.yml").read_text())
-CHECKS = ("typecheck", "lint-ts", "test", "knip", "depcruise", "ast-grep", "semgrep")
+CHECKS = ("typecheck", "lint-ts", "test", "knip", "ast-grep")
 
 
 def render(copie, scratch_template, answers, languages):
@@ -61,7 +61,7 @@ def test_javascript_toolchain_composition(copie, scratch_template, answers, lang
     assert (project / "package.json").is_file() is ("typescript" in languages)
 
     justfile = (project / "justfile").read_text()
-    check = next(line for line in justfile.splitlines() if line.startswith("check:"))
+    check = next(line for line in justfile.splitlines() if line.startswith('check mode="standard":'))
     for recipe in CHECKS:
         assert check.split().count(recipe) == 1
         assert justfile.count(f"\n{recipe}:") == 1

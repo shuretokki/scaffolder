@@ -56,7 +56,7 @@ def test_enabled_styles(tmp_path, scratch_template, answers, languages, css_dir)
     assert STYLE_CONFIGS.issubset(knip["entry"])
 
     justfile = (tmp_path / "justfile").read_text(encoding="utf-8")
-    check = next(line for line in justfile.splitlines() if line.startswith("check:"))
+    check = next(line for line in justfile.splitlines() if line.startswith('check mode="standard":'))
     assert "check-styles" in check.split()
     assert "alias lint-styles := check-styles" in justfile
     hooks = safe_load((tmp_path / ".config/prek.yaml").read_text(encoding="utf-8"))
@@ -71,11 +71,11 @@ def test_enabled_styles(tmp_path, scratch_template, answers, languages, css_dir)
     assert ("typescript" in jobs) == (ci_job == "typescript")
     commands = "\n".join(step["run"] for step in steps if "run" in step)
     assert commands.index("bun install --frozen-lockfile") < commands.index("nix develop --command just")
-    assert "check </dev/null" in commands
+    assert 'check "$CHECK_MODE" </dev/null' in commands
     windows = [step["run"] for step in jobs["windows"]["steps"] if "run" in step]
     installs = [index for index, command in enumerate(windows) if "bun install --frozen-lockfile" in command]
     assert len(installs) == 1
-    assert installs[0] < windows.index("just check")
+    assert installs[0] < next(index for index, command in enumerate(windows) if "just check $env:CHECK_MODE" in command)
     pins = tomllib.loads((tmp_path / ".config/mise.toml").read_text(encoding="utf-8"))["tools"]
     assert pins["node"] == "24.16.0"
     assert pins["bun"] == "1.3.13"

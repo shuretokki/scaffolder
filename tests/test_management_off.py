@@ -60,7 +60,7 @@ def test_render_uses_pm_module(tmp_path, scratch_template, answers):
     assert not (project / ".config/just/management.just").exists()
     assert not (project / "tracker.just").exists()
     assert "mod pm" in (project / "justfile").read_text()
-    saved_answers = (project / ".config" / "answer.yml").read_text()
+    saved_answers = (project / ".config" / ".copier.yml").read_text()
     assert "management_tools: true" in saved_answers
     assert "tracker_tools" not in saved_answers
     for file in project.rglob("*"):

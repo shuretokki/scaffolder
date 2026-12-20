@@ -33,11 +33,15 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
         assert linux["timeout-minutes"] == 20
         shared_checks = next(step for step in linux["steps"] if step.get("name") == "Run the shared checks")
         assert shared_checks["timeout-minutes"] == 15
+        assert shared_checks["env"]["CHECK_MODE"] == (
+            "${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && 'full') "
+            "|| inputs.mode || 'standard' }}"
+        )
         assert shared_checks["run"] == (
             "nix develop --command just --shell timeout "
             "--shell-arg=--verbose --shell-arg=--kill-after=5s --shell-arg=300s "
             "--shell-arg=bash --shell-arg=-euo --shell-arg=pipefail --shell-arg=-c "
-            "check </dev/null"
+            "check \"$CHECK_MODE\" </dev/null"
         )
         commands = [step["run"] for step in linux["steps"] if "run" in step]
         install = "nix develop --command bun install --frozen-lockfile"
@@ -52,6 +56,9 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
             assert all("--if-present" not in command for command in commands)
 
         justfile = (tmp_path / "justfile").read_text(encoding="utf-8")
+        assert '[arg("mode", pattern="standard|full")]' in justfile
+        assert 'check mode="standard":' in justfile
+        assert 'if mode == "full"' in justfile
         depcruise = justfile.split("\ndepcruise:", 1)[1].splitlines()[1].split()
         if nuxt:
             assert '"bunx --no-install depcruise' in " ".join(depcruise)
@@ -68,8 +75,8 @@ def test_typescript_ci(tmp_path, scratch_template, answers, platforms, languages
         if nuxt:
             guarded = next(command for command in commands if install in command)
             assert "Test-Path -PathType Leaf package.json" in guarded
-            assert commands.index(guarded) < commands.index("just check")
+            assert commands.index(guarded) < commands.index("just check $env:CHECK_MODE")
         elif "typescript" in languages:
-            assert commands.index(install) < commands.index("just check")
+            assert commands.index(install) < commands.index("just check $env:CHECK_MODE")
         else:
             assert install not in commands

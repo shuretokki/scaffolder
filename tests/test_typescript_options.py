@@ -15,7 +15,7 @@ SAMPLE_FILES = ("src/index.ts", "test/unit/parse-label.test.ts")
 
 
 def saved_answers(project: Path) -> dict:
-    return safe_load((project / ".config" / "answer.yml").read_text(encoding="utf-8"))
+    return safe_load((project / ".config" / ".copier.yml").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize(("module", "paths"), [
