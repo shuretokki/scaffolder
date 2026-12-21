@@ -1,0 +1,7 @@
+
+
+### Check compressed asset sizes
+
+Build your project, then edit `.size-limit.jsonc`. Replace its commented example with a check for your built file and your chosen limit. Give each required file its own check to detect missing files individually.
+Run `bun run asset-budget` from your project root. Size Limit measures Brotli size by default. Add `"gzip": true` to a check to measure gzip size.
+An empty config, a check with no matching files, or a size above its limit makes this command fail.{{ '' -}}

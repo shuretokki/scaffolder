@@ -1,0 +1,6 @@
+answers:
+  languages: [typescript]
+  integration_css_report: true
+contains:
+  package.json: '"css-report:wallace": "wallace"'
+  REUSE.toml: '"tools/css-code-quality.mjs"'

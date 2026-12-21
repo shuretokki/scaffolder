@@ -76,6 +76,8 @@ Copier asks for the project settings:
 | `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
 | `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
+| `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
