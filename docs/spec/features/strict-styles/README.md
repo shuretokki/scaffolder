@@ -33,7 +33,7 @@ Spacing declarations and density token definitions SHALL use spacing token names
 
 CSS property grammar SHALL distinguish named colors from arbitrary names. Literal color checks SHALL cover shorthands and values mixed with `var()`.
 
-HTML-validate SHALL check standalone HTML for accessible landmarks, image dimensions, and inline-style violations. SvelteKit fills `%sveltekit.head%` and `%sveltekit.body%` at render time. Treat `src/app.html` as a template and apply Stylelint and Oxfmt. Oxfmt SHALL check formatting for CSS, Vue, and HTML.
+HTML-validate SHALL check standalone HTML for accessible landmarks, image dimensions, and inline-style violations. SvelteKit fills `%sveltekit.head%` and `%sveltekit.body%` at render time. Treat `src/app.html` as a template and apply Stylelint and Oxfmt. Oxfmt SHALL check formatting for CSS, Vue, and HTML. Generated style rules SHALL pass TypeScript checks in projects that enable `allowJs` and `checkJs`. Generated SvelteKit projects SHALL declare their configured Svelte content mapper as a development dependency.
 
 ### Check entry points
 

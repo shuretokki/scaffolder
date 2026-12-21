@@ -275,6 +275,12 @@ def test_style_recipe(tmp_path, scratch_template, answers):
     assert "Check CSS and HTML rules and formatting." in listed.stdout
     installed = run("bun", "install")
     assert installed.returncode == 0, installed.stderr
+    path = tmp_path / "tsconfig.json"
+    cfg = json.loads(path.read_text(encoding="utf-8"))
+    cfg["compilerOptions"].update(allowJs=True, checkJs=True, skipLibCheck=True)
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    checked = run("just", "typecheck")
+    assert checked.returncode == 0, checked.stdout + checked.stderr
 
     (tmp_path / "src/styles").mkdir()
     density = "src/styles/density.css"
