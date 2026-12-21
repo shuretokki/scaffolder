@@ -1,0 +1,31 @@
+"""Run Ruff with project or template settings."""
+
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+
+def _has_root_config() -> bool:
+    if any(
+        Path(name).is_file()
+        for name in (".ruff.toml", "ruff.toml")
+    ):
+        return True
+
+    path = Path("pyproject.toml")
+    if not path.is_file():
+        return False
+
+    with path.open("rb") as fp:
+        tool = tomllib.load(fp).get("tool")
+    return isinstance(tool, dict) and isinstance(
+        tool.get("ruff"), dict
+    )
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if not _has_root_config():
+        args[1:1] = ["--config", ".config/ruff.toml"]
+    raise SystemExit(subprocess.call(["ruff", *args]))

@@ -1,0 +1,14 @@
+
+
+### Report on compiled CSS
+
+Build your project, then pass one compiled CSS file to a report from your project root. Replace `path/to/compiled.css` with your file path.
+
+```sh
+bun run css-report:wallace "path/to/compiled.css"
+bun run --silent css-report:wallace "path/to/compiled.css" --json
+bun run --silent css-report:stats "path/to/compiled.css"
+bun run --silent css-report:quality "path/to/compiled.css"
+```
+
+All reports run locally. Quality scores and violations are informational.{{ '' -}}

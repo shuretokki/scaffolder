@@ -1,0 +1,2 @@
+.config/tailwind-eslint.config.mjs: files/eslint.config.mjs.jinja
+.config/tailwind-lint.css: files/tailwind.css

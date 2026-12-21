@@ -1,0 +1,8 @@
+      - id: lint-svelte
+        name: Svelte lint and type checks
+        language: system
+        entry: just lint-svelte
+        files: '\.svelte$'
+        pass_filenames: false
+        stages: [pre-commit]
+        require_serial: true{{ "" -}}

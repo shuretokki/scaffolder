@@ -1,0 +1,10 @@
+answers:
+  languages: [typescript]
+  integration_effect_backend: true
+contains:
+  .github/CONTRIBUTING.md: '### Effect backend'
+  .config/prek.yaml: "exclude: '^backend/'"
+  justfile: "--ignore-pattern 'backend/**'"
+  REUSE.toml:
+    - '"backend/src/**"'
+    - '"backend/bun.lock"'

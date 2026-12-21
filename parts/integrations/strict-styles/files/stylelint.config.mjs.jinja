@@ -1,0 +1,39 @@
+{% set css_directory = 'app/assets/css' if framework == 'nuxt' else 'src/styles' -%}
+import { fileURLToPath } from 'node:url'
+import { MAX_FILE_LINES_DEFAULT } from './tools/stylelint/max-file-lines.mjs'
+
+const tokenFiles = {
+  theme: fileURLToPath(new URL('./{{ css_directory }}/theme.css', import.meta.url)),
+  density: fileURLToPath(new URL('./{{ css_directory }}/density.css', import.meta.url))
+}
+
+export default {
+  extends: ['stylelint-config-standard'],
+  plugins: ['./tools/stylelint/index.mjs'],
+  overrides: [
+    { files: ['**/*.vue', '**/*.html'{% if framework == 'sveltekit' %}, '**/*.svelte'{% endif %}], customSyntax: 'postcss-html' },
+    {
+      files: ['**/*.vue'],
+      rules: { 'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['deep', 'global', 'slotted'] }] }
+    }{% if framework == 'sveltekit' %},
+    {
+      files: ['**/*.svelte'],
+      rules: { 'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }] }
+    }{% endif %}
+  ],
+  ignoreFiles: ['**/.nuxt/**', '**/.output/**', '**/node_modules/**'{% if framework == 'sveltekit' %}, '**/.svelte-kit/**'{% endif %}],
+  rules: {
+    'import-notation': 'string',
+    'at-rule-no-unknown': [true, {
+      ignoreAtRules: ['apply', 'config', 'custom-variant', 'plugin', 'reference', 'source', 'tailwind', 'theme', 'utility', 'variant']
+    }],
+    'at-rule-prelude-no-invalid': [true, { ignoreAtRules: ['apply', 'theme'] }],
+    'function-no-unknown': [true, { ignoreFunctions: ['theme', 'v-bind', '--alpha', '--spacing'] }],
+    'declaration-no-important': true,
+    'declaration-property-unit-disallowed-list': { '/^(?:min-|max-)?height$/': ['vh'] },
+    'design/spacing-scale': [true, tokenFiles],
+    'design/spacing-tokens-only': true,
+    'design/token-boundary': [true, tokenFiles],
+    'design/max-file-lines': MAX_FILE_LINES_DEFAULT
+  }
+}

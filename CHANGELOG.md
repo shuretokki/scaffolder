@@ -3,6 +3,47 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.21 (2026-12-21)
+
+### Features
+
+- add separate tailwind source lint (#228)
+
+## 0.1.20 (2026-12-21)
+
+### Features
+
+- add asset budgets and css reports (#227)
+- add opt-in effect backend (#229)
+
+### Fixes
+
+- lint component styles in strict mode (#223)
+
+## 0.1.19 (2026-12-20)
+
+### Features
+
+- add optional Svelte integration (#221)
+
+## 0.1.18 (2026-12-17)
+
+### Features
+
+- add ruff lint and format checks
+
+## 0.1.17 (2026-12-15)
+
+### Features
+
+- add optional strict style checks
+
+## 0.1.16 (2026-12-14)
+
+### Features
+
+- share lint and analysis tools with typescript
+
 ## 0.1.15 (2026-12-10)
 
 ### Features
