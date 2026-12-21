@@ -1,8 +1,11 @@
 # Validate shared design tokens.
 [group("checks")]
 check-tokens:
-    bunx --no-install open-design-tokens tokens/shared.tokens.json
-
+{% if framework == 'nuxt' -%}
+{{ '    ' }}{{ '{{' }} if path_exists("package.json") == "true" { 'bunx --no-install open-design-tokens tokens/shared.tokens.json' } else { "echo 'Set up your Nuxt app and install dependencies to run this check.'" } {{ '}}' }}
+{% else -%}
+{{ '    ' }}bunx --no-install open-design-tokens tokens/shared.tokens.json
+{% endif %}
 # Generate CSS custom properties from shared design tokens.
 [group("build")]
 build-tokens: check-tokens

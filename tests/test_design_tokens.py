@@ -55,6 +55,10 @@ def test_design_tokens_render(
         assert {key: deps[key] for key in TOKEN_TOOL_PINS} == TOKEN_TOOL_PINS
         assert "check-tokens" in check.split()
         assert "build-tokens: check-tokens" in just
+        recipe = just.split("\ncheck-tokens:\n", 1)[1].split("\n\n", 1)[0]
+        assert ('if path_exists("package.json") == "true"' in recipe) is (
+            framework == "nuxt"
+        )
         assert css_import in guide
     else:
         assert TOKEN_TOOL_PINS.keys().isdisjoint(deps)
