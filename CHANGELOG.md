@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.23 (2026-12-21)
+
+### Fixes
+
+- keep push credentials out of git config (#199)
+
 ## 0.1.22 (2026-12-21)
 
 ### Features
