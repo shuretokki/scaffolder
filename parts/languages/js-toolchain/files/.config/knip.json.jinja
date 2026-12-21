@@ -4,6 +4,7 @@
   "entry": [
 {% if framework == 'nuxt' %}    "tests/**/*.{test,spec}.{ts,tsx,mts,cts}",
 {% endif %}{% if 'typescript' in languages %}    "{src/index,test/**/*.{test,spec}}.{ts,tsx,mts,cts}",
+{% endif %}{% if 'integrations/storybook' in feature_modules %}    ".config/storybook-eslint.config.mjs",
 {% endif %}    ".config/oxlint.config.ts",
     ".config/oxlint-plugin.mjs"{% if integration_strict_styles %},
     "htmlvalidate.config.mjs",
@@ -22,6 +23,7 @@
     "@ast-grep/cli",
     "@commitlint/cli",
 {% if integration_mutation %}    "@stryker-mutator/core",
+{% endif %}{% if 'integrations/storybook' in feature_modules %}    "storybook",
 {% endif %}    "dependency-cruiser",
 {% if framework == 'nuxt' or framework == 'sveltekit' %}    "eslint",
 {% endif %}{% if framework == 'nuxt' %}    "tsrs",

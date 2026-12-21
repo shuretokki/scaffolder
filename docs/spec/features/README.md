@@ -23,6 +23,7 @@ Feature specifications for this project.
 | [Nuxt lint toolchain](nuxt-toolchain/README.md) | Implementing | Nuxt and TypeScript share lint and analysis tools. Nuxt adds ESLint for Vue and Tailwind CSS. |
 | [Python lint and format checks](python-ruff/README.md) | Implementing | Python projects receive Ruff configuration and checks for lint and formatting. |
 | [Staged hooks](staged-hooks/README.md) | Implementing | Scaffolder contributors can install a pre-commit hook that checks staged changes through prek. |
+| [Storybook component catalog](storybook/README.md) | Implementing | Nuxt projects and SvelteKit projects with TypeScript can opt into a local Storybook catalog with a starter component, story lint and accessibility feedback. |
 | [Strict styles](strict-styles/README.md) | Implementing | TypeScript and Nuxt projects can opt in to CSS and HTML linting and formatting checks. |
 
 ## Open Questions

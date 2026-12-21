@@ -1,0 +1,8 @@
+export default {
+  framework: "@storybook/sveltekit",
+  stories: ["../stories/**/*.stories.js"],
+  addons: [
+    "@storybook/addon-a11y",
+{% if 'integrations/storybook-pseudo-states' in feature_modules %}    "storybook-addon-pseudo-states",
+{% endif %}  ],
+};

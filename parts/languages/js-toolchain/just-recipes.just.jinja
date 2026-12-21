@@ -24,18 +24,25 @@
 {% set semgrep_args = ' scan --config .config/.semgrep.yml --metrics=off --disable-version-check --disable-nosem --strict --error ' -%}
 {% if nuxt -%}
 {% set have_manifest = 'path_exists("package.json") == "true"' -%}
-{% set have_app = 'path_exists("nuxt.config.ts") == "true"' if typescript else have_manifest -%}
+{% set app_path = 'path_exists("nuxt.config.ts")' if typescript else 'path_exists("package.json")' -%}
+{% set storybook_nuxt = 'integrations/storybook-nuxt' in feature_modules -%}
+{% set have_app = ('nuxt_app_ready' if storybook_nuxt else app_path) ~ ' == "true"' -%}
 {% set have_paths = 'javascript_paths != ""' -%}
 {% set have_tests = 'path_exists("tests") + path_exists("test") != "falsefalse"' -%}
 {% set app_setup = 'Add package.json and install dependencies to run this check.' -%}
 {% set source_setup = 'Add source files to run this scan.' -%}
 {% set setup_variables %}
+{% if storybook_nuxt %}nuxt_app_ready := {{ app_path }}
+{% endif %}
 javascript_paths := trim(""{% for path in ['app', 'server', 'shared', 'tests'] + (['src', 'test'] if typescript else []) %} + (if path_exists("{{ path }}") == "true" { "{{ path }} " } else { "" }){% endfor %})
 javascript_config_paths := trim("package.json eslint.config.mjs .oxfmtrc.json " + (if path_exists("tsconfig.json") == "true" { "tsconfig.json " } else { "" }) + (if path_exists("nuxt.config.ts") == "true" { "nuxt.config.ts" } else { "" }))
 {% endset -%}
 {% set typecheck = just_expression('if ' ~ have_app ~ ' { "bunx --no-install nuxt typecheck" } else { "' ~ (typecheck if typescript else 'echo Add nuxt.config.ts to run type checking.') ~ '" }') -%}
 {% set prepare = run_when(have_app, '"bunx --no-install nuxt prepare"', 'Add nuxt.config.ts to run Nuxt checks.') -%}
-{% set eslint = run_when(have_app, '"bunx --no-install eslint . --max-warnings 0"', 'Add nuxt.config.ts to run ESLint.') -%}
+{% set storybook_ignores -%}
+{% if storybook_nuxt %} --ignore-pattern 'storybook-static/**' --ignore-pattern '.storybook/main.js' --ignore-pattern 'stories/**/*.stories.js'{% endif %}
+{%- endset -%}
+{% set eslint = run_when(have_app, '"bunx --no-install eslint . --max-warnings 0' ~ storybook_ignores ~ '"', 'Add nuxt.config.ts to run ESLint.') -%}
 {% set test = run_when(have_tests, '"' ~ test ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
 {% set coverage = run_when(have_tests, '"' ~ coverage ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
 {% set ast_grep = run_when(have_paths, '"bunx --no-install ast-grep scan --config .config/sgconfig.yml " + javascript_paths', source_setup) -%}

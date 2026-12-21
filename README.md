@@ -76,6 +76,8 @@ Copier asks for the project settings:
 | `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
 | `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
+| `integration_storybook` | Adds a local component catalog for Nuxt 4 or SvelteKit 3 with TypeScript. Default: off                                                 |
+| `integration_storybook_pseudo_states` | Adds forced CSS states to an enabled Storybook catalog. Default: off                                                               |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
@@ -116,6 +118,8 @@ For projects that used OpenSpec, follow the **Update from OpenSpec** steps in th
 If SpecScore reports `Access is denied` while syncing a directory on native Windows, run the scaffolding command from a checkout on the WSL Linux filesystem. The starter files supplied by Copier support validation on native Windows.
 
 ## Limitations
+
+Storybook 11 cannot infer Svelte props with TypeScript 7. Use explicit story args and metadata.
 
 These limits apply to the current release. Check them before you depend on the template.
 

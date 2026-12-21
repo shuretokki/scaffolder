@@ -1,0 +1,6 @@
+{% if framework == 'sveltekit' -%}
+{% set pins %}{% include 'parts/integrations/storybook/package.json.jinja' %}{% endset -%}
+{% for name, version in (pins | from_yaml) | dictsort -%}
+{{ '\n' }}    "{{ name }}": "{{ version }}",
+{%- endfor -%}
+{% endif -%}

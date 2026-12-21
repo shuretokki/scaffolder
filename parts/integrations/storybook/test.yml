@@ -1,0 +1,15 @@
+answers:
+  languages: [typescript]
+  framework: sveltekit
+  integration_storybook: true
+contains:
+  .storybook/main.js: '"@storybook/addon-a11y"'
+  .config/storybook-eslint.config.mjs: 'storybook/csf-component'
+  stories/CatalogButton.stories.js: 'component: CatalogButton'
+  package.json: '"@storybook/sveltekit": "11.0.7"'
+  REUSE.toml: '".storybook/storybook.lock"'
+  .gitignore: '/storybook-static/'
+  justfile:
+    - 'storybook:'
+    - 'build-storybook:'
+    - 'lint-stories:'
