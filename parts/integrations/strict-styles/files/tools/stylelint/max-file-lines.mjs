@@ -2,15 +2,31 @@ import stylelint from 'stylelint'
 
 export const MAX_FILE_LINES_DEFAULT = 400
 const ruleName = 'design/max-file-lines'
-const isPositiveInteger = value => Number.isSafeInteger(value) && value > 0
+/** @param {unknown} value */
+const isPositiveInteger = value => typeof value === 'number' && Number.isSafeInteger(value) && value > 0
+const messages = {
+  /**
+   * @param {number} max
+   * @param {number} count
+   */
+  expected: (max, count) => `Reduce file length to ${max} lines or fewer (found ${count}).`
+}
 
-export default stylelint.createPlugin(ruleName, maxLines => (root, result) => {
-  if (!stylelint.utils.validateOptions(result, ruleName, { actual: maxLines, possible: [isPositiveInteger] })) return
+/** @type {import('stylelint').RuleBase<number>} */
+const maxFileLines = maxLines => (root, result) => {
+  if (!stylelint.utils.validateOptions(result, ruleName, { actual: maxLines, possible: [isPositiveInteger] })) {
+    return
+  }
 
-  if (result.root.type === 'document' && result.root.first !== root) return
-  const source = root.source.input.document ?? root.source.input.css
+  if (result.root.type === 'document' && result.root.first !== root) {
+    return
+  }
+  const input = root.source?.input
+  const source = input?.document ?? input?.css
   const lineCount = source ? source.split(/\r\n?|\n/).length - Number(/[\r\n]$/.test(source)) : 0
-  if (lineCount <= maxLines) return
+  if (lineCount <= maxLines) {
+    return
+  }
 
   const firstExcessLine = { line: maxLines + 1, column: 1 }
   stylelint.utils.report({
@@ -19,6 +35,8 @@ export default stylelint.createPlugin(ruleName, maxLines => (root, result) => {
     node: root,
     start: firstExcessLine,
     end: firstExcessLine,
-    message: `Reduce file length to ${maxLines} lines or fewer (found ${lineCount}).`
+    message: messages.expected(maxLines, lineCount)
   })
-})
+}
+
+export default stylelint.createPlugin(ruleName, Object.assign(maxFileLines, { ruleName, messages }))
