@@ -1,0 +1,8 @@
+{% set pins %}{% include 'parts/integrations/tailwind-lint/package.json' %}{% endset -%}
+{% set tailwind = pins | from_yaml -%}
+    "@babel/core": "{{ tailwind.optionalDependencies['@babel/core'] }}",
+    "@babel/eslint-parser": "{{ tailwind.optionalDependencies['@babel/eslint-parser'] }}",
+    "vue-eslint-parser": "{{ tailwind.optionalDependencies['vue-eslint-parser'] }}",
+{% for name, version in tailwind.devDependencies | dictsort -%}
+{{ '\n' }}    "{{ name }}": "{{ version }}",
+{%- endfor -%}

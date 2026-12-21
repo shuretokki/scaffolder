@@ -11,7 +11,7 @@ status: Implementing
 
 ## Summary
 
-Nuxt and TypeScript share lint and analysis tools. Nuxt adds ESLint for Vue and Tailwind CSS.
+Nuxt and TypeScript share lint and analysis tools. Nuxt adds ESLint for Vue.
 
 ## Problem
 
@@ -25,7 +25,7 @@ Selecting Nuxt or TypeScript SHALL enable one set of oxlint, oxfmt, ast-grep, Se
 
 ### Additional Nuxt rules
 
-Nuxt SHALL configure ESLint with Nuxt rules, Vue accessibility rules, Tailwind CSS rules and type-checked TypeScript presets for app, server and test files. ESLint SHALL disable rules covered by oxlint. Nuxt apps own their package manifest and TypeScript settings.
+Nuxt SHALL configure ESLint with Nuxt rules, Vue accessibility rules and type-checked TypeScript presets for app, server and test files. ESLint SHALL disable rules covered by oxlint. Nuxt apps own their package manifest and TypeScript settings. [Tailwind source lint](../tailwind-lint/README.md) is an independent opt-in.
 
 ### Local and CI checks
 

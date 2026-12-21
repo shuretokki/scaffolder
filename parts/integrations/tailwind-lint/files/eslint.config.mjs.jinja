@@ -1,0 +1,66 @@
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+{% if framework == 'nuxt' -%}
+import tsParser from "@babel/eslint-parser";
+{% elif framework != 'sveltekit' -%}
+import htmlParser from "@html-eslint/parser";
+{% endif -%}
+import tailwind from "eslint-plugin-better-tailwindcss";
+{% if framework == 'nuxt' -%}
+import vueParser from "vue-eslint-parser";
+{% elif framework == 'sveltekit' -%}
+import { svelteLanguageOptions } from "./svelte-eslint.config.mjs";
+{% endif -%}
+
+{{ '\n' -}}
+const projectEntry = fileURLToPath(
+  new URL("../{{ 'app/assets/css/main.css' if framework == 'nuxt' else 'styles/tailwind.css' }}", import.meta.url),
+);
+const fallback = fileURLToPath(new URL("./tailwind-lint.css", import.meta.url));
+const entryPoint = existsSync(projectEntry) ? projectEntry : fallback;
+
+export default [
+  {
+    ignores: [
+      "**/.nuxt/",
+      "**/.nitro/",
+      "**/.output/",
+      "**/.svelte-kit/",
+      "**/build/",
+      "**/dist/",
+      "**/coverage/",
+    ],
+  },
+  {
+{% if framework == 'nuxt' -%}
+{{ '    ' }}files: ["**/*.vue"],
+    languageOptions: {
+      parser: vueParser,
+      parserOptions: {
+        parser: { ts: tsParser },
+        requireConfigFile: false,
+        babelOptions: {
+          babelrc: false,
+          configFile: false,
+          parserOpts: { plugins: ["typescript"] },
+        },
+      },
+    },
+{% elif framework == 'sveltekit' -%}
+{{ '    ' }}files: ["**/*.svelte"],
+    languageOptions: svelteLanguageOptions,
+{% else -%}
+{{ '    ' }}files: ["**/*.html"],
+    languageOptions: { parser: htmlParser },
+{% endif -%}
+{{ '    ' }}plugins: { "better-tailwindcss": tailwind },
+    settings: { "better-tailwindcss": { entryPoint } },
+    rules: {
+{% if framework == 'nuxt' -%}
+{{ '      ' }}"better-tailwindcss/no-concatenated-classes": "error",
+{% endif -%}
+{{ '      ' }}"better-tailwindcss/no-conflicting-classes": "error",
+      "better-tailwindcss/no-unknown-classes": "error",
+    },
+  },
+];

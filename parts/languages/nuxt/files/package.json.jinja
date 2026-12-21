@@ -1,6 +1,7 @@
 {% import 'parts/languages/js-toolchain/package-fields.jinja' as js with context -%}
+{% import 'parts/modules.jinja' as modules with context -%}
 {% set nuxt %}{% include 'parts/languages/nuxt/package.json' %}{% endset -%}
 {
   "private": true,
-{{ js.package_fields((nuxt | from_yaml).devDependencies) }}
+{{ js.package_fields((nuxt | from_yaml).devDependencies, dev_fragments=modules.fragments('nuxt-dev-dependencies.json.jinja', prefix='\n')) }}
 }
