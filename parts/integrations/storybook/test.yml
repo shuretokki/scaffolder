@@ -1,12 +1,14 @@
 answers:
   languages: [typescript]
-  framework: sveltekit
+  framework: nuxt
   integration_storybook: true
 contains:
   .storybook/main.js: '"@storybook/addon-a11y"'
   .config/storybook-eslint.config.mjs: 'storybook/csf-component'
   stories/CatalogButton.stories.js: 'component: CatalogButton'
-  package.json: '"@storybook/sveltekit": "11.0.7"'
+  .config/nuxt/package.json:
+    - '"@nuxtjs/storybook": "11.0.1"'
+    - '"@storybook-vue/nuxt": "11.0.1"'
   REUSE.toml: '".storybook/storybook.lock"'
   .gitignore: '/storybook-static/'
   justfile:
