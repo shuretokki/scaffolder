@@ -1,0 +1,15 @@
+{% import 'parts/modules.jinja' as modules with context -%}
+
+{% macro package_fields(pins, dependencies='', dev_fragments='') -%}
+{% set shared %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
+{% set extras = dev_fragments ~ modules.fragments('js-dev-dependencies.json.jinja', prefix='\n') -%}
+{% set tools = dict((shared | from_yaml).devDependencies, **pins) -%}
+{% set tools = dict(tools, **(('{' ~ extras ~ '}') | from_yaml)) -%}
+{% set scripts = ('{' ~ modules.fragments('package-scripts.json.jinja', prefix='\n') ~ '}') | from_yaml -%}
+{% if scripts %}  "scripts": {
+{% for name, cmd in scripts.items() %}    {{ name | tojson }}: {{ cmd | tojson }}{{ ',' if not loop.last else '' }}
+{% endfor %}  },
+{% endif %}{{ dependencies }}  "devDependencies": {
+{% for name, version in tools | dictsort %}    "{{ name }}": "{{ version }}"{{ ',' if not loop.last else '' }}
+{% endfor %}  }
+{%- endmacro %}

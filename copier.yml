@@ -134,6 +134,18 @@ integration_strict_styles:
     when: "{{ 'typescript' in languages or framework == 'nuxt' }}"
     default: false
 
+integration_asset_budget:
+    type: bool
+    help: Add a local compressed size budget for built assets in TypeScript or Nuxt projects.
+    when: "{{ 'typescript' in languages or framework == 'nuxt' }}"
+    default: false
+
+integration_css_report:
+    type: bool
+    help: Add local reports for compiled CSS in TypeScript or Nuxt projects.
+    when: "{{ 'typescript' in languages or framework == 'nuxt' }}"
+    default: false
+
 feature_modules:
     type: yaml
     when: false
