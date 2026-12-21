@@ -140,15 +140,20 @@ def test_contributing_documents_platform_and_clone_setup(render, windows, manage
         platforms=["windows" if windows else "linux"], management_tools=management
     )
     guide = (project / ".github/CONTRIBUTING.md").read_text()
+    agents = (project / "AGENTS.md").read_text()
     assert ("Native Windows requires PowerShell 7" in guide) is windows
     assert ("run recipes through `mise exec -- just`" in guide) is windows
+    for text in (guide, agents):
+        _, heading, setup = text.partition(" After cloning\n\n")
+        assert bool(heading) is management
+        if management:
+            bootstrap, skills = setup.split("\n\n", 1)[0].splitlines()
+            assert bootstrap.startswith("1. Run `just pm bootstrap`")
+            assert skills.startswith("2. Run `just pm skills --harness claude`")
     if management:
-        fresh_clone = next(
-            line for line in guide.splitlines() if "On a fresh clone" in line
-        )
-        assert fresh_clone.index("`just pm bootstrap`") < fresh_clone.index(
-            "`just pm ready`"
-        )
+        ready = "Run `just pm ready` to list ready issues."
+        assert ready in guide
+        assert guide.index("`just pm bootstrap`") < guide.index(ready)
     else:
         assert "`just pm bootstrap`" not in guide
         assert "`just pm ready`" not in guide
