@@ -1,0 +1,28 @@
+{
+  "color": {
+    "shared": {
+      "$type": "color",
+      "brand": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2, 0.4, 0.6],
+          "hex": "#336699"
+        }
+      },
+      "accent": {
+        "$value": "{color.shared.brand}"
+      }
+    }
+  },
+  "space": {
+    "shared": {
+      "unit": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      }
+    }
+  }
+}

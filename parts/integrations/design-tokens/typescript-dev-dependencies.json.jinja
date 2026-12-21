@@ -1,0 +1,4 @@
+{% set pins %}{% include 'parts/integrations/design-tokens/dev-dependencies.json' %}{% endset -%}
+{% for name, version in (pins | from_yaml) | dictsort -%}
+{{ '\n' }}    "{{ name }}": "{{ version }}",
+{%- endfor -%}

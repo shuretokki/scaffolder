@@ -1,0 +1,9 @@
+# Validate shared design tokens.
+[group("checks")]
+check-tokens:
+    bunx --no-install open-design-tokens tokens/shared.tokens.json
+
+# Generate CSS custom properties from shared design tokens.
+[group("build")]
+build-tokens: check-tokens
+    bunx --no-install style-dictionary build --config .config/style-dictionary.json

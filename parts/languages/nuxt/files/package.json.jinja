@@ -4,6 +4,10 @@
 {% if integration_strict_styles -%}
 {% set tools = dict(tools, **(shared | from_yaml).optionalDependencies) -%}
 {% endif -%}
+{% if 'integrations/design-tokens' in feature_modules -%}
+{% set tokens %}{% include 'parts/integrations/design-tokens/dev-dependencies.json' %}{% endset -%}
+{% set tools = dict(tools, **(tokens | from_yaml)) -%}
+{% endif -%}
 {
   "private": true,
   "devDependencies": {

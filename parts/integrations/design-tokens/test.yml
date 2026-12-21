@@ -1,0 +1,13 @@
+answers:
+  languages: [typescript]
+  integration_design_tokens: true
+contains:
+  .github/CONTRIBUTING.md: '### Shared design tokens'
+  .gitignore: '/generated/design-tokens/'
+  REUSE.toml: '"tokens/shared.tokens.json"'
+  justfile:
+    - 'check-tokens:'
+    - 'build-tokens: check-tokens'
+  package.json:
+    - '"open-design-tokens": "0.7.0"'
+    - '"style-dictionary": "5.8.1"'

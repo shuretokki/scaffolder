@@ -24,6 +24,8 @@
 {% if integration_mutation %}    "@stryker-mutator/core",
 {% endif %}    "dependency-cruiser",
 {% if framework == 'nuxt' or framework == 'sveltekit' %}    "eslint",
+{% endif %}{% if 'integrations/design-tokens' in feature_modules %}    "open-design-tokens",
+    "style-dictionary",
 {% endif %}{% if framework == 'nuxt' %}    "tsrs",
     "vue-tsc",
 {% endif %}{% if framework == 'sveltekit' %}    "svelte-check",
