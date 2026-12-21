@@ -25,7 +25,7 @@ Feature specifications for this project.
 | [Python lint and format checks](python-ruff/README.md) | Implementing | Python projects receive Ruff configuration and checks for lint and formatting. |
 | [Staged hooks](staged-hooks/README.md) | Implementing | Scaffolder contributors can install a pre-commit hook that checks staged changes through prek. |
 | [Strict styles](strict-styles/README.md) | Implementing | TypeScript and Nuxt projects can opt in to CSS and HTML linting and formatting checks. |
-| [Tailwind source lint](tailwind-lint/README.md) | Implementing | TypeScript and Nuxt projects can opt in to checks for conflicting and unknown Tailwind CSS utilities. |
+| [Tailwind source lint](tailwind-lint/README.md) | Implementing | Tailwind lint checks for conflicting and unknown Tailwind CSS utilities. Nuxt enables these checks by default. Other TypeScript projects can opt in. |
 | [Frontend asset budgets and CSS reports](frontend-asset-checks/README.md) | Implementing | TypeScript and Nuxt projects can opt in to compressed size budgets and compiled CSS reports. |
 
 ## Open Questions

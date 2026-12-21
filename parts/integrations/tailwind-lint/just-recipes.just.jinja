@@ -1,4 +1,7 @@
 [group("checks")]
 lint-tailwind:
-    node .config/tailwind-eslint.config.mjs
-    bunx --no-install eslint --config .config/tailwind-eslint.config.mjs "**/*.{{ {'nuxt': 'vue', 'sveltekit': 'svelte'}.get(framework, 'html') }}" --no-error-on-unmatched-pattern --max-warnings 0{{ "" -}}
+{% if framework == 'nuxt' -%}
+{{ '    ' }}{{ '{{' }} if path_exists("{{ 'nuxt.config.ts' if 'typescript' in languages else 'package.json' }}") == "true" { 'bunx --no-install eslint --config .config/tailwind-eslint.config.mjs "**/*.vue" --no-error-on-unmatched-pattern --max-warnings 0' } else { "echo 'Set up your Nuxt app and install dependencies to run this check.'" } {{ '}}' }}
+{%- else -%}
+{{ '    ' }}bunx --no-install eslint --config .config/tailwind-eslint.config.mjs "**/*.{{ 'svelte' if framework == 'sveltekit' else 'html' }}" --no-error-on-unmatched-pattern --max-warnings 0
+{%- endif -%}

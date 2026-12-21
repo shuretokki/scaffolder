@@ -27,6 +27,9 @@ NUXT_FILES = {
 }
 JS_FILES = safe_load((ROOT / "parts/languages/js-toolchain/files.yml").read_text())
 NUXT_CONFIGS = safe_load((ROOT / "parts/languages/nuxt/files.yml").read_text())
+TAILWIND_FILES = safe_load(
+    (ROOT / "parts/integrations/tailwind-lint/files.yml").read_text()
+)
 CHECKS = ("typecheck", "lint-ts", "test", "knip", "ast-grep")
 
 
@@ -170,8 +173,9 @@ def test_add_nuxt(copie, scratch_template, answers):
 
     git(project, "add", "-A")
     changed = set(git(project, "diff", "--cached", "--name-only").split())
-    assert JS_FILES.keys() | NUXT_CONFIGS.keys() <= changed
-    assert changed <= NUXT_FILES | JS_FILES.keys() | NUXT_CONFIGS.keys() | {
+    want = JS_FILES.keys() | NUXT_CONFIGS.keys() | TAILWIND_FILES.keys()
+    assert want <= changed
+    assert changed <= NUXT_FILES | want | {
         ".config/prek.yaml",
         ".github/renovate.json",
         "REUSE.toml",

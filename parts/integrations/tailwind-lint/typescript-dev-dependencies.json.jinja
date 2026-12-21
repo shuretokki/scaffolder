@@ -5,9 +5,6 @@
 {% set nuxt %}{% include 'parts/languages/nuxt/package.json' %}{% endset -%}
 {{ '\n' }}    "@html-eslint/parser": "{{ tailwind.optionalDependencies['@html-eslint/parser'] }}",
     "eslint": "{{ (nuxt | from_yaml).devDependencies.eslint }}",
-{%- elif framework == 'sveltekit' -%}
-{{ '\n' }}    "@babel/core": "{{ tailwind.optionalDependencies['@babel/core'] }}",
-    "@babel/eslint-parser": "{{ tailwind.optionalDependencies['@babel/eslint-parser'] }}",
 {%- endif -%}
 {% for name, version in tailwind.devDependencies | dictsort -%}
 {{ '\n' }}    "{{ name }}": "{{ version }}",

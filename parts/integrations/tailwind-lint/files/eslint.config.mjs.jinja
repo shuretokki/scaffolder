@@ -1,4 +1,4 @@
-import { closeSync, lstatSync, openSync, statSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 {% if framework == 'nuxt' -%}
 import tsParser from "@babel/eslint-parser";
@@ -16,13 +16,8 @@ import { svelteLanguageOptions } from "./svelte-eslint.config.mjs";
 const projectEntry = fileURLToPath(
   new URL("../{{ 'app/assets/css/main.css' if framework == 'nuxt' else 'styles/tailwind.css' }}", import.meta.url),
 );
-const entryPoint = lstatSync(projectEntry, { throwIfNoEntry: false })
-  ? projectEntry
-  : fileURLToPath(new URL("./tailwind-lint.css", import.meta.url));
-if (!statSync(entryPoint).isFile()) {
-  throw new Error(`Expected a Tailwind CSS file at ${entryPoint}`);
-}
-closeSync(openSync(entryPoint, "r"));
+const fallback = fileURLToPath(new URL("./tailwind-lint.css", import.meta.url));
+const entryPoint = existsSync(projectEntry) ? projectEntry : fallback;
 
 export default [
   {

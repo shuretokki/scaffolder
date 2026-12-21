@@ -1,12 +1,9 @@
-{% if integration_tailwind_lint -%}
 import tsParser from "@babel/eslint-parser";
-{% endif -%}
 import svelte from "eslint-plugin-svelte";
 import svelteParser from "svelte-eslint-parser";
 
 const svelteFiles = ["**/*.svelte"];
-{% if integration_tailwind_lint -%}
-{{ '\n' -}}
+
 export const svelteLanguageOptions = {
   parser: svelteParser,
   parserOptions: {
@@ -19,8 +16,7 @@ export const svelteLanguageOptions = {
     },
   },
 };
-{% endif -%}
-{{ '\n' -}}
+
 export default [
   ...svelte.configs.recommended.map((config) => ({
     ...config,
@@ -28,12 +24,6 @@ export default [
   })),
   {
     files: svelteFiles,
-{% if integration_tailwind_lint -%}
-{{ '    ' }}languageOptions: svelteLanguageOptions,
-{% else -%}
-{{ '    ' }}languageOptions: {
-      parser: svelteParser,
-    },
-{% endif -%}
-{{ '  ' }}},
+    languageOptions: svelteLanguageOptions,
+  },
 ];

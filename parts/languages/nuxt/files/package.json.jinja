@@ -1,17 +1,7 @@
 {% import 'parts/languages/js-toolchain/package-fields.jinja' as js with context -%}
+{% import 'parts/modules.jinja' as modules with context -%}
 {% set nuxt %}{% include 'parts/languages/nuxt/package.json' %}{% endset -%}
-{% set tools = (nuxt | from_yaml).devDependencies -%}
-{% if integration_tailwind_lint -%}
-{% set pins %}{% include 'parts/integrations/tailwind-lint/package.json' %}{% endset -%}
-{% set tailwind = pins | from_yaml -%}
-{% set tools = dict(tools, **tailwind.devDependencies) -%}
-{% set tools = dict(tools, **{
-  '@babel/core': tailwind.optionalDependencies['@babel/core'],
-  '@babel/eslint-parser': tailwind.optionalDependencies['@babel/eslint-parser'],
-  'vue-eslint-parser': tailwind.optionalDependencies['vue-eslint-parser'],
-}) -%}
-{% endif -%}
 {
   "private": true,
-{{ js.package_fields(tools) }}
+{{ js.package_fields((nuxt | from_yaml).devDependencies, dev_fragments=modules.fragments('nuxt-dev-dependencies.json.jinja', prefix='\n')) }}
 }

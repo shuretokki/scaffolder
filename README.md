@@ -77,6 +77,7 @@ Copier asks for the project settings:
 | `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
 | `integration_effect_backend` | Adds a standalone Effect HTTP API under `backend/` for TypeScript, including SvelteKit. Default: off. |
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
+| `integration_tailwind_lint` | Checks [Tailwind CSS utilities](docs/spec/features/tailwind-lint/README.md) in TypeScript or Nuxt projects. Default: on for Nuxt, off otherwise |
 | `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 | `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 
@@ -102,7 +103,7 @@ Start with a clean Git checkout of the rendered project:
 copier update --answers-file .config/.copier.yml
 ```
 
-Copier reads your answers file name from your update command. Rendered projects pass this flag through `just update`. Projects rendered before 0.1.15 keep answers in `.copier-answers.yml`. Omit this flag when Copier needs to read that older file. Use this flag once your project stores its answers in `.config/.copier.yml`.
+Copier reads your answers file name from your update command. Rendered projects pass this flag through `just update`. Projects rendered before 0.1.15 keep answers in `.copier-answers.yml`. Run your first update without this flag. Copier reads that file and writes `.config/.copier.yml` in its place. Use this flag for later updates.
 
 If your saved template revision still declares setup tasks, review that revision
 first. Copier requires `--trust` for that one update even when `--skip-tasks`
@@ -110,10 +111,6 @@ prevents task execution. Pass both flags together when updating to the task-free
 release. Review the diff before committing the update.
 
 When moving from a release before 0.1.14 to 0.1.14 or later, review this option migration and pass `--trust`. Copier keeps browser and mutation testing enabled for existing TypeScript projects unless you supply different answers.
-
-When updating a Nuxt project across 0.1.21, review `copier.yml` and `parts/migrate-split-options.py`, then pass `--trust` to authorize this migration. Use `copier update --answers-file .config/.copier.yml --trust` for a project that already uses that path. To opt out, add `--data integration_tailwind_lint=false`.
-
-Projects still using `.copier-answers.yml` can hit an existing migration issue. Copier reads that file to find your old revision, but older before-migrations can try to open `.config/.copier.yml` before Copier creates it. Check which answers file your project uses before updating across these releases.
 
 If you rendered your project before the template removed devenv, run `nix develop` after updating to enter the new tool shell.
 If you use direnv, allow the updated `.envrc`, which runs `use flake`.

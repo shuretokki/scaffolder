@@ -1,6 +1,6 @@
 {% set pins %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
 {% set ignored = ['@ast-grep/cli']
-    + (['@babel/core'] if integration_tailwind_lint and framework in ['nuxt', 'sveltekit'] else [])
+    + (['@babel/core'] if framework == 'sveltekit' or (framework == 'nuxt' and integration_tailwind_lint) else [])
     + ['@commitlint/cli']
     + (['@stryker-mutator/core'] if integration_mutation else [])
     + ['dependency-cruiser']
