@@ -8,6 +8,7 @@
     + (['eslint'] if framework in ['nuxt', 'sveltekit'] or integration_tailwind_lint else [])
     + (['tsrs', 'vue-tsc'] if framework == 'nuxt' else [])
     + (['svelte-check', '@sveltejs/ts-content-mapper'] if framework == 'sveltekit' else [])
+    + (['open-design-tokens', 'style-dictionary'] if 'integrations/design-tokens' in feature_modules else [])
     + ['oxfmt'] -%}
 {
   "$schema": "https://unpkg.com/knip@{{ (pins | from_yaml).devDependencies.knip }}/schema.json",
