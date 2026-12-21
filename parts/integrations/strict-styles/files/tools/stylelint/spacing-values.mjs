@@ -25,7 +25,7 @@ export const usePolicy = {
 }
 
 function isLadderLength(node) {
-  if (node.type !== 'Dimension') return false
+  if (node.type !== 'Dimension') {return false}
   const unit = keyword(node.unit)
   const value = Number(node.value)
   return (unit === 'px' && SPACING_LADDER_PX.has(value))
@@ -47,7 +47,7 @@ function isSpacingIdentifier(node) {
 /** Check for one spacing token reference with no fallback. */
 export function isSpacingAlias(value) {
   const [ref, extra] = value.children.toArray()
-  if (!ref || extra || !isVariable(ref)) return false
+  if (!ref || extra || !isVariable(ref)) {return false}
   const [name, comma] = ref.children.toArray()
   return !comma && isSpacingIdentifier(name)
 }
@@ -67,37 +67,37 @@ function spacingSequence(terms, policy) {
 
 function calculation(terms, policy) {
   return terms.length % 2 === 1 && terms.every((node, index) => {
-    if (index % 2 === 1) return node.type === 'Operator' && mathOperators.has(node.value)
-    if (node.type === 'Parentheses') return calculation(node.children.toArray(), policy)
+    if (index % 2 === 1) {return node.type === 'Operator' && mathOperators.has(node.value)}
+    if (node.type === 'Parentheses') {return calculation(node.children.toArray(), policy)}
     return node.type === 'Number' || node.type === 'Percentage'
       || policy.literalLength(node) || functionTerm(node, policy, calculation)
   })
 }
 
 function functionTerm(node, policy, fallbackGrammar) {
-  if (node.type !== 'Function') return false
+  if (node.type !== 'Function') {return false}
   const terms = node.children.toArray()
   if (isVariable(node)) {
     const [name, comma, fallback] = terms
-    if (!isSpacingIdentifier(name)) return false
+    if (!isSpacingIdentifier(name)) {return false}
     return terms.length === 1 || (terms.length === 3 && isComma(comma) && fallback.type === 'Value'
       && fallbackGrammar(fallback.children.toArray(), policy))
   }
 
   const name = keyword(node.name)
   const arity = mathArity.get(name)
-  if (!arity) return false
+  if (!arity) {return false}
 
   const args = [[]]
   for (const term of terms) {
-    if (isComma(term)) args.push([])
-    else args.at(-1).push(term)
+    if (isComma(term)) {args.push([])}
+    else {args.at(-1).push(term)}
   }
-  if (args.length < arity.min || args.length > arity.max) return false
+  if (args.length < arity.min || args.length > arity.max) {return false}
 
   const fluidIndex = args.findIndex(([term]) => term && isFluidLength(term))
-  if (fluidIndex === -1) return args.every(argument => calculation(argument, policy))
-  if (name === 'calc' || (name === 'clamp' && fluidIndex !== 1)) return false
+  if (fluidIndex === -1) {return args.every(argument => calculation(argument, policy))}
+  if (name === 'calc' || (name === 'clamp' && fluidIndex !== 1)) {return false}
 
   return args.every(([term, ...rest], index) => term && rest.length === 0 && (
     index === fluidIndex || policy.literalLength(term) || (isVariable(term) && functionTerm(term, policy, calculation))

@@ -171,13 +171,13 @@ def test_tailwind_update_legacy_nuxt(
         encoding="utf-8",
     )
     commit_all(src, "Render legacy Nuxt lint configuration")
-    git(src, "tag", "v0.1.19")
+    git(src, "tag", "v0.1.20")
     run_copy(
         str(src),
         dst,
         data={**answers, "framework": "nuxt"},
         defaults=True,
-        vcs_ref="v0.1.19",
+        vcs_ref="v0.1.20",
     )
     path = dst / ANSWERS
     saved = safe_load(path.read_text("utf-8"))
@@ -198,7 +198,7 @@ def test_tailwind_update_legacy_nuxt(
     base.write_bytes(base_bytes)
     manifest.write_text(pins, encoding="utf-8")
     commit_all(src, "Split Tailwind rules from Nuxt ESLint")
-    git(src, "tag", "v0.1.20")
+    git(src, "tag", "v0.1.21")
     run_update(
         answers_file=ANSWERS,
         dst_path=dst,
@@ -206,7 +206,7 @@ def test_tailwind_update_legacy_nuxt(
         defaults=True,
         overwrite=True,
         unsafe=True,
-        vcs_ref="v0.1.20",
+        vcs_ref="v0.1.21",
     )
     enabled = opt_out is None
     assert safe_load(path.read_text("utf-8"))[QUESTION] is enabled
@@ -231,7 +231,7 @@ def test_tailwind_update_legacy_nuxt(
             data={QUESTION: False},
             defaults=True,
             overwrite=True,
-            vcs_ref="v0.1.20",
+            vcs_ref="v0.1.21",
         )
         assert safe_load(path.read_text("utf-8"))[QUESTION] is False
         assert entry.read_bytes() == css

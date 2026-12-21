@@ -1,9 +1,6 @@
-{% set shared %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
+{% import 'parts/languages/js-toolchain/package-fields.jinja' as js with context -%}
 {% set nuxt %}{% include 'parts/languages/nuxt/package.json' %}{% endset -%}
-{% set tools = dict((shared | from_yaml).devDependencies, **(nuxt | from_yaml).devDependencies) -%}
-{% if integration_strict_styles -%}
-{% set tools = dict(tools, **(shared | from_yaml).optionalDependencies) -%}
-{% endif -%}
+{% set tools = (nuxt | from_yaml).devDependencies -%}
 {% if integration_tailwind_lint -%}
 {% set pins %}{% include 'parts/integrations/tailwind-lint/package.json' %}{% endset -%}
 {% set tailwind = pins | from_yaml -%}
@@ -16,7 +13,5 @@
 {% endif -%}
 {
   "private": true,
-  "devDependencies": {
-{% for name, version in tools | dictsort %}    "{{ name }}": "{{ version }}"{{ ',' if not loop.last else '' }}
-{% endfor %}  }
+{{ js.package_fields(tools) }}
 }

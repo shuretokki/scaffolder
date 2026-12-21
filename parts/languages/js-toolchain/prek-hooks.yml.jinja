@@ -4,13 +4,15 @@
         language: system
         entry: just lint-ts
         files: '(^|/)[^/]+\.(?:[cm]?[jt]s|[jt]sx|jsonc?{% if framework == 'nuxt' %}|vue|css{% endif %})$|^bun\.lock$'
-        pass_filenames: false
+{% if 'integrations/effect-backend' in feature_modules %}        exclude: '^backend/'
+{% endif %}        pass_filenames: false
       - id: typecheck
         name: TypeScript types
         language: system
         entry: just typecheck
         files: '(^|/)[^/]+\.(?:[cm]?ts|tsx|json{% if framework == 'nuxt' %}|vue{% endif %})$|^bun\.lock$'
-        pass_filenames: false
+{% if 'integrations/effect-backend' in feature_modules %}        exclude: '^backend/'
+{% endif %}        pass_filenames: false
       - id: commitlint
         name: Conventional Commits
         language: system

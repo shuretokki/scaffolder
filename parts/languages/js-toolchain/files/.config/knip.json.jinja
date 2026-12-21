@@ -1,4 +1,13 @@
 {% set pins %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
+{% set ignored = ['@ast-grep/cli']
+    + (['@babel/core'] if integration_tailwind_lint and framework in ['nuxt', 'sveltekit'] else [])
+    + ['@commitlint/cli']
+    + (['@stryker-mutator/core'] if integration_mutation else [])
+    + ['dependency-cruiser']
+    + (['eslint'] if framework in ['nuxt', 'sveltekit'] or integration_tailwind_lint else [])
+    + (['tsrs', 'vue-tsc'] if framework == 'nuxt' else [])
+    + (['svelte-check', '@sveltejs/ts-content-mapper'] if framework == 'sveltekit' else [])
+    + ['oxfmt'] -%}
 {
   "$schema": "https://unpkg.com/knip@{{ (pins | from_yaml).devDependencies.knip }}/schema.json",
   "entry": [
@@ -19,17 +28,8 @@
 {% else %}  "project": ["{{ '{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}' if framework == 'nuxt' else '{src,test}/**/*.{ts,tsx,mts,cts}' }}", ".config/oxlint*"],
 {% endif %}  "commitlint": { "config": [".config/commitlint.config.ts"] },
 {% if integration_e2e %}  "playwright": { "config": [".config/playwright.config.ts"] },
-{% endif %}  "ignoreDependencies": [
-    "@ast-grep/cli",
-{% if integration_tailwind_lint and framework in ['nuxt', 'sveltekit'] %}    "@babel/core",
-{% endif %}    "@commitlint/cli",
-{% if integration_mutation %}    "@stryker-mutator/core",
-{% endif %}    "dependency-cruiser",
-{% if framework == 'nuxt' or framework == 'sveltekit' or integration_tailwind_lint %}    "eslint",
-{% endif %}{% if framework == 'nuxt' %}    "tsrs",
-    "vue-tsc",
-{% endif %}{% if framework == 'sveltekit' %}    "svelte-check",
-    "@sveltejs/ts-content-mapper",
-{% endif %}    "oxfmt"
-  ]
-}
+{% endif %}{% if ignored | length > 4 %}  "ignoreDependencies": [
+{% for name in ignored %}    {{ name | tojson }}{{ ',' if not loop.last else '' }}
+{% endfor %}  ]
+{% else %}  "ignoreDependencies": {{ ignored | tojson }}
+{% endif %}}

@@ -1,0 +1,6 @@
+[
+  /* if this array is empty, Size Limit exits with an error.
+     Replace this example with your built file path and budget.
+     { "path": "dist/example.js", "limit": "10 kB" }
+  */
+]

@@ -1,17 +1,12 @@
 {% import 'parts/modules.jinja' as modules with context -%}
-{% set pins %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
-{% set tools = (pins | from_yaml).devDependencies -%}
+{% import 'parts/languages/js-toolchain/package-fields.jinja' as js with context -%}
+{% set extras = modules.fragments('typescript-dev-dependencies.json.jinja')
+    ~ modules.fragments('typescript-sample-dev-dependencies.json.jinja', prefix='\n') -%}
 {
   "name": {{ project_name | tojson }},
   "private": true,
   "type": "module",
-{{ modules.fragments('typescript-dependencies.json.jinja') }}  "devDependencies": {
-{% for name, version in tools.items() if name.startswith('@') and name != '@types/bun' %}    "{{ name }}": "{{ version }}",{% if not loop.last %}{{ '\n' }}{% endif %}{% endfor %}{{ modules.fragments('typescript-dev-dependencies.json.jinja') }}
-    "@types/bun": "{{ tools['@types/bun'] }}",
-    "dependency-cruiser": "{{ tools['dependency-cruiser'] }}",
-{{ modules.fragments('typescript-sample-dev-dependencies.json.jinja') }}{% for name, version in tools.items() if not name.startswith('@') and name != 'dependency-cruiser' %}    "{{ name }}": "{{ version }}",
-{% endfor %}    "typescript": "7.1.1-rc"
-  },
+{{ js.package_fields({'typescript': '7.1.1-rc'}, modules.fragments('typescript-dependencies.json.jinja'), extras) }},
   "overrides": {
     "minimatch": "11.0.10",
     "qs": "6.16.1"

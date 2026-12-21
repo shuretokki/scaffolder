@@ -75,7 +75,10 @@ Copier asks for the project settings:
 | `github_repo`        | GitHub repository as `owner/name` for Knope to open the release pull request. Required when `release` is on. No default                   |
 | `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
 | `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
+| `integration_effect_backend` | Adds a standalone Effect HTTP API under `backend/` for TypeScript, including SvelteKit. Default: off. |
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
+| `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
@@ -88,7 +91,8 @@ Then set up the rendered project:
 3. If you enabled agent setup, make sure `dotagents` is available and run `just agents init` to create `agents.toml`.
 4. Run `just hooks` to install the pre-commit hook, then run `just check` to check the project.
 
-`.github/CONTRIBUTING.md` lists the commands and the file to edit for each task.
+Your project's `.github/CONTRIBUTING.md` lists commands and files for common tasks.
+TypeScript and Nuxt projects also receive [Optional frontend tooling](parts/languages/js-toolchain/contributing.md.jinja) in that guide.
 
 ### Update a project
 
@@ -107,7 +111,7 @@ release. Review the diff before committing the update.
 
 When moving from a release before 0.1.14 to 0.1.14 or later, review this option migration and pass `--trust`. Copier keeps browser and mutation testing enabled for existing TypeScript projects unless you supply different answers.
 
-When updating a Nuxt project across 0.1.20, review `copier.yml` and `parts/migrate-split-options.py`, then pass `--trust` to authorize this migration. Use `copier update --answers-file .config/.copier.yml --trust` for a project that already uses that path. To opt out, add `--data integration_tailwind_lint=false`.
+When updating a Nuxt project across 0.1.21, review `copier.yml` and `parts/migrate-split-options.py`, then pass `--trust` to authorize this migration. Use `copier update --answers-file .config/.copier.yml --trust` for a project that already uses that path. To opt out, add `--data integration_tailwind_lint=false`.
 
 Projects still using `.copier-answers.yml` can hit an existing migration issue. Copier reads that file to find your old revision, but older before-migrations can try to open `.config/.copier.yml` before Copier creates it. Check which answers file your project uses before updating across these releases.
 

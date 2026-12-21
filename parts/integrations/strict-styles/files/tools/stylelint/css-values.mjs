@@ -18,7 +18,7 @@ export function parseValue(value) {
       onParseError(error) { throw error }
     })
   } catch (error) {
-    if (error.name !== 'SyntaxError') throw error
+    if (error.name !== 'SyntaxError') {throw error}
     return null
   }
 }
@@ -37,9 +37,9 @@ export function hasLiteral(value, { lengths = false, hex = false }) {
 }
 
 function isTokenBlock(node, selector) {
-  if (node?.type !== 'rule' || !selector.test(node.selector.trim())) return false
+  if (node?.type !== 'rule' || !selector.test(node.selector.trim())) {return false}
   let parent = node.parent
-  while (parent?.type === 'atrule') parent = parent.parent
+  while (parent?.type === 'atrule') {parent = parent.parent}
   return parent?.type === 'root'
 }
 
@@ -48,7 +48,7 @@ function isTopLevelTheme(node) {
 }
 
 export function isTokenDefinitionBlock(node, file, tokenFiles) {
-  if (!file) return false
+  if (!file) {return false}
   if (resolve(file) === resolve(tokenFiles.theme)) {
     return isTokenBlock(node, /^(?::root|\.dark)$/i) || isTopLevelTheme(node)
   }
