@@ -1,2 +1,2 @@
-.config/svelte-eslint.config.mjs: files/eslint.config.mjs
+.config/svelte-eslint.config.mjs: files/eslint.config.mjs.jinja
 tsconfig.svelte.json: files/tsconfig.svelte.json

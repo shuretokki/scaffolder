@@ -1,0 +1,39 @@
+{% if integration_tailwind_lint -%}
+import tsParser from "@babel/eslint-parser";
+{% endif -%}
+import svelte from "eslint-plugin-svelte";
+import svelteParser from "svelte-eslint-parser";
+
+const svelteFiles = ["**/*.svelte"];
+{% if integration_tailwind_lint -%}
+{{ '\n' -}}
+export const svelteLanguageOptions = {
+  parser: svelteParser,
+  parserOptions: {
+    parser: { ts: tsParser },
+    requireConfigFile: false,
+    babelOptions: {
+      babelrc: false,
+      configFile: false,
+      parserOpts: { plugins: ["typescript"] },
+    },
+  },
+};
+{% endif -%}
+{{ '\n' -}}
+export default [
+  ...svelte.configs.recommended.map((config) => ({
+    ...config,
+    files: svelteFiles,
+  })),
+  {
+    files: svelteFiles,
+{% if integration_tailwind_lint -%}
+{{ '    ' }}languageOptions: svelteLanguageOptions,
+{% else -%}
+{{ '    ' }}languageOptions: {
+      parser: svelteParser,
+    },
+{% endif -%}
+{{ '  ' }}},
+];

@@ -4,6 +4,16 @@
 {% if integration_strict_styles -%}
 {% set tools = dict(tools, **(shared | from_yaml).optionalDependencies) -%}
 {% endif -%}
+{% if integration_tailwind_lint -%}
+{% set pins %}{% include 'parts/integrations/tailwind-lint/package.json' %}{% endset -%}
+{% set tailwind = pins | from_yaml -%}
+{% set tools = dict(tools, **tailwind.devDependencies) -%}
+{% set tools = dict(tools, **{
+  '@babel/core': tailwind.optionalDependencies['@babel/core'],
+  '@babel/eslint-parser': tailwind.optionalDependencies['@babel/eslint-parser'],
+  'vue-eslint-parser': tailwind.optionalDependencies['vue-eslint-parser'],
+}) -%}
+{% endif -%}
 {
   "private": true,
   "devDependencies": {

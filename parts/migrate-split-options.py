@@ -7,15 +7,15 @@ from yaml import safe_dump, safe_load
 
 def migrate_answers(
     path: Path,
-    language: str | None = None,
+    selection: str | None = None,
     questions: list[str] | None = None,
 ) -> None:
     """Migrate saved answers to current framework and integration choices.
 
     Args:
         path: Copier answers file to update.
-        language: Legacy language that enables split integration answers.
-        questions: Split integration answers to seed for legacy language.
+        selection: Legacy language or `framework:<name>` to match.
+        questions: Split integration answers to seed when selection matches.
     """
     answers = safe_load(path.read_text(encoding="utf-8")) or {}
     languages = answers.get("languages", []) or []
@@ -29,7 +29,7 @@ def migrate_answers(
 
     migrated = {**answers, "languages": languages, "framework": framework or "none"}
     migrated.pop("integration_svelte", None)
-    if language is not None and language in languages:
+    if selection in languages or selection == f"framework:{framework}":
         for question in questions or []:
             migrated.setdefault(question, True)
     if migrated == answers:
@@ -50,6 +50,6 @@ def migrate_answers(
 
 if __name__ == "__main__":
     answers_file, *migration_args = sys.argv[1:]
-    language = migration_args[0] if migration_args else None
+    selection = migration_args[0] if migration_args else None
     questions = migration_args[1:]
-    migrate_answers(Path(answers_file), language, questions)
+    migrate_answers(Path(answers_file), selection, questions)

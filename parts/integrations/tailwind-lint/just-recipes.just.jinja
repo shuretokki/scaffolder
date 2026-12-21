@@ -1,0 +1,4 @@
+[group("checks")]
+lint-tailwind:
+    node .config/tailwind-eslint.config.mjs
+    bunx --no-install eslint --config .config/tailwind-eslint.config.mjs "**/*.{{ {'nuxt': 'vue', 'sveltekit': 'svelte'}.get(framework, 'html') }}" --no-error-on-unmatched-pattern --max-warnings 0{{ "" -}}

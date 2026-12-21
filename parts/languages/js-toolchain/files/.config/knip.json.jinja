@@ -7,7 +7,8 @@
 {% endif %}    ".config/oxlint.config.ts",
     ".config/oxlint-plugin.mjs"{% if integration_strict_styles %},
     "htmlvalidate.config.mjs",
-    "stylelint.config.mjs"{% endif %}{% if framework == 'sveltekit' %},
+    "stylelint.config.mjs"{% endif %}{% if integration_tailwind_lint %},
+    ".config/tailwind-eslint.config.mjs"{% endif %}{% if framework == 'sveltekit' %},
     ".config/svelte-eslint.config.mjs"{% endif %}
   ],
 {% if framework == 'nuxt' and 'typescript' in languages %}  "project": [
@@ -20,10 +21,11 @@
 {% if integration_e2e %}  "playwright": { "config": [".config/playwright.config.ts"] },
 {% endif %}  "ignoreDependencies": [
     "@ast-grep/cli",
-    "@commitlint/cli",
+{% if integration_tailwind_lint and framework in ['nuxt', 'sveltekit'] %}    "@babel/core",
+{% endif %}    "@commitlint/cli",
 {% if integration_mutation %}    "@stryker-mutator/core",
 {% endif %}    "dependency-cruiser",
-{% if framework == 'nuxt' or framework == 'sveltekit' %}    "eslint",
+{% if framework == 'nuxt' or framework == 'sveltekit' or integration_tailwind_lint %}    "eslint",
 {% endif %}{% if framework == 'nuxt' %}    "tsrs",
     "vue-tsc",
 {% endif %}{% if framework == 'sveltekit' %}    "svelte-check",
