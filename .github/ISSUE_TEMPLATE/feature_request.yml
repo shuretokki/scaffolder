@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a change to Scaffolder or the files it renders.
+title: "FEATURE TITLE"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues before submitting a request. Replace the title with a short summary of the feature.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Requested change
+      description: Describe what Scaffolder should do or which files it should render differently.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem to solve
+      description: Explain which problem the change solves and which projects or platforms it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how the change could work, if you have an idea.

@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/idea-specification
-status: Draft
+status: Approved
 ---
 
 # Idea: Fix native Windows setup and checks
 
-**Status:** Draft
+**Status:** Approved
 **Date:** 2026-12-06
 **Owner:** shuretokki
 **Promotes To:** —

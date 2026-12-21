@@ -37,7 +37,12 @@ Running `copier update` SHALL add the three files to an older project without ov
 
 ### Licence credit stays accurate
 
-This repository SHALL credit the Contributor Covenant text as CC-BY-SA-4.0 and the other community files as MIT. `reuse lint` SHALL pass.
+This repository SHALL credit the Contributor Covenant text as CC-BY-SA-4.0 and the other rendered community files as MIT. `reuse lint` SHALL pass.
+
+### Scaffolder ships its own community health files
+
+The Scaffolder repository SHALL ship its own security policy, pull request template, and issue forms for bug reports, feature requests, and documentation requests.
+Its issue chooser SHALL allow blank issues and link to GitHub private vulnerability reporting.
 
 ## Acceptance Criteria
 
@@ -76,6 +81,13 @@ This repository SHALL credit the Contributor Covenant text as CC-BY-SA-4.0 and t
 - **WHEN** `reuse lint` runs on the repository.
 - **THEN** it exits 0.
 - **AND** `CODE_OF_CONDUCT.md.jinja` reports CC-BY-SA-4.0, not MIT.
+
+### Contributors use Scaffolder's repository files
+
+- **WHEN** a contributor inspects the Scaffolder repository's `.github/` directory.
+- **THEN** the security policy names the latest release as the only supported version and directs reports to GitHub private vulnerability reporting.
+- **AND** the pull request template lists the spec, checks, and render comparison for template changes.
+- **AND** the issue configuration offers bug, feature, and documentation forms, keeps blank issues available, and links to private vulnerability reporting.
 
 ## Open Questions
 

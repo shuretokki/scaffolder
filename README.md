@@ -14,6 +14,8 @@ Copier template for new projects: checks, CI, and community files.
 
 ## Security
 
+See the [Scaffolder security policy](.github/SECURITY.md) for supported releases and private vulnerability reporting.
+
 Rendered projects use gitleaks to scan for committed secrets and zizmor to audit GitHub Actions workflows for unsafe patterns.
 The workflows pin actions to full commit SHAs, and `pinact` checks those pins.
 Enable Renovate to get updates for dependencies and action pins.
@@ -32,22 +34,19 @@ See [GitHub's guide to configuring private vulnerability reporting](https://docs
 Every new repository needs the same files. These are CI, linters, a licence check, a secret scan and a code of conduct. You also need a way to update them later.
 Copier renders the files from one source. Run `copier update` to bring later changes into a rendered project.
 
-You can install the tools in 2 ways:
-
-- Nix route: `nix develop` provides the tools. On Windows, use WSL2.
-- Non-Nix route: `mise` and `just` provide the tools on native Windows and on systems without Nix.
-
 ## Install
 
 You need `git` and [Copier](https://copier.readthedocs.io) 9.5 or later.
 
-To work on the template itself, clone it and open the default shell. For a smaller shell with Copier and Git, run `nix develop .#copier`.
+To work on the template itself, clone it and let [mise](https://mise.jdx.dev) install the pinned tools, including `just`. This works on Linux, macOS and native Windows.
 
 ```sh
 git clone https://github.com/shuretokki/scaffolder
 cd scaffolder
-nix develop
+mise install
 ```
+
+With Nix, open the default shell instead: `nix develop`. For a smaller shell with Copier and Git, run `nix develop .#copier`. On Windows, use WSL2 for Nix.
 
 ## Usage
 
@@ -65,7 +64,9 @@ Copier asks for the project settings:
 | `description`        | One sentence that says what the project does                                                                                              |
 | `conduct_contact`    | Address or link for conduct reports. It must receive mail                                                                                 |
 | `platforms`          | `linux`, `macos` and `windows`. Default: `linux`                                                                                          |
-| `languages`          | `typescript` (Bun), `python` or `nuxt` (Bun). Default: none                                                                               |
+| `languages`          | `typescript` (Bun) or `python`. Default: none                                                                                            |
+| `framework`          | `none`, `nuxt` or `sveltekit`. Default: `none`                                                                                            |
+| `skip_typescript_sample` | Leaves out the TypeScript starter source file and its sample unit test. Default: off                                                 |
 | `management_tools`   | Adds SpecScore, `bd` and the `pm` Just module. Default: on                                                                                |
 | `agent_setup`        | Adds the `agents` Just module for dotagents. Default: off                                                                                 |
 | `docker_development` | Adds a Nix-built Linux development image for checks in Docker or Podman. Default: off                                                     |
@@ -73,6 +74,12 @@ Copier asks for the project settings:
 | `release`            | Adds Knope with a release pull request and a tag workflow. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
 | `github_repo`        | GitHub repository as `owner/name` for Knope to open the release pull request. Required when `release` is on. No default                   |
 | `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
+| `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
+| `integration_effect_backend` | Adds a standalone Effect HTTP API under `backend/` for TypeScript, including SvelteKit. Default: off. |
+| `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
+| `integration_tailwind_lint` | Checks [Tailwind CSS utilities](docs/spec/features/tailwind-lint/README.md) in TypeScript or Nuxt projects. Default: on for Nuxt, off otherwise |
+| `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
@@ -85,20 +92,25 @@ Then set up the rendered project:
 3. If you enabled agent setup, make sure `dotagents` is available and run `just agents init` to create `agents.toml`.
 4. Run `just hooks` to install the pre-commit hook, then run `just check` to check the project.
 
-`.github/CONTRIBUTING.md` lists the commands and the file to edit for each task.
+Your project's `.github/CONTRIBUTING.md` lists commands and files for common tasks.
+TypeScript and Nuxt projects also receive [Optional frontend tooling](parts/languages/js-toolchain/contributing.md.jinja) in that guide.
 
 ### Update a project
 
 Start with a clean Git checkout of the rendered project:
 
 ```sh
-copier update
+copier update --answers-file .config/.copier.yml
 ```
+
+Copier reads your answers file name from your update command. Rendered projects pass this flag through `just update`. Projects rendered before 0.1.15 keep answers in `.copier-answers.yml`. Run your first update without this flag. Copier reads that file and writes `.config/.copier.yml` in its place. Use this flag for later updates.
 
 If your saved template revision still declares setup tasks, review that revision
 first. Copier requires `--trust` for that one update even when `--skip-tasks`
 prevents task execution. Pass both flags together when updating to the task-free
 release. Review the diff before committing the update.
+
+When moving from a release before 0.1.14 to 0.1.14 or later, review this option migration and pass `--trust`. Copier keeps browser and mutation testing enabled for existing TypeScript projects unless you supply different answers.
 
 If you rendered your project before the template removed devenv, run `nix develop` after updating to enter the new tool shell.
 If you use direnv, allow the updated `.envrc`, which runs `use flake`.
@@ -125,6 +137,8 @@ To contribute:
 1. Work on a branch named `type/short-topic`.
 2. Write commit messages in Conventional Commits form.
 3. Run `just check` before you push.
+
+Run `just hooks` to install the pre-commit checks for spelling, workflows, YAML, Markdown, secrets, and license metadata.
 
 Write a change spec under `docs/spec/` before work that alters tools, recipes or checks. Use `docs/` as the SpecScore project root and validate the spec with `just pm validate`.
 See [the contributor guide](.github/CONTRIBUTING.md) to add a template module.
@@ -195,7 +209,7 @@ with rootless Podman or `--user "$(id -u):$(id -g)"` with Docker on Linux.
 
 ## License
 
-This project is licensed under the **MIT**, **Apache-2.0**, or **CC0-1.0** license, depending on the file. The Code of Conduct is licensed under **CC-BY-SA-4.0**.
+This project is licensed under the **MIT**, **Apache-2.0**, or **CC0-1.0** license, depending on the file. The root [`LICENSE`](./LICENSE) file holds the Apache-2.0 text that covers the project's own code and documentation. The Code of Conduct is licensed under **CC-BY-SA-4.0**.
 
 - See [`REUSE.toml`](./REUSE.toml) for the exact license mapping of every file path.
 - See the [`LICENSES/`](./LICENSES/) directory for the full text of each license.

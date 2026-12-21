@@ -51,4 +51,20 @@ With rootful Docker on Linux, use `--user "$(id -u):$(id -g)"` instead.
 Edit files on the host and rerun the checks. `--rm` removes the container
 after it exits without deleting the checkout. For initial setup, follow
 Scaffolder's “Render without host Nix” instructions to run Copier and its tasks
-inside a separate container.{{ modules.fragments('docker-contributing.md.jinja') }}{{ "" -}}
+inside a separate container.{{ modules.fragments('docker-contributing.md.jinja') }}{% if 'windows' in platforms %}
+
+#### Build from native Windows
+
+Install WSL and make `just` and a working Docker or Podman engine available in
+your WSL distribution. From PowerShell in the Windows checkout, run these commands
+for the default image or a project that defines a `deploy` package using `dist/`.
+
+```powershell
+mise exec -- just image
+mise exec -- just image deploy dist
+```
+
+The recipe builds and loads the image in the default WSL distribution. Set
+`$env:IMAGE_WSL_DISTRO` to choose a different distribution, or set
+`$env:CONTAINER_ENGINE` to choose `docker` or `podman` inside WSL. Quote context
+paths with spaces, as in `mise exec -- just image deploy 'site assets'`.{% endif %}{{ "" -}}

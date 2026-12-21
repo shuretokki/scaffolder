@@ -1,0 +1,3 @@
+.config/ruff.toml: files/.config/ruff.toml
+.config/ruff-check: files/.config/ruff-check
+nix/pkgs/ruff.nix: files/nix/pkgs/ruff.nix.jinja

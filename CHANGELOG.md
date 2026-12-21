@@ -3,6 +3,107 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.23 (2026-12-21)
+
+### Fixes
+
+- keep push credentials out of git config (#199)
+
+## 0.1.22 (2026-12-21)
+
+### Features
+
+- add optional design token generation (#224)
+
+## 0.1.21 (2026-12-21)
+
+### Features
+
+- add separate tailwind source lint (#228)
+
+## 0.1.20 (2026-12-21)
+
+### Features
+
+- add asset budgets and css reports (#227)
+- add opt-in effect backend (#229)
+
+### Fixes
+
+- lint component styles in strict mode (#223)
+
+## 0.1.19 (2026-12-20)
+
+### Features
+
+- add optional Svelte integration (#221)
+
+## 0.1.18 (2026-12-17)
+
+### Features
+
+- add ruff lint and format checks
+
+## 0.1.17 (2026-12-15)
+
+### Features
+
+- add optional strict style checks
+
+## 0.1.16 (2026-12-14)
+
+### Features
+
+- share lint and analysis tools with typescript
+
+## 0.1.15 (2026-12-10)
+
+### Features
+
+- move the answers file under .config (#197)
+
+## 0.1.14 (2026-12-10)
+
+### Features
+
+- make browser and mutation testing and the starter sample optional (#195)
+
+## 0.1.13 (2026-12-09)
+
+### Features
+
+- add pm triage recipe and mirror issues (#192)
+
+## 0.1.12 (2026-12-09)
+
+### Fixes
+
+- merge the release pull request directly when it is already clean (#187)
+
+## 0.1.11 (2026-12-09)
+
+### Fixes
+
+- end prepare-release cleanly when nothing is releasable and wait for checks (#179)
+
+## 0.1.10 (2026-12-09)
+
+### Fixes
+
+- run depcruise on node and bound linux checks (#175)
+
+## 0.1.9 (2026-12-09)
+
+### Fixes
+
+- authenticate git during the windows issue database bootstrap (#174)
+
+## 0.1.8 (2026-12-08)
+
+### Features
+
+- run Windows image builds through WSL (#164)
+
 ## 0.1.7 (2026-12-07)
 
 ### Fixes

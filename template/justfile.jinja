@@ -1,4 +1,5 @@
 {% import 'parts/modules.jinja' as modules with context -%}
+{% set full_checks = modules.fragments('just-check-full-deps.just.jinja') -%}
 {% raw %}# Shared recipes for this project.
 # Give each recipe a group, and put its summary on the last comment line.
 set minimum-version := "1.56.0"
@@ -12,7 +13,8 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 [windows]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
-{% endraw %}{{ modules.fragments('just-import.just.jinja') }}{% raw %}
+{%- endraw %}{{ modules.fragments('just-import.just.jinja', block=true) }}{% raw %}
+
 root := justfile_directory()
 system := os() + "/" + arch()
 in_ci := env("CI", "false")
@@ -20,11 +22,13 @@ in_ci := env("CI", "false")
 alias c := check
 alias l := lint
 
-# Run every check in parallel.
+# Run standard checks in parallel, with optional full checks.
+[arg("mode", pattern="standard|full")]
 [group("checks")]
 [parallel]
-check: lint actions links{% endraw %}{{ modules.fragments('just-check-deps.just.jinja') }}{% raw %}
-
+check mode="standard": lint actions links{% endraw %}{{ modules.fragments('just-check-deps.just.jinja') }}{% if full_checks %}{% raw %}
+    {{ if mode == "full" { "just{% endraw %}{{ full_checks }}{% raw %}" } else { "" } }}
+{% endraw %}{% endif -%}{% raw %}
 # Run text and YAML linters.
 [group("checks")]
 [parallel]
@@ -79,6 +83,11 @@ reuse:
 [group("fixes")]
 pin:
     {{ require("pinact") }} run
+
+# Pull template changes into this project. Extra flags go to copier, such as --trust.
+[group("fixes")]
+update *flags:
+    {{ require("copier") }} update --answers-file .config/.copier.yml {{ flags }}
 
 {% endraw %}{% set clean_dirs = ['.direnv'] + (modules.fragments('clean-dirs.yml.jinja') | from_yaml or []) %}# Delete caches and build folders.
 [confirm("Delete {{ clean_dirs | join(' ') }}?")]
@@ -138,7 +147,8 @@ doctor:
     {{ require("zizmor") }} --version
     {{ require("pinact") }} --version
     {{ require("lychee") }} --version
-{% endraw %}{{ modules.fragments('just-recipes.just.jinja') }}{% raw %}
+{%- endraw %}{{ modules.fragments('just-recipes.just.jinja', block=true) }}{% raw %}
+
 [group("info")]
 fmt-check:
     just --unstable --fmt --check

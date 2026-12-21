@@ -1,0 +1,2 @@
+.config/style-dictionary.json: files/style-dictionary.json
+tokens/shared.tokens.json: files/shared.tokens.json

@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a problem with Scaffolder or the files it renders.
+title: "BUG TITLE"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues before submitting a report. Replace the title with a short summary of the bug.
+        Remove secrets and personal information from any answers, commands, or logs you share.
+  - type: input
+    id: version
+    attributes:
+      label: Scaffolder version
+      description: Which Scaffolder release or commit did Copier use?
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Which operating system did you run the command on? Include its version and say if you used WSL.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command run
+      description: Which Copier, Just, or other command produced the problem?
+    validations:
+      required: true
+  - type: textarea
+    id: answers
+    attributes:
+      label: Answers used
+      description: Share the relevant Copier answers, if the bug depends on how you rendered the project.
+      render: yaml
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps in order and describe what happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste relevant output or error messages.
+      render: text

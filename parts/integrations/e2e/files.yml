@@ -1,0 +1,2 @@
+.config/playwright.config.ts: files/.config/playwright.config.ts
+test/e2e/smoke.spec.ts: files/test/e2e/smoke.spec.ts.jinja

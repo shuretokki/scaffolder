@@ -4,4 +4,34 @@
 
 - `bun` runs scripts and installs packages. Add one with `bun add <package>`.
 - Commit `bun.lock` with each dependency change.
-- Keep build folders such as `.nuxt` and `.output` out of git. `.gitignore` lists them.{{ "" -}}
+- Keep build folders such as `.nuxt` and `.output` out of git. `.gitignore` lists them.
+
+Nuxt apps own their root `package.json` and `nuxt.config.ts`. Merge `devDependencies` and any supplied `scripts` from `.config/nuxt/package.json` into your root manifest. Then run `bun install`.
+
+Add `@nuxt/eslint` to `modules` in `nuxt.config.ts`. Add this `typescript` block to enable strict compiler settings and include `tests/` in Nuxt's app type project.
+
+```ts
+export default defineNuxtConfig({
+  modules: ['@nuxt/eslint'],
+  typescript: {
+    strict: true,
+    tsConfig: {
+      compilerOptions: {
+        exactOptionalPropertyTypes: true,
+        noUncheckedIndexedAccess: true,
+        noPropertyAccessFromIndexSignature: true,
+        noImplicitReturns: true,
+        noFallthroughCasesInSwitch: true,
+        noUnusedLocals: true,
+        noUnusedParameters: true,
+        noUncheckedSideEffectImports: true,
+      },
+    },
+    appTsConfig: {
+      include: ['../tests/**/*.ts'],
+    },
+  },
+})
+```
+
+Run `just check` for Nuxt type checking, Bun tests, formatting, lint and analysis. `just lint-ts` prepares Nuxt's generated ESLint config and runs oxlint before ESLint.{{ "" -}}

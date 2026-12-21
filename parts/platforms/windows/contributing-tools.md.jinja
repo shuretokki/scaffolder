@@ -1,4 +1,5 @@
 
 Native Windows requires PowerShell 7 to run Just recipes.
 Install the pinned tools with `mise install` and run recipes through `mise exec -- just`.
+Run `mise exec -- just check` from PowerShell.
 Git hooks load the pinned tools through mise when it is on `PATH`. Otherwise, they use `prek` directly, including from a Nix shell.{{ "" -}}

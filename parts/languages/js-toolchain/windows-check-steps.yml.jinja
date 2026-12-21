@@ -1,0 +1,11 @@
+{% if framework == 'nuxt' %}
+      - name: Install Bun dependencies
+        run: |
+          if (Test-Path -PathType Leaf package.json) {
+            bun install --frozen-lockfile
+            exit $LASTEXITCODE
+          }
+{%- else %}{% raw %}
+      - name: Install Bun dependencies
+        run: bun install --frozen-lockfile
+{%- endraw %}{% endif -%}

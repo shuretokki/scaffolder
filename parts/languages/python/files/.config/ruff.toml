@@ -1,0 +1,13 @@
+line-length = 60
+include = ["*.py", "*.pyi", "*.pyw"]
+
+[lint]
+select = [
+  "E", "F", "I", "UP", "B", "SIM", "TC", "ARG", "C4", "PERF", "PT",
+  "ASYNC", "FAST", "S", "G", "N", "LOG", "RUF",
+]
+
+[lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+"test_*.py" = ["S101"]
+"*_test.py" = ["S101"]

@@ -1,0 +1,10 @@
+answers:
+  languages: [typescript]
+  integration_e2e: true
+contains:
+  .github/CONTRIBUTING.md: Playwright smoke test
+  REUSE.toml: '".config/playwright.config.ts"'
+  justfile: 'bunx --no-install playwright test --config .config/playwright.config.ts'
+  package.json: '"@playwright/test": "1.65.2"'
+  tsconfig.json: '".config/playwright.config.ts"'
+  .config/knip.json: '"playwright"'

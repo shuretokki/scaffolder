@@ -1,0 +1,21 @@
+name: Documentation request
+description: Report missing or incorrect documentation for Scaffolder or rendered projects.
+title: "DOCUMENTATION TOPIC"
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Replace the title with the page or topic that needs work.
+  - type: textarea
+    id: description
+    attributes:
+      label: Documentation problem
+      description: Link the page or name the rendered file, then explain what is missing or incorrect.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed wording
+      description: Draft the text that would fix the problem, if you can.

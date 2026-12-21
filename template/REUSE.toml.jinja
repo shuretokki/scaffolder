@@ -40,7 +40,7 @@ path = [
   "flake.nix",
   "nix/packages.nix",{{ modules.fragments('reuse-nix.toml.jinja') }}
   "justfile",{{ modules.fragments('reuse-tools.toml.jinja') }}
-  "{{ _copier_conf.answers_file }}",{{ modules.fragments('reuse-specs.toml.jinja') }}
+  "{{ _copier_conf.answers_file | string | replace('\\', '/') }}",{{ modules.fragments('reuse-specs.toml.jinja') }}
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "{{ copyright_holder }}"

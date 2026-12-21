@@ -31,6 +31,14 @@ Adding a platform through an update SHALL change only the files for that platfor
 
 Adding `python` through an update SHALL succeed and leave files unrelated to Python alone.
 
+### Updates preserve features that become optional
+
+The update tests SHALL render a tagged template with browser and mutation testing built in and no saved optional answers for them. An update SHALL keep the files and save `integration_e2e` and `integration_mutation` as `true`.
+
+### Updates respect the TypeScript sample opt-out
+
+An update SHALL keep the saved `skip_typescript_sample` answer and leave both files from `parts/languages/typescript-sample/` absent when the answer is true.
+
 ### Management switch keeps the management folders
 
 Turning `management_tools` off SHALL remove the tool lines and keep the management folders.

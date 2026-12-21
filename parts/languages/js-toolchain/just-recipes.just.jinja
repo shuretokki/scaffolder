@@ -1,0 +1,123 @@
+{% import 'parts/modules.jinja' as modules with context -%}
+{% macro just_expression(expression) -%}
+    {{ '{{ ' ~ expression ~ ' }}' }}
+{%- endmacro -%}
+{% macro run_when(condition, command, setup) -%}
+    {{ just_expression('if ' ~ condition ~ ' { ' ~ command ~ ' } else { "echo ' ~ setup ~ '" }') }}
+{%- endmacro -%}
+{% set setup_variables = '' -%}
+{% set nuxt = framework == 'nuxt' -%}
+{% set typescript = 'typescript' in languages -%}
+{% set format_paths = 'src test' -%}
+{% set format_manifest = 'package.json tsconfig.json' ~ (' tsconfig.svelte.json' if framework == 'sveltekit' else '') -%}
+{% set typecheck = ('bunx --no-install tsc --noEmit --project tsconfig.svelte.json --runExternalCode' if framework == 'sveltekit' else 'bunx --no-install tsc --noEmit') -%}
+{% set backend_ignore = " --ignore-pattern 'backend/**'" if 'integrations/effect-backend' in feature_modules else '' -%}
+{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' ~ (' --ignore-pattern "**/*.svelte" --ignore-pattern "src/app.d.ts"' if framework == 'sveltekit' else '') ~ backend_ignore -%}
+{% set knip = 'bunx --no-install knip -c .config/knip.json --no-progress' -%}
+{% set rule_tests = 'bunx --no-install ast-grep test --config .config/sgconfig.yml --skip-snapshot-tests' -%}
+{% set test = 'bun test' -%}
+{% set coverage = test ~ ' --coverage' -%}
+{% set ast_grep = 'bunx --no-install ast-grep scan --config .config/sgconfig.yml src' -%}
+{% set depcruise_prefix = "bunx --no-install depcruise --config .config/.dependency-cruiser.cjs --output-type 'plugin:file:///" -%}
+{% set reporter = "/.config/.dependency-cruiser-reporter.mjs' " -%}
+{% set reporter_root %}replace(root, "\\", "/"){% endset -%}
+{% set semgrep_bin = 'require("semgrep")' -%}
+{% set semgrep_args = ' scan --config .config/.semgrep.yml --metrics=off --disable-version-check --disable-nosem --strict --error ' -%}
+{% if nuxt -%}
+{% set have_manifest = 'path_exists("package.json") == "true"' -%}
+{% set have_app = 'path_exists("nuxt.config.ts") == "true"' if typescript else have_manifest -%}
+{% set have_paths = 'javascript_paths != ""' -%}
+{% set have_tests = 'path_exists("tests") + path_exists("test") != "falsefalse"' -%}
+{% set app_setup = 'Add package.json and install dependencies to run this check.' -%}
+{% set source_setup = 'Add source files to run this scan.' -%}
+{% set setup_variables %}
+javascript_paths := trim(""{% for path in ['app', 'server', 'shared', 'tests'] + (['src', 'test'] if typescript else []) %} + (if path_exists("{{ path }}") == "true" { "{{ path }} " } else { "" }){% endfor %})
+javascript_config_paths := trim("package.json eslint.config.mjs .oxfmtrc.json " + (if path_exists("tsconfig.json") == "true" { "tsconfig.json " } else { "" }) + (if path_exists("nuxt.config.ts") == "true" { "nuxt.config.ts" } else { "" }))
+{% endset -%}
+{% set typecheck = just_expression('if ' ~ have_app ~ ' { "bunx --no-install nuxt typecheck" } else { "' ~ (typecheck if typescript else 'echo Add nuxt.config.ts to run type checking.') ~ '" }') -%}
+{% set prepare = run_when(have_app, '"bunx --no-install nuxt prepare"', 'Add nuxt.config.ts to run Nuxt checks.') -%}
+{% set eslint = run_when(have_app, '"bunx --no-install eslint . --max-warnings 0' ~ backend_ignore ~ '"', 'Add nuxt.config.ts to run ESLint.') -%}
+{% set test = run_when(have_tests, '"' ~ test ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
+{% set coverage = run_when(have_tests, '"' ~ coverage ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
+{% set ast_grep = run_when(have_paths, '"bunx --no-install ast-grep scan --config .config/sgconfig.yml " + javascript_paths', source_setup) -%}
+{% set depcruise = run_when(have_paths, '"' ~ depcruise_prefix ~ '" + ' ~ reporter_root ~ ' + "' ~ reporter ~ '" + javascript_paths', source_setup) -%}
+{% set semgrep = run_when(have_paths, semgrep_bin ~ ' + "' ~ semgrep_args ~ '" + javascript_paths', source_setup) -%}
+{% elif skip_typescript_sample -%}
+{% set setup_variables %}
+typescript_paths := trim((if path_exists("src") == "true" { "src " } else { "" }) + (if path_exists("test") == "true" { "test" } else { "" }))
+{% endset -%}
+{% set format_paths = just_expression('typescript_paths') -%}
+{% set have_unit_tests = 'path_exists("test/unit") == "true"' -%}
+{% set have_source = 'path_exists("src") == "true"' -%}
+{% set have_paths = 'typescript_paths != ""' -%}
+{% set unit_setup = 'Add unit tests under test/unit/ to run this check.' -%}
+{% set paths_setup = 'Add source under src/ or tests under test/ to run this check.' -%}
+{% set test = run_when(have_unit_tests, '"' ~ test ~ '"', unit_setup) -%}
+{% set coverage = run_when(have_unit_tests, '"' ~ coverage ~ '"', unit_setup) -%}
+{% set ast_grep = run_when(have_source, '"' ~ ast_grep ~ '"', 'Add source under src/ to run the scan.') -%}
+{% set depcruise = run_when(have_paths, '"' ~ depcruise_prefix ~ '" + ' ~ reporter_root ~ ' + "' ~ reporter ~ '" + typescript_paths', paths_setup) -%}
+{% set semgrep = run_when(have_paths, semgrep_bin ~ ' + "' ~ semgrep_args ~ '" + typescript_paths', paths_setup) -%}
+{% else -%}
+{% set depcruise = depcruise_prefix ~ just_expression(reporter_root) ~ reporter ~ format_paths -%}
+{% set semgrep = just_expression(semgrep_bin) ~ semgrep_args ~ format_paths -%}
+{% endif -%}
+{% set format_config = ' .config/commitlint.config.ts .config/oxlint.config.ts .config/oxlint-plugin.mjs' ~ modules.fragments('typescript-format-ts-paths.just.jinja') ~ ' .config/.dependency-cruiser.cjs .config/.dependency-cruiser-reporter.mjs .config/knip.json' ~ modules.fragments('typescript-format-json-paths.just.jinja') -%}
+{% set format_flags = '--ignore-path tools/stylelint/format-ignore ' if integration_strict_styles else '' -%}
+{% if nuxt -%}
+{% set format = run_when(have_manifest, '"bunx --no-install oxfmt " + mode + " ' ~ format_flags ~ '" + javascript_paths + " " + javascript_config_paths + "' ~ format_config ~ '"', app_setup) -%}
+{% set oxlint = run_when(have_manifest, '"' ~ oxlint ~ '"', app_setup) -%}
+{% set knip = run_when(have_manifest, '"' ~ knip ~ '"', app_setup) -%}
+{% set rule_tests = run_when(have_manifest, '"' ~ rule_tests ~ '"', app_setup) -%}
+{% else -%}
+{% set format = 'bunx --no-install oxfmt ' ~ just_expression('mode') ~ ' ' ~ format_flags ~ format_paths ~ ' ' ~ format_manifest ~ format_config -%}
+{% endif -%}
+{{ setup_variables }}{% raw %}
+# Check TypeScript types with the strict compiler settings.
+[group("checks")]
+typecheck:
+{% endraw %}{% if nuxt %}    {{ prepare }}
+{% endif %}    {{ typecheck }}{% raw %}
+
+# Check formatting and run the type-aware TypeScript linter.
+[group("checks")]
+lint-ts: {% endraw %}{% if nuxt %}typecheck {% endif %}{% raw %}(format "--check")
+{% endraw %}    {{ oxlint }}{% if nuxt %}
+    {{ eslint }}{% endif %}{% raw %}
+
+# Format JavaScript, TypeScript, and their tool configuration.
+[arg("mode", pattern="--write|--check")]
+[group("fixes")]
+format mode="--write":{% endraw %}{% if integration_strict_styles %} (check-styles mode){% endif %}
+    {{ format }}{% raw %}
+
+# Run the Bun unit tests.
+[group("checks")]
+test:
+{% endraw %}    {{ test }}
+
+# Run the unit tests and enforce line and function coverage thresholds.
+[group("checks")]
+coverage:
+    {{ coverage }}{{ modules.fragments('typescript-testing-recipes.just.jinja', block=true, reverse=true) }}
+
+# Find unused files, exports, and dependencies.
+[group("checks")]
+knip:{% if nuxt %} typecheck{% endif %}
+    {{ knip }}
+
+# Check the source and test dependency graph.
+[group("checks")]
+depcruise:{% if nuxt %} typecheck{% endif %}
+    {{ depcruise }}
+
+# Scan the source tree and test the ast-grep rules.
+[group("checks")]
+ast-grep:
+    {{ ast_grep }}
+    {{ rule_tests }}
+
+# Scan source and tests with the Semgrep rules.
+[group("checks")]
+semgrep:
+    {{ semgrep }}
+

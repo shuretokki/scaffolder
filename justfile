@@ -12,7 +12,7 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 
 [group("pm")]
-mod pm '.config/just/pm.just'
+mod pm 'template/.config/{% if management_tools %}just{% endif %}/pm.just'
 
 root := justfile_directory()
 system := os() + "/" + arch()
@@ -160,15 +160,43 @@ clean:
 # Install a pre-commit hook that runs the fast checks.
 [group("fixes")]
 [unix]
+[script("bash", "-euo", "pipefail")]
 hooks:
-    hook="$(git rev-parse --git-path hooks/pre-commit)"; if [ -e "$hook" ] && ! grep -q "written by just hooks" "$hook"; then echo "$hook exists and was not written by just hooks."; exit 1; fi; printf '#!/bin/sh\n# written by just hooks\nexec just lint actionlint\n' > "$hook"; chmod +x "$hook"
+    hook="$(git rev-parse --git-path hooks/pre-commit)"
+    if [ -L "$hook" ] || { [ -e "$hook" ] && { [ ! -f "$hook" ] || ! grep -Fq "written by just hooks" "$hook"; }; }; then
+        echo "$hook exists and was not written by just hooks." >&2
+        exit 1
+    fi
+    mkdir -p -- "$(dirname -- "$hook")"
+    printf '%s\n' '#!/bin/sh' '# written by just hooks' \
+        'if command -v mise >/dev/null 2>&1; then' \
+        '    exec mise exec -- prek run --config .config/prek.yaml --stage pre-commit' \
+        'fi' \
+        'exec prek run --config .config/prek.yaml --stage pre-commit' > "$hook"
+    chmod +x "$hook"
 
-# Any hook that it did not write stays untouched.
 # Install a pre-commit hook that runs the fast checks.
 [group("fixes")]
 [windows]
 hooks:
-    $hook = git rev-parse --git-path hooks/pre-commit; if ((Test-Path $hook) -and -not (Select-String -Quiet 'written by just hooks' $hook)) { Write-Error "$hook exists and was not written by just hooks."; exit 1 }; Set-Content -NoNewline -Encoding ascii $hook "#!/bin/sh`n# written by just hooks`nexec just lint actionlint`n"
+    $ErrorActionPreference = 'Stop'; \
+    $hook = git rev-parse --git-path hooks/pre-commit; \
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; \
+    $existing = Get-Item -LiteralPath $hook -Force -ErrorAction SilentlyContinue; \
+    if ($existing -and ($existing.LinkType -or $existing.PSIsContainer -or \
+        -not (Select-String -Quiet -SimpleMatch -CaseSensitive -Pattern 'written by just hooks' -LiteralPath $hook))) { \
+        Write-Error "$hook exists and was not written by just hooks."; \
+    }; \
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $hook) | Out-Null; \
+    $shim = @( \
+        '#!/bin/sh', \
+        '# written by just hooks', \
+        'if command -v mise >/dev/null 2>&1; then', \
+        '    exec mise exec -- prek run --config .config/prek.yaml --stage pre-commit', \
+        'fi', \
+        'exec prek run --config .config/prek.yaml --stage pre-commit' \
+    ); \
+    Set-Content -LiteralPath $hook -NoNewline -Encoding ascii -Value (($shim -join "`n") + "`n")
 
 # Print platform, project root and tool versions.
 [group("info")]
@@ -281,6 +309,41 @@ image *args:
             exec cat "$archive"
         ' sh "$package" > "$scratch/image.tar.gz"
     "$engine" load -i "$scratch/image.tar.gz"
+
+# Build and load the dev image through WSL.
+[group("development")]
+[positional-arguments]
+[script("uv", "run", "--no-project", "--script")]
+[windows]
+image *args:
+    import os
+    import shutil
+    import subprocess
+    import sys
+
+    wsl = shutil.which("wsl.exe")
+    if wsl is None:
+        raise SystemExit("Install or enable WSL (wsl.exe) to build the image.")
+
+    distro = os.environ.get("IMAGE_WSL_DISTRO")
+    distribution = ["--distribution", distro] if distro else []
+    engine = os.environ.get("CONTAINER_ENGINE")
+    engine_env = [] if engine is None else [f"CONTAINER_ENGINE={engine}"]
+    dispatch = """
+        root=$(wslpath -u "$1")
+        shift
+        cd "$root"
+        if ! command -v just >/dev/null 2>&1; then
+            printf '%s\\n' 'Install just in WSL to build the image.' >&2
+            exit 1
+        fi
+        exec env "$@"
+    """
+    result = subprocess.run([
+        wsl, *distribution, "--exec", "sh", "-eu", "-c", dispatch,
+        "sh", os.getcwd(), *engine_env, "just", "image", *sys.argv[1:],
+    ])
+    raise SystemExit(result.returncode)
 
 [group("info")]
 fmt-check:

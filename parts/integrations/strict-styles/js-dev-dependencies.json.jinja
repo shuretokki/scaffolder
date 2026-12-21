@@ -1,0 +1,4 @@
+{% set pins %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
+{% for name, version in (pins | from_yaml).optionalDependencies | dictsort -%}
+{{ '\n' }}    "{{ name }}": "{{ version }}",
+{%- endfor -%}

@@ -1,0 +1,2 @@
+src/index.ts: files/src/index.ts
+test/unit/parse-label.test.ts: files/test/unit/parse-label.test.ts

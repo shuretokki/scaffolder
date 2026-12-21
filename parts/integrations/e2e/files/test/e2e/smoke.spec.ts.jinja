@@ -1,0 +1,16 @@
+import { expect, test } from "@playwright/test";
+{% if not skip_typescript_sample %}import { parseLabel } from "../../src/index";
+
+test("displays the parsed label", async ({ page }) => {
+  await page.setContent("<h1>Example</h1>");
+  const label = parseLabel(" Example ").unwrapOr("");
+  await expect(
+    page.getByRole("heading", { name: label, exact: true }),
+  ).toBeVisible();
+});
+{% else %}
+test("displays a heading", async ({ page }) => {
+  await page.setContent("<h1>Example</h1>");
+  await expect(page.getByRole("heading", { name: "Example" })).toBeVisible();
+});
+{% endif -%}

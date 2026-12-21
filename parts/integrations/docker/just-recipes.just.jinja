@@ -64,4 +64,39 @@ image *args:
                 build --no-link --no-update-lock-file --print-out-paths "path:/build-context#$1")
             exec cat "$archive"
         ' sh "$package" > "$scratch/image.tar.gz"
-    "$engine" load -i "$scratch/image.tar.gz"
+    "$engine" load -i "$scratch/image.tar.gz"{% if 'windows' in platforms %}
+
+# Build and load the dev image through WSL.
+[group("development")]
+[positional-arguments]
+[script("uv", "run", "--no-project", "--script")]
+[windows]
+image *args:
+    import os
+    import shutil
+    import subprocess
+    import sys
+
+    wsl = shutil.which("wsl.exe")
+    if wsl is None:
+        raise SystemExit("Install or enable WSL (wsl.exe) to build the image.")
+
+    distro = os.environ.get("IMAGE_WSL_DISTRO")
+    distribution = ["--distribution", distro] if distro else []
+    engine = os.environ.get("CONTAINER_ENGINE")
+    engine_env = [] if engine is None else [f"CONTAINER_ENGINE={engine}"]
+    dispatch = """
+        root=$(wslpath -u "$1")
+        shift
+        cd "$root"
+        if ! command -v just >/dev/null 2>&1; then
+            printf '%s\\n' 'Install just in WSL to build the image.' >&2
+            exit 1
+        fi
+        exec env "$@"
+    """
+    result = subprocess.run([
+        wsl, *distribution, "--exec", "sh", "-eu", "-c", dispatch,
+        "sh", os.getcwd(), *engine_env, "just", "image", *sys.argv[1:],
+    ])
+    raise SystemExit(result.returncode){% endif %}

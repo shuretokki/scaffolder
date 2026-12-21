@@ -1,0 +1,10 @@
+answers:
+  languages: [typescript]
+  integration_strict_styles: true
+contains:
+  .config/prek.yaml: 'entry: just lint-styles --'
+  REUSE.toml: '"tools/stylelint/**"'
+  htmlvalidate.config.mjs: 'design/img-dimensions'
+  justfile: 'check-styles *paths:'
+  package.json: '"stylelint": "18.2.0"'
+  stylelint.config.mjs: 'stylelint-config-standard'

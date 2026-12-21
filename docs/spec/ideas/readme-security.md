@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/idea-specification
-status: Draft
+status: Approved
 ---
 
 # Idea: README and security policy refresh
 
-**Status:** Draft
+**Status:** Approved
 **Date:** 2026-12-06
 **Owner:** shuretokki
 **Promotes To:** —

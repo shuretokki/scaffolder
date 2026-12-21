@@ -52,6 +52,7 @@ def update_project(project: Path, new_answers: dict) -> dict:
     The update helper of pytest-copie only passes defaults, which the saved answers override.
     """
     worker = run_update(
+        answers_file=".config/.copier.yml",
         dst_path=str(project),
         data=new_answers,
         defaults=True,

@@ -1,0 +1,46 @@
+module.exports = {
+  forbidden: [
+    {
+      name: "no-circular",
+      severity: "error",
+      from: {},
+      to: { circular: true },
+    },
+    {
+      name: "no-orphan-source",
+      severity: "error",
+      module: {
+        path: "^src/",
+        pathNot: String.raw`^src/index\.ts$`,
+        numberOfDependentsLessThan: 1,
+      },
+      from: { path: "^(?:src|test)/" },
+    },
+    {
+      name: "no-source-to-test",
+      severity: "error",
+      from: { path: "{{ '^(?:src|app|server|shared)/' if framework == 'nuxt' else '^src/' }}" },
+      to: { path: "{{ '^tests?/' if framework == 'nuxt' else '^test/' }}" },
+    },
+    {
+      name: "no-unexported-package-subpaths",
+      severity: "error",
+      from: {},
+      to: { path: "^[A-Za-z0-9@_-][^:]*?/", couldNotResolve: true },
+    },
+  ],
+  options: {
+    doNotFollow: { path: "(?:^|/)node_modules/" },
+{% if framework == 'nuxt' %}    tsConfig: {
+      fileName: require("node:fs").existsSync(".nuxt/tsconfig.json")
+        ? ".nuxt/tsconfig.json"
+        : "tsconfig.json",
+    },
+{% else %}    tsConfig: { fileName: "tsconfig.json" },
+{% endif %}    tsPreCompilationDeps: true,
+    enhancedResolveOptions: {
+      exportsFields: ["exports"],
+      conditionNames: ["bun", "browser", "import", "require", "default"],
+    },
+  },
+};
