@@ -10,26 +10,26 @@ const radiusOrShadow = /^(?:border(?:-[\w-]+)?-radius|box-shadow|text-shadow)$/
 const valueAtRules = /^(?:apply|container|custom-media|media|supports)$/
 
 function isNamedColor(node) {
-  if (node.type !== 'Identifier') return false
+  if (node.type !== 'Identifier') {return false}
   const name = keyword(node.name)
   return !name.startsWith('--') && !symbolicColors.has(name) && Boolean(lexer.matchType('color', name).matched)
 }
 
 function hasColorLiteral(prop, value) {
-  if (find(value, node => node.type === 'Function' && colorFunctions.has(keyword(node.name)))) return true
-  if (!find(value, isNamedColor)) return false
+  if (find(value, node => node.type === 'Function' && colorFunctions.has(keyword(node.name)))) {return true}
+  if (!find(value, isNamedColor)) {return false}
   const match = lexer.matchProperty(prop, value)
-  if (match.matched) return Boolean(find(value, node => isNamedColor(node) && match.isType(node, 'color')))
+  if (match.matched) {return Boolean(find(value, node => isNamedColor(node) && match.isType(node, 'color')))}
 
   const seen = new Set()
   let found = false
   function walk(ast) {
-    if (!ast || found || seen.has(ast)) return
+    if (!ast || found || seen.has(ast)) {return}
     seen.add(ast)
     definitionSyntax.walk(ast, node => {
-      if (node.type === 'Type' && node.name === 'color') found = true
-      else if (node.type === 'Type') walk(lexer.getType(node.name)?.syntax)
-      else if (node.type === 'Property') walk(lexer.getProperty(node.name)?.syntax)
+      if (node.type === 'Type' && node.name === 'color') {found = true}
+      else if (node.type === 'Type') {walk(lexer.getType(node.name)?.syntax)}
+      else if (node.type === 'Property') {walk(lexer.getProperty(node.name)?.syntax)}
     })
   }
   walk(lexer.getProperty(prop)?.syntax)
@@ -51,7 +51,7 @@ function isLiteralDropShadow(node) {
 }
 
 export default stylelint.createPlugin(ruleName, (enabled, tokenFiles) => (root, result) => {
-  if (!stylelint.utils.validateOptions(result, ruleName, { actual: enabled, possible: [true] })) return
+  if (!stylelint.utils.validateOptions(result, ruleName, { actual: enabled, possible: [true] })) {return}
 
   const file = root.source.input.file
   const report = (node, message) => stylelint.utils.report({ ruleName, result, node, message })
@@ -64,11 +64,11 @@ export default stylelint.createPlugin(ruleName, (enabled, tokenFiles) => (root, 
     const prop = keyword(node.prop)
     const custom = prop.startsWith('--')
     const value = parseValue(node.value)
-    if (!value && custom) report(node, `Could not parse token value for ${node.prop}.`)
+    if (!value && custom) {report(node, `Could not parse token value for ${node.prop}.`)}
     if (frameToken.test(prop) && !isDensityBlock(node.parent, file, tokenFiles.density)) {
       report(node, `Define ${node.prop} in ${tokenFiles.density}.`)
     }
-    if (custom && isTokenDefinitionBlock(node.parent, file, tokenFiles)) return
+    if (custom && isTokenDefinitionBlock(node.parent, file, tokenFiles)) {return}
 
     const hasColor = hasLiteral(node.value, { hex: true }) || (value && hasColorLiteral(prop, value))
     const hasShape = value && ((radiusOrShadow.test(prop) && find(value, isRadiusOrShadowLiteral))

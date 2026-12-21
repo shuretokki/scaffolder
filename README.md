@@ -75,9 +75,12 @@ Copier asks for the project settings:
 | `github_repo`        | GitHub repository as `owner/name` for Knope to open the release pull request. Required when `release` is on. No default                   |
 | `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
 | `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
+| `integration_effect_backend` | Adds a standalone Effect HTTP API under `backend/` for TypeScript, including SvelteKit. Default: off. |
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
 | `integration_storybook` | Adds a local component catalog for Nuxt 4 or SvelteKit 3 with TypeScript. Default: off                                                 |
 | `integration_storybook_pseudo_states` | Adds forced CSS states to an enabled Storybook catalog. Default: off                                                               |
+| `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
@@ -90,7 +93,8 @@ Then set up the rendered project:
 3. If you enabled agent setup, make sure `dotagents` is available and run `just agents init` to create `agents.toml`.
 4. Run `just hooks` to install the pre-commit hook, then run `just check` to check the project.
 
-`.github/CONTRIBUTING.md` lists the commands and the file to edit for each task.
+Your project's `.github/CONTRIBUTING.md` lists commands and files for common tasks.
+TypeScript and Nuxt projects also receive [Optional frontend tooling](parts/languages/js-toolchain/contributing.md.jinja) in that guide.
 
 ### Update a project
 

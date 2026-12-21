@@ -8,12 +8,12 @@ const useRule = 'design/spacing-tokens-only'
 
 export default [
   stylelint.createPlugin(scaleRule, (enabled, tokenFiles) => (root, result) => {
-    if (!stylelint.utils.validateOptions(result, scaleRule, { actual: enabled, possible: [true] })) return
+    if (!stylelint.utils.validateOptions(result, scaleRule, { actual: enabled, possible: [true] })) {return}
 
     root.walkDecls(spacingName, node => {
       const parsed = parseValue(node.value)
       const inDensity = isDensityBlock(node.parent, root.source.input.file, tokenFiles.density)
-      if (parsed && (inDensity ? allowsSpacing(parsed, definitionPolicy) : isSpacingAlias(parsed))) return
+      if (parsed && (inDensity ? allowsSpacing(parsed, definitionPolicy) : isSpacingAlias(parsed))) {return}
 
       stylelint.utils.report({
         ruleName: scaleRule,
@@ -26,11 +26,11 @@ export default [
     })
   }),
   stylelint.createPlugin(useRule, enabled => (root, result) => {
-    if (!stylelint.utils.validateOptions(result, useRule, { actual: enabled, possible: [true] })) return
+    if (!stylelint.utils.validateOptions(result, useRule, { actual: enabled, possible: [true] })) {return}
 
     root.walkDecls(spacingProperty, node => {
       const parsed = parseValue(node.value)
-      if (parsed && allowsSpacing(parsed, usePolicy)) return
+      if (parsed && allowsSpacing(parsed, usePolicy)) {return}
 
       stylelint.utils.report({
         ruleName: useRule,

@@ -21,10 +21,12 @@ Feature specifications for this project.
 | [Web language](web-language/README.md) | Stable | Nuxt projects start with Bun, Git ignore rules, and a check job. |
 | [Image packages](image-packages/README.md) | Implementing | Build and load different image packages from the same flake. |
 | [Nuxt lint toolchain](nuxt-toolchain/README.md) | Implementing | Nuxt and TypeScript share lint and analysis tools. Nuxt adds ESLint for Vue and Tailwind CSS. |
+| [Optional Effect backend](effect-backend/README.md) | Implementing | TypeScript projects can opt into a standalone Bun server with an Effect HTTP contract. |
 | [Python lint and format checks](python-ruff/README.md) | Implementing | Python projects receive Ruff configuration and checks for lint and formatting. |
 | [Staged hooks](staged-hooks/README.md) | Implementing | Scaffolder contributors can install a pre-commit hook that checks staged changes through prek. |
 | [Storybook component catalog](storybook/README.md) | Implementing | Nuxt projects and SvelteKit projects with TypeScript can opt into a local Storybook catalog with a starter component, story lint and accessibility feedback. |
 | [Strict styles](strict-styles/README.md) | Implementing | TypeScript and Nuxt projects can opt in to CSS and HTML linting and formatting checks. |
+| [Frontend asset budgets and CSS reports](frontend-asset-checks/README.md) | Implementing | TypeScript and Nuxt projects can opt in to compressed size budgets and compiled CSS reports. |
 
 ## Open Questions
 

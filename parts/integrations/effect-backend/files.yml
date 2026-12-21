@@ -1,0 +1,5 @@
+backend/package.json: files/package.json.jinja
+backend/tsconfig.json: files/tsconfig.json
+backend/src/api.ts: files/src/api.ts
+backend/src/server.ts: files/src/server.ts
+backend/test/api.test.ts: files/test/api.test.ts
