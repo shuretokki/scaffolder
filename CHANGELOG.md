@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.21 (2026-12-21)
+
+### Features
+
+- add separate tailwind source lint (#228)
+
 ## 0.1.20 (2026-12-21)
 
 ### Features
