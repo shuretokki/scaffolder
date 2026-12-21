@@ -146,6 +146,12 @@ integration_strict_styles:
     when: "{{ 'typescript' in languages or framework == 'nuxt' }}"
     default: false
 
+integration_tailwind_lint:
+    type: bool
+    help: Check Tailwind CSS utilities in source files with a separate ESLint recipe.
+    when: "{{ 'typescript' in languages or framework == 'nuxt' }}"
+    default: "{{ framework == 'nuxt' }}"
+
 integration_asset_budget:
     type: bool
     help: Add a local compressed size budget for built assets in TypeScript or Nuxt projects.
@@ -181,7 +187,7 @@ feature_modules:
           {% if release %}"integrations/release",{% endif %}
           {% for answer, enabled in _copier_answers | dictsort
              if answer.startswith('integration_') and enabled is sameas true
-             and (answer != 'integration_design_tokens'
+             and (answer not in ['integration_design_tokens', 'integration_tailwind_lint']
                   or 'typescript' in languages or framework == 'nuxt')
              and (answer != 'integration_effect_backend' or 'typescript' in languages) %}
           "integrations/{{ answer.split('_', 1)[1] | replace('_', '-') }}",
