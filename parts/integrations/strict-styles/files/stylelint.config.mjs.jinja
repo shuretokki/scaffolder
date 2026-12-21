@@ -11,13 +11,17 @@ export default {
   extends: ['stylelint-config-standard'],
   plugins: ['./tools/stylelint/index.mjs'],
   overrides: [
-    { files: ['**/*.vue', '**/*.html'], customSyntax: 'postcss-html' },
+    { files: ['**/*.vue', '**/*.html'{% if framework == 'sveltekit' %}, '**/*.svelte'{% endif %}], customSyntax: 'postcss-html' },
     {
       files: ['**/*.vue'],
       rules: { 'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['deep', 'global', 'slotted'] }] }
-    }
+    }{% if framework == 'sveltekit' %},
+    {
+      files: ['**/*.svelte'],
+      rules: { 'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }] }
+    }{% endif %}
   ],
-  ignoreFiles: ['**/.nuxt/**', '**/.output/**', '**/node_modules/**'],
+  ignoreFiles: ['**/.nuxt/**', '**/.output/**', '**/node_modules/**'{% if framework == 'sveltekit' %}, '**/.svelte-kit/**'{% endif %}],
   rules: {
     'import-notation': 'string',
     'at-rule-no-unknown': [true, {

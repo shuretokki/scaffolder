@@ -3,6 +3,6 @@
         name: CSS and HTML lint and formatting
         language: system
         entry: just lint-styles --
-        files: '\.(css|vue|html)$'
+        files: '\.(css|vue|html{% if framework == 'sveltekit' %}|svelte{% endif %})$'
         stages: [pre-commit]
         require_serial: true{{ "" -}}

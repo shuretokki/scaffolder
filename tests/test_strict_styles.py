@@ -43,6 +43,7 @@ def render(
     ("framework", "languages", "css_dir"),
     [
         ("none", ["typescript"], "src/styles"),
+        ("sveltekit", ["typescript"], "src/styles"),
         ("nuxt", [], "app/assets/css"),
         ("nuxt", ["typescript"], "app/assets/css"),
     ],
@@ -84,7 +85,8 @@ def test_enabled_styles(
         hook for hook in hooks["repos"][0]["hooks"] if hook["id"] == "lint-styles"
     )
     assert hook["entry"] == "just lint-styles --"
-    assert hook["files"] == r"\.(css|vue|html)$"
+    extensions = "css|vue|html|svelte" if framework == "sveltekit" else "css|vue|html"
+    assert hook["files"] == rf"\.({extensions})$"
     assert hook["stages"] == ["pre-commit"]
 
     jobs = safe_load(
@@ -260,7 +262,7 @@ def test_svelte_lint_recipe_ignores_generated_files(
     reason="Requires Bun, Node.js, Just, uv, and npm registry access",
 )
 def test_style_recipe(tmp_path, scratch_template, answers):
-    render(tmp_path, scratch_template, answers, ["typescript"], enabled=True)
+    render(tmp_path, scratch_template, answers, ["typescript"], True, "sveltekit")
     git(tmp_path, "init", "-q", "-b", "main")
 
     def run(*command):
@@ -299,6 +301,22 @@ def test_style_recipe(tmp_path, scratch_template, answers):
     for path in ignored:
         path.parent.mkdir()
         path.write_text(html, encoding="utf-8")
+    (tmp_path / "src/app.html").write_text(
+        '<div style="display: contents">%sveltekit.body%</div>\n', encoding="utf-8"
+    )
+    svelte = "src/panel styles.svelte"
+    panel = tmp_path / svelte
+    good_css = (
+        "<style>\n.card :global(.icon) { padding: var(--space-small); }\n</style>\n"
+    )
+    markup = '<div class="card"><span class="icon">Sample</span></div>\n'
+    panel.write_text(markup + good_css, encoding="utf-8")
+    (tmp_path / "src/plain.svelte").write_text(markup, encoding="utf-8")
+    generated = ".svelte-kit/generated.svelte"
+    (tmp_path / generated).parent.mkdir()
+    bad_css = good_css.replace("var(--space-small)", "7px")
+    (tmp_path / generated).write_text(markup + bad_css, encoding="utf-8")
+    git(tmp_path, "add", "-f", generated)
     res = run("just", "format", "--check")
     assert res.returncode != 0
     for name in (page, "card styles.vue", "density.css"):
@@ -310,6 +328,15 @@ def test_style_recipe(tmp_path, scratch_template, answers):
     assert res.returncode == 0, res.stdout + res.stderr
     clean = run("just", "check-styles")
     assert clean.returncode == 0, clean.stdout + clean.stderr
+
+    res = run("just", "lint-styles", "--", svelte, generated)
+    assert res.returncode == 0, res.stdout + res.stderr
+    panel.write_text(markup + bad_css, encoding="utf-8")
+    for args in (("lint-styles", "--", svelte), ("check-styles",)):
+        res = run("just", *args)
+        assert res.returncode != 0
+        assert "design/spacing-tokens-only" in res.stdout + res.stderr
+    panel.write_text(markup + good_css, encoding="utf-8")
 
     path = tmp_path / page
     path.write_text(
