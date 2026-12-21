@@ -188,7 +188,7 @@ def test_tailwind_update_legacy_nuxt(
         saved[QUESTION] = False
         path.write_text(safe_dump(saved), "utf-8")
     entry = dst / NUXT_CSS
-    css = b'/* SPDX-License-Identifier: MIT */\n@import "tailwindcss";\n'
+    css = b'@import "tailwindcss";\n@utility project-tone { color: teal; }\n'
     if existing_css:
         entry.parent.mkdir(parents=True)
         entry.write_bytes(css)
