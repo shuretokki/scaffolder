@@ -18,10 +18,10 @@ If Copier rendered a separate manifest, merge its pinned development dependencie
 
 - Run `just storybook` to open a local catalog at `http://127.0.0.1:6006`.
 - Run `just build-storybook` to generate `storybook-static/`.
-- Run `just lint-stories` to check CSF metadata and addon declarations.{% if framework == 'nuxt' %} This command needs installed tools and a root manifest. You can run it before you create `nuxt.config.ts`. `just check` runs story lint once your project meets Nuxt's setup checks.{% else %} `just check` also runs this lint.{% endif %}
+- Run `just lint-stories` to check CSF files and `.storybook/main.js` for metadata and addon declarations.{% if framework == 'nuxt' %} This command needs installed tools and a root manifest. You can run it before you create `nuxt.config.ts`. `just check` runs story lint once your project meets Nuxt's setup checks.{% else %} `just check` also runs this lint.{% endif %}
 - Open Storybook's **Accessibility** panel on a story to review axe findings. Static builds and metadata lint do not enforce accessibility results.
 
-Add JavaScript CSF files under `stories/` with names ending in `.stories.js`. Import app components into these files to keep catalog code outside app source scans. Specify story args and metadata explicitly.{% if framework == 'sveltekit' %} With TypeScript 7, Storybook cannot extract Svelte props through docgen. Prerelease TypeScript versions can also trigger a peer dependency warning.{% endif %}
+Add JavaScript CSF files under `stories/` with names ending in `.stories.js`. Import app components into these files. App ESLint and enabled strict style checks cover component files under `stories/`. Specify story args and metadata explicitly.{% if framework == 'sveltekit' %} With TypeScript 7, Storybook cannot extract Svelte props through docgen. Prerelease TypeScript versions can also trigger a peer dependency warning.{% endif %}
 
 Storybook writes `.storybook/storybook.lock` when it first runs. Commit this lockfile alongside your catalog configuration.
 {% if 'integrations/storybook-pseudo-states' in feature_modules %}

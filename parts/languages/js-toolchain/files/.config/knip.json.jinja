@@ -1,10 +1,13 @@
 {% set pins %}{% include 'parts/languages/js-toolchain/package.json' %}{% endset -%}
-{% set ignored = ['@ast-grep/cli', '@commitlint/cli']
+{% set ignored = ['@ast-grep/cli']
+    + (['@babel/core'] if framework == 'sveltekit' or (framework == 'nuxt' and integration_tailwind_lint) else [])
+    + ['@commitlint/cli']
     + (['@stryker-mutator/core'] if integration_mutation else [])
     + (['storybook'] if 'integrations/storybook' in feature_modules else [])
     + ['dependency-cruiser']
-    + (['eslint', 'tsrs', 'vue-tsc'] if framework == 'nuxt' else [])
-    + (['eslint', 'svelte-check', '@sveltejs/ts-content-mapper'] if framework == 'sveltekit' else [])
+    + (['eslint'] if framework in ['nuxt', 'sveltekit'] or integration_tailwind_lint else [])
+    + (['tsrs', 'vue-tsc'] if framework == 'nuxt' else [])
+    + (['svelte-check', '@sveltejs/ts-content-mapper'] if framework == 'sveltekit' else [])
     + ['oxfmt'] -%}
 {
   "$schema": "https://unpkg.com/knip@{{ (pins | from_yaml).devDependencies.knip }}/schema.json",
@@ -15,7 +18,8 @@
 {% endif %}    ".config/oxlint.config.ts",
     ".config/oxlint-plugin.mjs"{% if integration_strict_styles %},
     "htmlvalidate.config.mjs",
-    "stylelint.config.mjs"{% endif %}{% if framework == 'sveltekit' %},
+    "stylelint.config.mjs"{% endif %}{% if integration_tailwind_lint %},
+    ".config/tailwind-eslint.config.mjs"{% endif %}{% if framework == 'sveltekit' %},
     ".config/svelte-eslint.config.mjs"{% endif %}
   ],
 {% if framework == 'nuxt' and 'typescript' in languages %}  "project": [

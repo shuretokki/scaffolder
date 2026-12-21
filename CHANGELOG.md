@@ -3,6 +3,23 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.21 (2026-12-21)
+
+### Features
+
+- add separate tailwind source lint (#228)
+
+## 0.1.20 (2026-12-21)
+
+### Features
+
+- add asset budgets and css reports (#227)
+- add opt-in effect backend (#229)
+
+### Fixes
+
+- lint component styles in strict mode (#223)
+
 ## 0.1.19 (2026-12-20)
 
 ### Features

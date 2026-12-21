@@ -1,11 +1,7 @@
 {% import 'parts/languages/js-toolchain/package-fields.jinja' as js with context -%}
+{% import 'parts/modules.jinja' as modules with context -%}
 {% set nuxt %}{% include 'parts/languages/nuxt/package.json' %}{% endset -%}
-{% set tools = (nuxt | from_yaml).devDependencies -%}
-{% if 'integrations/storybook-nuxt' in feature_modules -%}
-{% set pins %}{% include 'parts/integrations/storybook/package.json.jinja' %}{% endset -%}
-{% set tools = dict(tools, **(pins | from_yaml)) -%}
-{% endif -%}
 {
   "private": true,
-{{ js.package_fields(tools) }}
+{{ js.package_fields((nuxt | from_yaml).devDependencies, dev_fragments=modules.fragments('nuxt-dev-dependencies.json.jinja', prefix='\n')) }}
 }

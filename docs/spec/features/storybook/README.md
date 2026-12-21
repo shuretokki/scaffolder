@@ -33,7 +33,7 @@ Forced states SHALL use Storybook's pseudo-states addon. Forced styles simulate 
 
 ### Toolchain boundaries
 
-Catalog files SHALL live outside app source paths. Dedicated story lint SHALL cover JavaScript CSF and `.storybook/main.js` with ESLint's JavaScript parser. App lint, route checks and browser test selection SHALL retain their existing scope. Git SHALL ignore static output. Generated source and configuration SHALL have license coverage.
+App ESLint and enabled strict style checks SHALL cover component files under `stories/`. Dedicated story lint SHALL cover only JavaScript CSF files and `.storybook/main.js`, using ESLint's JavaScript parser. Route checks and browser test selection SHALL retain their existing scope. Git SHALL ignore static output. Generated source and configuration SHALL have license coverage.
 
 ### Compatibility
 

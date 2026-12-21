@@ -4,7 +4,7 @@
 {% if nuxt -%}
 [private]
 lint-stories-if-ready:
-{% raw %}    {{ if nuxt_app_ready == "true" { "just lint-stories" } else { "" } }}{% endraw %}
+{{ '    ' }}{{ '{{' }} if path_exists("{{ 'nuxt.config.ts' if 'typescript' in languages else 'package.json' }}") == "true" { "just lint-stories" } else { "" } {{ '}}' }}
 
 {% endif -%}
 # Start a local component catalog.

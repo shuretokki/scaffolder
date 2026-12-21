@@ -79,6 +79,7 @@ Copier asks for the project settings:
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
 | `integration_storybook` | Adds a local component catalog for Nuxt 4 or SvelteKit 3 with TypeScript. Default: off                                                 |
 | `integration_storybook_pseudo_states` | Adds forced CSS states to an enabled Storybook catalog. Default: off                                                               |
+| `integration_tailwind_lint` | Checks [Tailwind CSS utilities](docs/spec/features/tailwind-lint/README.md) in TypeScript or Nuxt projects. Default: on for Nuxt, off otherwise |
 | `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 | `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 
@@ -104,14 +105,14 @@ Start with a clean Git checkout of the rendered project:
 copier update --answers-file .config/.copier.yml
 ```
 
-Copier reads the answers file name from the command line during an update. Rendered projects wrap the flag in `just update`. A project rendered before 0.1.15 keeps its answers in `.copier-answers.yml`. Its first update runs without the flag, reads that file, and writes `.config/.copier.yml` in its place. Later updates use the flag.
+Copier reads your answers file name from your update command. Rendered projects pass this flag through `just update`. Projects rendered before 0.1.15 keep answers in `.copier-answers.yml`. Run your first update without this flag. Copier reads that file and writes `.config/.copier.yml` in its place. Use this flag for later updates.
 
 If your saved template revision still declares setup tasks, review that revision
 first. Copier requires `--trust` for that one update even when `--skip-tasks`
 prevents task execution. Pass both flags together when updating to the task-free
 release. Review the diff before committing the update.
 
-When moving from a release before 0.1.14 to 0.1.14 or later, review the option migration and pass `--trust`. Copier keeps browser and mutation testing enabled for existing TypeScript projects unless you supply different answers.
+When moving from a release before 0.1.14 to 0.1.14 or later, review this option migration and pass `--trust`. Copier keeps browser and mutation testing enabled for existing TypeScript projects unless you supply different answers.
 
 If you rendered your project before the template removed devenv, run `nix develop` after updating to enter the new tool shell.
 If you use direnv, allow the updated `.envrc`, which runs `use flake`.
@@ -123,10 +124,9 @@ If SpecScore reports `Access is denied` while syncing a directory on native Wind
 
 ## Limitations
 
-Storybook 11 cannot infer Svelte props with TypeScript 7. Use explicit story args and metadata.
+These limits apply to this release. Check them before you depend on Scaffolder.
 
-These limits apply to the current release. Check them before you depend on the template.
-
+- Storybook 11 cannot infer Svelte props with TypeScript 7. Use explicit story args and metadata.
 - `bd` stores data in an embedded Dolt database. Keep the repository on the Linux filesystem, such as under `~/`, not under `/mnt`.
 - On native Windows, `mise` installs the `bd` pin, and the `bd` commands are untested.
 - You must create the GitHub App for Renovate by hand.

@@ -39,6 +39,8 @@ def test_storybook_enabled(
             "languages": languages,
             "integration_storybook": True,
             "integration_e2e": e2e,
+            "integration_tailwind_lint": framework == "nuxt",
+            "integration_strict_styles": framework == "sveltekit",
             **({"integration_storybook_pseudo_states": True} if pseudo_states else {}),
         },
         defaults=True,
@@ -67,17 +69,28 @@ def test_storybook_enabled(
     if nuxt:
         assert deps["@nuxtjs/storybook"] == "11.0.1"
         assert deps["@storybook-vue/nuxt"] == "11.0.1"
+        assert deps["@babel/core"] == "8.1.8"
+        assert deps["@babel/eslint-parser"] == "8.1.8"
+        assert deps["vue-eslint-parser"] == "10.5.1"
+        assert deps["eslint-plugin-better-tailwindcss"] == "4.12.0"
+        assert deps["tailwindcss"] == "4.3.5"
         assert deps["typescript"] == "6.0.3"
         assert {"nuxt", "vue", "vite", "@storybook/sveltekit"}.isdisjoint(deps)
         assert 'import { defineMain } from "@storybook-vue/nuxt/node"' in main
         assert "export default defineMain({" in main
         assert './CatalogButton.vue"' in story
-        vue = (tmp_path / "stories/CatalogButton.vue").read_text(encoding="utf-8")
-        assert "{{ label }}" in vue
+        fp = tmp_path / "stories/CatalogButton.vue"
+        assert fp.is_file()
+        assert "{{ label }}" in fp.read_text(encoding="utf-8")
         assert not (tmp_path / "nuxt.config.ts").exists()
     else:
         assert deps["@storybook/sveltekit"] == "11.0.7"
         assert deps["typescript"] == "7.1.1-rc"
+        fp = tmp_path / "stories/CatalogButton.svelte"
+        assert fp.is_file()
+        css = fp.read_text(encoding="utf-8").split("<style>", 1)[1]
+        assert "#" not in css
+        assert "rem" not in css
 
     text = (tmp_path / "justfile").read_text(encoding="utf-8")
     check = next(line for line in text.splitlines() if line.startswith("check mode="))
@@ -111,8 +124,8 @@ def test_storybook_enabled(
     assert f'"{path}"' in fp.read_text(encoding="utf-8")
     if nuxt:
         cfg = "nuxt.config.ts" if languages else "package.json"
-        assert f'nuxt_app_ready := path_exists("{cfg}")' in text
-        assert 'if nuxt_app_ready == "true" { "just lint-stories" }' in text
+        ready = text.split("\nlint-stories-if-ready:\n", 1)[1].split("\n\n", 1)[0]
+        assert f'if path_exists("{cfg}") == "true" {{ "just lint-stories" }}' in ready
         assert "Merge devDependencies from .config/nuxt/package.json" in lint
         assert f"--ignore-pattern '{path}'" in text
         assert "--ignore-pattern 'stories/**/*.stories.js'" in text
