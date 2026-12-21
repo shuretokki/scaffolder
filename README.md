@@ -91,7 +91,8 @@ Then set up the rendered project:
 3. If you enabled agent setup, make sure `dotagents` is available and run `just agents init` to create `agents.toml`.
 4. Run `just hooks` to install the pre-commit hook, then run `just check` to check the project.
 
-`.github/CONTRIBUTING.md` lists the commands and the file to edit for each task.
+Your project's `.github/CONTRIBUTING.md` lists commands and files for common tasks.
+TypeScript and Nuxt projects also receive [Optional frontend tooling](parts/languages/js-toolchain/contributing.md.jinja) in that guide.
 
 ### Update a project
 
