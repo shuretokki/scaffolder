@@ -1,0 +1,19 @@
+{
+  "source": ["tokens/shared.tokens.json"],
+  "platforms": {
+    "css": {
+      "transforms": ["name/kebab", "size/rem", "color/css"],
+      "buildPath": "generated/design-tokens/",
+      "files": [
+        {
+          "destination": "tokens.css",
+          "format": "css/variables",
+          "options": {
+            "outputReferences": true,
+            "showFileHeader": false
+          }
+        }
+      ]
+    }
+  }
+}
