@@ -240,6 +240,15 @@ def test_nuxt_recipes_use_app_paths(tmp_path, scratch_template, answers, just):
     )
 
 
+def test_nuxt_style_recipe_without_manifest(tmp_path, scratch_template, answers, just):
+    render(tmp_path, scratch_template, answers, [], enabled=True, framework="nuxt")
+    git(tmp_path, "init", "-q", "-b", "main")
+    (tmp_path / "index.html").write_text("<main>Sample</main>\n", encoding="utf-8")
+
+    res = just(tmp_path, "check-styles")
+    assert "Add package.json and install dependencies to run this check." in res.stdout
+
+
 def test_svelte_lint_recipe_ignores_generated_files(
     tmp_path, scratch_template, answers
 ):

@@ -71,6 +71,7 @@ def test_frontend_tooling_guide_renders(
     guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
     assert guide.splitlines().count("### Optional frontend tooling") == count
     assert ("#### Review visual changes" in guide) == bool(count)
+    assert ('"ignoreValues": ["currentcolor"]' in guide) == bool(count)
 
 
 def test_render_with_nuxt(copie, scratch_template, answers):
