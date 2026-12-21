@@ -1,0 +1,29 @@
+
+
+### Shared design tokens
+
+Edit `tokens/shared.tokens.json` and commit your changes to that file. Use Node.js 22 or newer and Bun.
+{% if framework == 'nuxt' and 'typescript' not in languages -%}
+Merge `devDependencies` from `.config/nuxt/package.json` into your app manifest before running `bun install`.
+{% else -%}
+Run `bun install` to set up both token tools.
+{% endif %}
+`just check-tokens` validates `tokens/shared.tokens.json` against [DTCG Format][dtcg-format] and [Color][dtcg-color] 2025.10. `just check` also runs this validation.
+`just build-tokens` validates first, then writes `generated/design-tokens/tokens.css`. Keep this output out of Git.
+Generate CSS before starting your dev server or building your app or package.
+
+{% if framework == 'nuxt' -%}
+Add `css: ['~~/generated/design-tokens/tokens.css']` to `defineNuxtConfig` in `nuxt.config.ts`.
+{% elif framework == 'sveltekit' -%}
+Add `import '../../generated/design-tokens/tokens.css'` to your root layout script in `src/routes/+layout.svelte`.
+{% else -%}
+With a CSS-aware bundler, add `import '../generated/design-tokens/tokens.css'` to an app entry such as `src/index.ts`.
+{% endif -%}
+For a published package, copy or bundle this stylesheet into your package output and expose it for consumers to import.
+For example, if your build writes `dist/tokens.css`, add `"./tokens.css": "./dist/tokens.css"` to `exports` in `package.json` and include that file in your package.
+Use custom properties such as `var(--color-shared-accent)` and `var(--space-shared-unit)` in your styles.
+
+This CSS workflow covers a subset of DTCG Format and Color. Its sample covers sRGB colors, `rem` dimensions and whole-token aliases. Resolver and themes are unverified.
+
+[dtcg-format]: https://www.designtokens.org/tr/2025.10/format/
+[dtcg-color]: https://www.designtokens.org/tr/2025.10/color/
