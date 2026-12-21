@@ -7,7 +7,6 @@ import pytest
 from conftest import ROOT, TAG, commit_all, git, update_project
 from yaml import safe_load
 
-
 MIGRATION_SPEC = importlib.util.spec_from_file_location(
     "migrate_answers", ROOT / "parts/migrate-split-options.py"
 )
@@ -45,6 +44,30 @@ def render(copie, scratch_template, answers, languages, framework="none"):
     )
     assert result.exit_code == 0, result.exception
     return result.project_dir
+
+
+@pytest.mark.parametrize(
+    ("languages", "framework", "count"),
+    [
+        (["typescript"], "none", 1),
+        ([], "nuxt", 1),
+        (["typescript"], "nuxt", 1),
+        (["python"], "none", 0),
+    ],
+    ids=["typescript", "nuxt", "combined", "python"],
+)
+def test_frontend_tooling_guide_renders(
+    copie,
+    scratch_template,
+    answers,
+    languages,
+    framework,
+    count,
+) -> None:
+    project = render(copie, scratch_template, answers, languages, framework)
+    guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert guide.splitlines().count("### Optional frontend tooling") == count
+    assert ("#### Review visual changes" in guide) == bool(count)
 
 
 def test_render_with_nuxt(copie, scratch_template, answers):

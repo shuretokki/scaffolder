@@ -128,6 +128,12 @@ integration_e2e:
     when: "{{ 'typescript' in languages }}"
     default: false
 
+integration_effect_backend:
+    type: bool
+    help: Add a standalone Effect HTTP API for Bun under backend/.
+    when: "{{ 'typescript' in languages }}"
+    default: false
+
 integration_mutation:
     type: bool
     help: Add Stryker and a mutation testing recipe for TypeScript.
@@ -137,6 +143,18 @@ integration_mutation:
 integration_strict_styles:
     type: bool
     help: Add strict CSS and HTML linting and formatting checks for TypeScript or Nuxt.
+    when: "{{ 'typescript' in languages or framework == 'nuxt' }}"
+    default: false
+
+integration_asset_budget:
+    type: bool
+    help: Add a local compressed size budget for built assets in TypeScript or Nuxt projects.
+    when: "{{ 'typescript' in languages or framework == 'nuxt' }}"
+    default: false
+
+integration_css_report:
+    type: bool
+    help: Add local reports for compiled CSS in TypeScript or Nuxt projects.
     when: "{{ 'typescript' in languages or framework == 'nuxt' }}"
     default: false
 
@@ -164,7 +182,8 @@ feature_modules:
           {% for answer, enabled in _copier_answers | dictsort
              if answer.startswith('integration_') and enabled is sameas true
              and (answer != 'integration_design_tokens'
-                  or 'typescript' in languages or framework == 'nuxt') %}
+                  or 'typescript' in languages or framework == 'nuxt')
+             and (answer != 'integration_effect_backend' or 'typescript' in languages) %}
           "integrations/{{ answer.split('_', 1)[1] | replace('_', '-') }}",
           {% endfor %}
           {% if framework == 'sveltekit' and 'typescript' in languages %}"integrations/svelte",{% endif %}

@@ -6,7 +6,7 @@
 - Commit `bun.lock` with each dependency change.
 - Keep build folders such as `.nuxt` and `.output` out of git. `.gitignore` lists them.
 
-Nuxt apps own their root `package.json` and `nuxt.config.ts`. Merge `devDependencies` from `.config/nuxt/package.json` into your app manifest and run `bun install`. For a combined Nuxt and TypeScript render, merge these pins when integrating your Nuxt app with its generated TypeScript manifest.
+Nuxt apps own their root `package.json` and `nuxt.config.ts`. Merge `devDependencies` and any supplied `scripts` from `.config/nuxt/package.json` into your root manifest. Then run `bun install`.
 
 Add `@nuxt/eslint` to `modules` in `nuxt.config.ts`. Add this `typescript` block to enable strict compiler settings and include `tests/` in Nuxt's app type project.
 
