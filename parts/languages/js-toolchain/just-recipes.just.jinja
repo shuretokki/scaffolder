@@ -11,7 +11,8 @@
 {% set format_paths = 'src test' -%}
 {% set format_manifest = 'package.json tsconfig.json' ~ (' tsconfig.svelte.json' if framework == 'sveltekit' else '') -%}
 {% set typecheck = ('bunx --no-install tsc --noEmit --project tsconfig.svelte.json --runExternalCode' if framework == 'sveltekit' else 'bunx --no-install tsc --noEmit') -%}
-{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' ~ (' --ignore-pattern "**/*.svelte" --ignore-pattern "src/app.d.ts"' if framework == 'sveltekit' else '') -%}
+{% set backend_ignore = " --ignore-pattern 'backend/**'" if 'integrations/effect-backend' in feature_modules else '' -%}
+{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' ~ (' --ignore-pattern "**/*.svelte" --ignore-pattern "src/app.d.ts"' if framework == 'sveltekit' else '') ~ backend_ignore -%}
 {% set knip = 'bunx --no-install knip -c .config/knip.json --no-progress' -%}
 {% set rule_tests = 'bunx --no-install ast-grep test --config .config/sgconfig.yml --skip-snapshot-tests' -%}
 {% set test = 'bun test' -%}
@@ -35,7 +36,7 @@ javascript_config_paths := trim("package.json eslint.config.mjs .oxfmtrc.json " 
 {% endset -%}
 {% set typecheck = just_expression('if ' ~ have_app ~ ' { "bunx --no-install nuxt typecheck" } else { "' ~ (typecheck if typescript else 'echo Add nuxt.config.ts to run type checking.') ~ '" }') -%}
 {% set prepare = run_when(have_app, '"bunx --no-install nuxt prepare"', 'Add nuxt.config.ts to run Nuxt checks.') -%}
-{% set eslint = run_when(have_app, '"bunx --no-install eslint . --max-warnings 0"', 'Add nuxt.config.ts to run ESLint.') -%}
+{% set eslint = run_when(have_app, '"bunx --no-install eslint . --max-warnings 0' ~ backend_ignore ~ '"', 'Add nuxt.config.ts to run ESLint.') -%}
 {% set test = run_when(have_tests, '"' ~ test ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
 {% set coverage = run_when(have_tests, '"' ~ coverage ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
 {% set ast_grep = run_when(have_paths, '"bunx --no-install ast-grep scan --config .config/sgconfig.yml " + javascript_paths', source_setup) -%}
