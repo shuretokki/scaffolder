@@ -74,14 +74,16 @@ Copier asks for the project settings:
 | `release`            | Adds Knope with a release pull request and a tag workflow. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
 | `github_repo`        | GitHub repository as `owner/name` for Knope to open the release pull request. Required when `release` is on. No default                   |
 | `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
+| `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_design_tokens` | Adds [design token validation and CSS generation](docs/spec/features/design-tokens/README.md) for TypeScript or Nuxt. Default: off |
 | `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
 | `integration_effect_backend` | Adds a standalone Effect HTTP API under `backend/` for TypeScript, including SvelteKit. Default: off. |
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
 | `integration_storybook` | Adds a local component catalog for Nuxt 4 or SvelteKit 3 with TypeScript. Default: off                                                 |
 | `integration_storybook_pseudo_states` | Adds forced CSS states to an enabled Storybook catalog. Default: off                                                               |
+| `integration_strict_styles` | Adds [strict CSS and HTML linting and formatting checks](docs/spec/features/strict-styles/README.md) for TypeScript or Nuxt. Default: off |
 | `integration_tailwind_lint` | Checks [Tailwind CSS utilities](docs/spec/features/tailwind-lint/README.md) in TypeScript or Nuxt projects. Default: on for Nuxt, off otherwise |
-| `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
-| `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
@@ -96,6 +98,16 @@ Then set up the rendered project:
 
 Your project's `.github/CONTRIBUTING.md` lists commands and files for common tasks.
 TypeScript and Nuxt projects also receive [Optional frontend tooling](parts/languages/js-toolchain/contributing.md.jinja) in that guide.
+
+### Start with a framework
+
+Generate your app first because framework generators reject or overwrite files in a folder that already contains this template.
+
+1. Create your app with its official generator. Run `bunx sv create my-app` for SvelteKit or `bunx nuxi init my-app` for Nuxt.
+2. In `my-app`, run `git init` if needed and commit your generated app.
+3. From its parent folder, run `copier copy gh:shuretokki/scaffolder my-app` and select your framework.
+4. Copier asks about `.gitignore`, `package.json`, and `tsconfig.json`. Accept its version of each, then use `git diff` to find and restore your app's scripts and dependencies in `package.json`.
+5. Follow your framework's setup steps in your generated project's `.github/CONTRIBUTING.md`, then run `just format` and `just check`.
 
 ### Update a project
 

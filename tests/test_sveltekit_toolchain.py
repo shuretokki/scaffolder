@@ -99,6 +99,7 @@ def test_depcruise_exempts_sveltekit_entry_points(sveltekit_project: Path) -> No
     pat = cfg.split("pathNot: String.raw`", 1)[1].split("`", 1)[0]
     for name in (
         "src/index.ts",
+        "src/app.d.ts",
         "src/routes/+page.svelte",
         "src/routes/items/[id]/+page.server.ts",
         "src/routes/items/+server.js",
@@ -111,6 +112,7 @@ def test_depcruise_exempts_sveltekit_entry_points(sveltekit_project: Path) -> No
         assert re.search(pat, name), name
     for name in (
         "src/routes/items/helper.ts",
+        "src/lib/app.d.ts",
         "src/lib/+page.svelte",
         "src/hooks/helper.ts",
         "src/service-worker.test.ts",
@@ -192,6 +194,9 @@ def test_sveltekit_checks_validate_typed_route(sveltekit_app: Path) -> None:
         "<body><div>%sveltekit.body%</div></body>\n</html>\n",
         encoding="utf-8",
     )
+    (sveltekit_app / "src/app.d.ts").write_text(
+        "declare global {}\n\nexport {};\n", encoding="utf-8"
+    )
     (route / "+page.server.ts").write_text(
         "import type { PageServerLoad } from './$types';\n"
         "export const load = (() => ({ title: 'Hello' })) satisfies PageServerLoad;\n",
@@ -218,6 +223,14 @@ def test_sveltekit_checks_validate_typed_route(sveltekit_app: Path) -> None:
     for name in ("depcruise", "knip"):
         res = _run(sveltekit_app, "just", name)
         assert res.returncode == 0, res.stdout + res.stderr
+
+    file = sveltekit_app / "src/lib/Unused.svelte"
+    file.parent.mkdir(exist_ok=True)
+    file.write_text("<p>Unused</p>\n", encoding="utf-8")
+    res = _run(sveltekit_app, "just", "knip")
+    assert res.returncode != 0, res.stdout + res.stderr
+    assert "Unused.svelte" in res.stdout + res.stderr
+    file.unlink()
 
     typo = "tit" + "el"
     page.write_text(src.replace("data.title", f"data.{typo}"), encoding="utf-8")

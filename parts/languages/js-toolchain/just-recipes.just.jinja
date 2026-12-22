@@ -3,7 +3,7 @@
     {{ '{{ ' ~ expression ~ ' }}' }}
 {%- endmacro -%}
 {% macro run_when(condition, command, setup) -%}
-    {{ just_expression('if ' ~ condition ~ ' { ' ~ command ~ ' } else { "echo ' ~ setup ~ '" }') }}
+    {{ just_expression('if ' ~ condition ~ ' { ' ~ command ~ ' } else { "echo \'' ~ setup ~ '\'" }') }}
 {%- endmacro -%}
 {% set setup_variables = '' -%}
 {% set nuxt = framework == 'nuxt' -%}
@@ -37,7 +37,7 @@
 javascript_paths := trim(""{% for path in ['app', 'server', 'shared', 'tests'] + (['src', 'test'] if typescript else []) %} + (if path_exists("{{ path }}") == "true" { "{{ path }} " } else { "" }){% endfor %})
 javascript_config_paths := trim("package.json eslint.config.mjs .oxfmtrc.json " + (if path_exists("tsconfig.json") == "true" { "tsconfig.json " } else { "" }) + (if path_exists("nuxt.config.ts") == "true" { "nuxt.config.ts" } else { "" }))
 {% endset -%}
-{% set typecheck = just_expression('if ' ~ have_app ~ ' { "bunx --no-install nuxt typecheck" } else { "' ~ (typecheck if typescript else 'echo Add nuxt.config.ts to run type checking.') ~ '" }') -%}
+{% set typecheck = just_expression('if ' ~ have_app ~ ' { "bunx --no-install nuxt typecheck" } else { "' ~ (typecheck if typescript else "echo 'Add nuxt.config.ts to run type checking.'") ~ '" }') -%}
 {% set prepare = run_when(have_app, '"bunx --no-install nuxt prepare"', 'Add nuxt.config.ts to run Nuxt checks.') -%}
 {% set eslint = run_when(have_app, '"bunx --no-install eslint . --max-warnings 0' ~ backend_ignore ~ modules.fragments('nuxt-eslint-flags.just.jinja') ~ '"', 'Add nuxt.config.ts to run ESLint.') -%}
 {% set test = run_when(have_tests, '"' ~ test ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
@@ -69,7 +69,7 @@ typescript_paths := trim((if path_exists("src") == "true" { "src " } else { "" }
 {% if nuxt -%}
 {% set format = run_when(have_manifest, '"bunx --no-install oxfmt " + mode + " ' ~ format_flags ~ '" + javascript_paths + " " + javascript_config_paths + "' ~ format_config ~ '"', app_setup) -%}
 {% set oxlint = run_when(have_manifest, '"' ~ oxlint ~ '"', app_setup) -%}
-{% set knip = run_when(have_manifest, '"' ~ knip ~ '"', app_setup) -%}
+{% set knip = run_when(have_app, '"' ~ knip ~ '"', 'Add nuxt.config.ts to run knip.' if typescript else app_setup) -%}
 {% set rule_tests = run_when(have_manifest, '"' ~ rule_tests ~ '"', app_setup) -%}
 {% else -%}
 {% set format = 'bunx --no-install oxfmt ' ~ just_expression('mode') ~ ' ' ~ format_flags ~ format_paths ~ ' ' ~ format_manifest ~ format_config -%}
