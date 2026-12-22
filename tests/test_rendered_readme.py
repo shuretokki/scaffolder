@@ -1,12 +1,21 @@
 """Rendered projects get a README that follows the answers and survives an update."""
 
+import re
 import subprocess
 import tomllib
 from pathlib import Path
 
 import pytest
-from conftest import TAG, commit_all, git, update_project
+import yaml
+from conftest import ROOT, TAG, commit_all, git, update_project
 from pytest_copie.plugin import Copie
+
+
+def test_readme_lists_copier_questions() -> None:
+    cfg = yaml.safe_load((ROOT / "copier.yml").read_text(encoding="utf-8"))
+    names = {key for key, opts in cfg.items() if not key.startswith("_") and opts.get("when") is not False}
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert names == set(re.findall(r"^\| `([a-z0-9_]+)`", text, re.MULTILINE))
 
 
 def render(copie, scratch_template, answers, platforms):
