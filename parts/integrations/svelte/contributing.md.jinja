@@ -5,6 +5,7 @@
 1. Add `@sveltejs/kit` 3, `svelte` 5, `vite` 8, and `@sveltejs/vite-plugin-svelte` 7 to your app, then run `bun install`.
 2. Add `vite.config.ts` or `vite.config.js` with `sveltekit()` in your Vite plugins.
 3. In your app's `tsconfig.json`, add `"extends": "$app/tsconfig"` to resolve generated route types and append `"$app/types"` to `compilerOptions.types`. This template's `types` list replaces inherited entries, and SvelteKit emits `tsconfig_invalid` if `"$app/types"` is missing.
+4. Remove `src/lib/index.ts` and its `#lib` entry under `imports` in `package.json` until your app needs them. `sv` creates that empty file, and `just knip` reports it as unused.
 
 - `just sync-svelte` generates SvelteKit route types.
 - `just typecheck` syncs route types and runs TypeScript with `tsconfig.svelte.json`. Without a Vite config, it runs plain TypeScript checks.
