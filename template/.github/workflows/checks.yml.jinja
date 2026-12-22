@@ -79,10 +79,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
-      - name: Lint workflows and YAML
+      - name: Lint workflows, YAML and recipes
         run: |
-          nix shell nixpkgs#actionlint nixpkgs#yamllint --command sh -c '
-            actionlint && yamllint --strict -c .config/yamllint.yaml .
+          nix shell nixpkgs#actionlint nixpkgs#yamllint nixpkgs#just-lsp --command sh -c '
+            actionlint && yamllint --strict -c .config/yamllint.yaml . && just-lsp analyze
           '
 
   rumdl:

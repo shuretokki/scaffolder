@@ -75,6 +75,7 @@ def test_windows_keeps_drift(render):
     project = render(platforms=["linux", "windows"])
     config = tomllib.loads((project / ".config/mise.toml").read_text())
     assert config["tools"]["aqua:PowerShell/PowerShell"] == "7.7.0"
+    assert config["tools"]["github:terror/just-lsp"] == "0.13.1"
     assert "drift:" in (project / "justfile").read_text()
     assert (
         "winget install Microsoft.PowerShell"
@@ -160,12 +161,14 @@ def test_contributing_documents_platform_and_clone_setup(render, windows, manage
 
 
 @pytest.mark.parametrize("platforms", [["linux"], ["linux", "macos", "windows"]])
-def test_flake_always_installs_just(render, platforms):
+def test_flake_always_installs_just_and_just_lsp(render, platforms):
     project = render(platforms=platforms)
     flake = (project / "flake.nix").read_text()
     assert "devShells.default = pkgs.mkShell" in flake
     assert "import ./nix/packages.nix pkgs" in flake
-    assert "pkgs.just" in (project / "nix/packages.nix").read_text()
+    pkgs = (project / "nix/packages.nix").read_text().splitlines()
+    assert "  pkgs.just" in pkgs
+    assert "  pkgs.just-lsp" in pkgs
     assert "use flake" in (project / ".envrc").read_text().splitlines()
     assert not list(project.glob("devenv.*"))
 
@@ -181,6 +184,7 @@ RECIPE_ARGUMENTS = {
             "drift",
             "fmt-check",
             "hooks",
+            "just-lsp",
             "links",
             "lint",
             "pin",
@@ -230,6 +234,23 @@ def test_recipe_parity(render, just, docker_development):
         assert f"    {recipe.split('::')[-1]}" in listing
         just(project, "--yes", "--dry-run", recipe, *args)
     just(project, "fmt-check")
+
+
+def test_just_lsp_reports_undefined_dependency(render):
+    exe = shutil.which("just-lsp")
+    if not exe:
+        pytest.skip("just-lsp is required to analyze rendered recipes")
+
+    project = render(management_tools=True)
+    cmd = [exe, "analyze"]
+    clean = subprocess.run(cmd, cwd=project, capture_output=True, encoding="utf-8")
+    assert clean.returncode == 0, clean.stdout + clean.stderr
+
+    with (project / "justfile").open("a", encoding="utf-8") as fp:
+        fp.write("\n\ninvalid-recipe: undefined-dependency\n")
+
+    res = subprocess.run(cmd, cwd=project, capture_output=True, encoding="utf-8")
+    assert res.returncode != 0, res.stdout + res.stderr
 
 
 def test_strict_styles_reports_node_requirement(render, just, monkeypatch):

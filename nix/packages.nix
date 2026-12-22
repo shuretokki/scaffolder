@@ -6,6 +6,7 @@ pkgs: with pkgs; [
   git
   gitleaks
   just
+  just-lsp
   lychee
   pinact
   prek

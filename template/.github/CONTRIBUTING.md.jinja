@@ -64,10 +64,12 @@ Run `git init` in the new project before initializing the integrations.{{ module
 ### Local checks
 
 - `just check` runs the project checks in parallel.
-- `just lint` runs the text and YAML linters.
+- `just lint` checks text, YAML and recipes.
 - `just actions` runs actionlint, zizmor and pinact.
 - `just links` checks links offline by default.
 - `just reuse` checks licence metadata separately from `just check`.
+
+`just lint` requires just-lsp 0.12.0 or newer, and `nix flake update nixpkgs` refreshes an older dev shell.
 
 ### Git hooks
 
