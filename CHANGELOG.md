@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34 (2026-12-22)
+
+### Fixes
+
+- sync before checks on a fresh checkout (#257)
+
 ## 0.1.33 (2026-12-22)
 
 ### Features
