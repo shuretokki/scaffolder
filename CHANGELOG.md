@@ -3,6 +3,16 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.33 (2026-12-22)
+
+### Features
+
+- tighten strict css policy (#255)
+
+### Fixes
+
+- install specscore from release binaries (#254)
+
 ## 0.1.32 (2026-12-22)
 
 ### Features
