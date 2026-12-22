@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 {% if not skip_typescript_sample %}import { parseLabel } from "../../src/index";
 
@@ -13,4 +14,12 @@ test("displays a heading", async ({ page }) => {
   await page.setContent("<h1>Example</h1>");
   await expect(page.getByRole("heading", { name: "Example" })).toBeVisible();
 });
-{% endif -%}
+{% endif %}
+test("finds no automated accessibility violations", async ({ page }) => {
+  await page.setContent(
+    '<!doctype html><html lang="en"><head><title>Example</title></head><body><main><h1>Example</h1></main></body></html>',
+  );
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toEqual([]);
+});
+

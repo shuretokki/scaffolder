@@ -29,6 +29,12 @@ Shared JavaScript tooling SHALL provide strict-style pins as development depende
 
 Stylelint SHALL check CSS and embedded styles in Vue and HTML. SvelteKit renders SHALL include `.svelte` files and accept Svelte's `:global` selector. Stylelint SHALL enforce token boundaries, a spacing ladder, and token-based spacing. A 400-line limit SHALL apply only to files containing CSS. Svelte, Vue, and HTML files without styles are exempt. Stylelint SHALL reject `!important` and `vh` heights. Token paths SHALL be configurable in `stylelint.config.mjs`.
 
+Stylelint SHALL require a rule name and reason for each suppression and report unused or invalid suppressions.
+Authored selectors SHALL have at most four compounds and specificity `0,3,2`. Nesting SHALL stop at two levels, excluding blockless at-rules. Selectors SHALL avoid qualifying classes, attributes, or IDs with a type.
+Stylelint SHALL check custom property names against local declarations and configured theme and density files. Missing names with a fallback remain valid. This check does not validate runtime inheritance or cascade.
+Browserslist SHALL define browser targets in `.browserslistrc`. Stylelint SHALL warn on unsupported features since compatibility lint cannot validate fallbacks.
+Stylelint SHALL group custom properties first, declarations second, and nested rules last. This keeps declaration precedence and fallback order intact. Use logical properties and keywords for flow-relative layout. Physical viewport units remain available for axis-specific behavior.
+
 Spacing declarations and density token definitions SHALL use spacing token names in every `var()` reference, including math expressions and fallbacks. Spacing declarations SHALL accept unitless zero and CSS spacing keywords. Outside density token blocks, spacing token definitions SHALL use a single `var()` reference to a spacing token without a fallback.
 
 CSS property grammar SHALL distinguish named colors from arbitrary names. Literal color checks SHALL cover shorthands and values mixed with `var()`.
