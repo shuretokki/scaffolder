@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.29 (2026-12-22)
+
+### Fixes
+
+- pass checks in fresh projects (#245)
+
 ## 0.1.28 (2026-12-22)
 
 ### Fixes
