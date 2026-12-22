@@ -1,0 +1,13 @@
+
+
+### Set up SvelteKit checks
+
+1. Add `@sveltejs/kit` 3, `svelte` 5, `vite` 8, and `@sveltejs/vite-plugin-svelte` 7 to your app, then run `bun install`.
+2. Add `vite.config.ts` or `vite.config.js` with `sveltekit()` in your Vite plugins.
+3. Add `"extends": "$app/tsconfig"` to your app's `tsconfig.json` to resolve generated route types.
+
+- `just sync-svelte` generates SvelteKit route types.
+- `just typecheck` syncs route types and runs TypeScript with `tsconfig.svelte.json`. Without a Vite config, it runs plain TypeScript checks.
+- `just lint-svelte` syncs route types, runs `svelte-check` when you have a Vite config, and runs ESLint on `.svelte` files.
+
+You supply any component library or deployment adapter your app needs. Storybook is a separate option. Its SvelteKit framework mocks routing.{{ "" -}}

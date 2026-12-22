@@ -10,7 +10,10 @@
 {% set typescript = 'typescript' in languages -%}
 {% set format_paths = 'src test' -%}
 {% set format_manifest = 'package.json tsconfig.json' ~ (' tsconfig.svelte.json' if framework == 'sveltekit' else '') -%}
-{% set typecheck = ('bunx --no-install tsc --noEmit --project tsconfig.svelte.json --runExternalCode' if framework == 'sveltekit' else 'bunx --no-install tsc --noEmit') -%}
+{% set typecheck = 'bunx --no-install tsc --noEmit' -%}
+{% if framework == 'sveltekit' -%}
+{% set typecheck = just_expression('if svelte_vite_configs == "falsefalse" { "' ~ typecheck ~ '" } else { "' ~ typecheck ~ ' --project tsconfig.svelte.json --runExternalCode" }') -%}
+{% endif -%}
 {% set backend_ignore = " --ignore-pattern 'backend/**'" if 'integrations/effect-backend' in feature_modules else '' -%}
 {% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' ~ (' --ignore-pattern "**/*.svelte" --ignore-pattern "src/app.d.ts"' if framework == 'sveltekit' else '') ~ backend_ignore -%}
 {% set knip = 'bunx --no-install knip -c .config/knip.json --no-progress' -%}
@@ -74,7 +77,7 @@ typescript_paths := trim((if path_exists("src") == "true" { "src " } else { "" }
 {{ setup_variables }}{% raw %}
 # Check TypeScript types with the strict compiler settings.
 [group("checks")]
-typecheck:
+typecheck:{% endraw %}{% if framework == 'sveltekit' %} sync-svelte{% endif %}{% raw %}
 {% endraw %}{% if nuxt %}    {{ prepare }}
 {% endif %}    {{ typecheck }}{% raw %}
 
