@@ -97,6 +97,16 @@ Then set up the rendered project:
 Your project's `.github/CONTRIBUTING.md` lists commands and files for common tasks.
 TypeScript and Nuxt projects also receive [Optional frontend tooling](parts/languages/js-toolchain/contributing.md.jinja) in that guide.
 
+### Start with a framework
+
+Generate your app first because framework generators reject or overwrite files in a folder that already contains this template.
+
+1. Create your app with its official generator. Run `bunx sv create my-app` for SvelteKit or `bunx nuxi init my-app` for Nuxt.
+2. In `my-app`, run `git init` if needed and commit your generated app.
+3. From its parent folder, run `copier copy gh:shuretokki/scaffolder my-app` and select your framework.
+4. Copier asks about `.gitignore`, `package.json`, and `tsconfig.json`. Accept its version of each, then use `git diff` to find and restore your app's scripts and dependencies in `package.json`.
+5. Follow your framework's setup steps in your generated project's `.github/CONTRIBUTING.md`, then run `just format` and `just check`.
+
 ### Update a project
 
 Start with a clean Git checkout of the rendered project:

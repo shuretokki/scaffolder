@@ -11,7 +11,7 @@ module.exports = {
       severity: "error",
       module: {
         path: "^src/",
-{% if framework == 'sveltekit' %}        pathNot: String.raw`^src/(?:index\.ts|routes/(?:.*/)?\+[^/]*\.(?:ts|js|svelte)|hooks[^/]*\.(?:ts|js)|service-worker\.(?:ts|js)|params/.*)$`,
+{% if framework == 'sveltekit' %}        pathNot: String.raw`^src/(?:index\.ts|app\.d\.ts|routes/(?:.*/)?\+[^/]*\.(?:ts|js|svelte)|hooks[^/]*\.(?:ts|js)|service-worker\.(?:ts|js)|params/.*)$`,
 {% else %}        pathNot: String.raw`^src/index\.ts$`,
 {% endif %}        numberOfDependentsLessThan: 1,
       },

@@ -49,8 +49,13 @@ With a Vite config, `just typecheck` SHALL use `tsconfig.svelte.json` and `just 
 
 ### Convention-based modules
 
-- **WHEN** SvelteKit loads a route module, hook, service worker, or param matcher by its filename or location.
+- **WHEN** SvelteKit loads a route module, hook, service worker, param matcher, or ambient app types in `src/app.d.ts` by filename or location.
 - **THEN** `just depcruise` exempts that module from `no-orphan-source`.
+
+### Unused component
+
+- **WHEN** no file imports a Svelte component under `src/lib`.
+- **THEN** `just knip` reports that component as unused.
 
 ### Template type error
 
