@@ -51,6 +51,7 @@ jobs:
           STRICT_STYLES_RUNTIME: "1"
           FRONTEND_ASSET_RUNTIME: "1"
           DESIGN_TOKENS_RUNTIME: "1"
+          SVELTEKIT_RUNTIME: "1"
         run: mise exec node@24.16.0 bun@1.3.13 -- uv run --project tests pytest tests
       - name: Install the commit hook
         run: mise exec -- just hooks
