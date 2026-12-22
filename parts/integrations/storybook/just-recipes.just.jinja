@@ -1,0 +1,24 @@
+{% set nuxt = framework == 'nuxt' -%}
+{% set packages = ['eslint', 'eslint-plugin-storybook'] -%}
+{% set setup = 'Merge devDependencies from .config/nuxt/package.json and run bun install from your app root.' if nuxt else 'Run bun install from your project root to install story lint tools.' -%}
+{% if nuxt -%}
+[private]
+lint-stories-if-ready:
+{{ '    ' }}{{ '{{' }} if path_exists("{{ 'nuxt.config.ts' if 'typescript' in languages else 'package.json' }}") == "true" { "just lint-stories" } else { "" } {{ '}}' }}
+
+{% endif -%}
+# Start a local component catalog.
+[group("development")]
+storybook:
+    bunx --no-install storybook dev --host 127.0.0.1 --port 6006 --disable-telemetry
+
+# Build a static component catalog.
+[group("development")]
+build-storybook:
+    bunx --no-install storybook build --disable-telemetry
+
+# Check CSF metadata and addon declarations.
+[group("checks")]
+lint-stories:
+    bun -e 'const { existsSync } = require("node:fs"); if (!existsSync("package.json") || !{{ packages | tojson }}.every((pkg) => existsSync("node_modules/" + pkg + "/package.json"))) { console.error({{ setup | tojson }}); process.exit(1); }'
+    bunx --no-install eslint --config .config/storybook-eslint.config.mjs .storybook/main.js "stories/**/*.stories.js" --max-warnings 0

@@ -1,0 +1,9 @@
+answers:
+  languages: [typescript]
+  framework: nuxt
+  integration_storybook: true
+  integration_storybook_pseudo_states: true
+contains:
+  .storybook/main.js: '"storybook-addon-pseudo-states"'
+  stories/CatalogButton.stories.js: 'pseudo: { hover: true }'
+  .config/nuxt/package.json: '"storybook-addon-pseudo-states": "11.0.7"'

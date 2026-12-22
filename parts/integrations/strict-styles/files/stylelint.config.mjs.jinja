@@ -1,4 +1,4 @@
-{% set css_directory = 'app/assets/css' if 'nuxt' in languages else 'src/styles' -%}
+{% set css_directory = 'app/assets/css' if framework == 'nuxt' else 'src/styles' -%}
 import { fileURLToPath } from 'node:url'
 import { MAX_FILE_LINES_DEFAULT } from './tools/stylelint/max-file-lines.mjs'
 
@@ -11,13 +11,17 @@ export default {
   extends: ['stylelint-config-standard'],
   plugins: ['./tools/stylelint/index.mjs'],
   overrides: [
-    { files: ['**/*.vue', '**/*.html'], customSyntax: 'postcss-html' },
+    { files: ['**/*.vue', '**/*.html'{% if framework == 'sveltekit' %}, '**/*.svelte'{% endif %}], customSyntax: 'postcss-html' },
     {
       files: ['**/*.vue'],
       rules: { 'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['deep', 'global', 'slotted'] }] }
-    }
+    }{% if framework == 'sveltekit' %},
+    {
+      files: ['**/*.svelte'],
+      rules: { 'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }] }
+    }{% endif %}
   ],
-  ignoreFiles: ['**/.nuxt/**', '**/.output/**', '**/node_modules/**'],
+  ignoreFiles: ['**/.nuxt/**', '**/.output/**', '**/node_modules/**'{% if framework == 'sveltekit' %}, '**/.svelte-kit/**'{% endif %}],
   rules: {
     'import-notation': 'string',
     'at-rule-no-unknown': [true, {

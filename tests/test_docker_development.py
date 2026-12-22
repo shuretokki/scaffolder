@@ -14,7 +14,7 @@ from copier import run_copy, run_update
 from yaml import safe_load
 
 NEXT_TAG = "v0.0.2"
-DOCKER_FILES = {"packages.nix", "image.nix"}
+DOCKER_FILES = {"packages.nix", "image.nix", "pkgs"}
 WINDOWS_IMAGE_RECIPE = "[windows]\nimage *args:\n"
 
 
@@ -81,7 +81,7 @@ def test_docker_is_off_by_default(tmp_path, scratch_template, answers, docker_an
 
     saved = safe_load((project / ".config" / ".copier.yml").read_text())
     assert saved["docker_development"] is False
-    assert {file.name for file in (project / "nix").iterdir()} == {"packages.nix"}
+    assert {file.name for file in (project / "nix").iterdir()} == {"packages.nix", "pkgs"}
     assert not (project / "scripts").exists()
     assert "image *args:" not in (project / "justfile").read_text()
     assert not (project / "devenv.lock").exists()
@@ -230,6 +230,7 @@ def test_image_passes_package_and_context_to_engine(image_recipe, tmp_path, monk
     assert loaded_package == package
     assert set(files) == {
         "./flake.nix", "./flake.lock", "./nix/image.nix", "./nix/packages.nix",
+        "./nix/pkgs/just-shellcheck.nix",
         *(f"./{file}" for file in extra_files),
     }
 

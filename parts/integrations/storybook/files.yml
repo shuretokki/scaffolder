@@ -1,0 +1,2 @@
+.config/storybook-eslint.config.mjs: files/eslint.config.mjs.jinja
+stories/CatalogButton.stories.js: files/CatalogButton.stories.js.jinja

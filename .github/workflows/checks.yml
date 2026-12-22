@@ -43,6 +43,12 @@ jobs:
       - name: Lint YAML with yamllint
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
         run: nix shell nixpkgs#yamllint --command yamllint --strict --config-file .config/yamllint.yaml .
+      - name: Analyze recipes with just-lsp
+        if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
+        run: nix shell nixpkgs#just-lsp --command just-lsp analyze
+      - name: Check recipe shell code with just-shellcheck
+        if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
+        run: nix develop --command just just-shellcheck
       - name: Lint Markdown with rumdl
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
         run: nix shell nixpkgs#rumdl --command rumdl check --config .config/rumdl.toml .

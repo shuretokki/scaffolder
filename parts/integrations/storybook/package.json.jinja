@@ -1,0 +1,9 @@
+{
+  "@storybook/addon-a11y": "11.0.7",
+{% if framework == 'nuxt' %}  "@nuxtjs/storybook": "11.0.1",
+  "@storybook-vue/nuxt": "11.0.1",
+{% else %}  "@storybook/sveltekit": "11.0.7",
+{% endif %}{% if 'integrations/storybook-pseudo-states' in feature_modules %}  "storybook-addon-pseudo-states": "11.0.7",
+{% endif %}  "eslint-plugin-storybook": "11.0.7",
+  "storybook": "11.0.7"
+}

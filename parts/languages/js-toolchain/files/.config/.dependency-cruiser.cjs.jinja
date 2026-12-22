@@ -11,16 +11,17 @@ module.exports = {
       severity: "error",
       module: {
         path: "^src/",
-        pathNot: String.raw`^src/index\.ts$`,
-        numberOfDependentsLessThan: 1,
+{% if framework == 'sveltekit' %}        pathNot: String.raw`^src/(?:index\.ts|app\.d\.ts|routes/(?:.*/)?\+[^/]*\.(?:ts|js|svelte)|hooks[^/]*\.(?:ts|js)|service-worker\.(?:ts|js)|params/.*)$`,
+{% else %}        pathNot: String.raw`^src/index\.ts$`,
+{% endif %}        numberOfDependentsLessThan: 1,
       },
       from: { path: "^(?:src|test)/" },
     },
     {
       name: "no-source-to-test",
       severity: "error",
-      from: { path: "{{ '^(?:src|app|server|shared)/' if 'nuxt' in languages else '^src/' }}" },
-      to: { path: "{{ '^tests?/' if 'nuxt' in languages else '^test/' }}" },
+      from: { path: "{{ '^(?:src|app|server|shared)/' if framework == 'nuxt' else '^src/' }}" },
+      to: { path: "{{ '^tests?/' if framework == 'nuxt' else '^test/' }}" },
     },
     {
       name: "no-unexported-package-subpaths",
@@ -31,8 +32,10 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "(?:^|/)node_modules/" },
-{% if 'nuxt' in languages %}    tsConfig: {
-      fileName: require("node:fs").existsSync(".nuxt/tsconfig.json")
+{% if framework == 'nuxt' %}    tsConfig: {
+      fileName: process
+        .getBuiltinModule("node:fs")
+        .existsSync(".nuxt/tsconfig.json")
         ? ".nuxt/tsconfig.json"
         : "tsconfig.json",
     },

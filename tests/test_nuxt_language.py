@@ -1,10 +1,19 @@
 """Render Nuxt alone, alongside TypeScript and through updates."""
 
+import importlib.util
+import os
+import subprocess
 from json import loads
 
 import pytest
 from conftest import ROOT, TAG, commit_all, git, update_project
 from yaml import safe_load
+
+MIGRATION_SPEC = importlib.util.spec_from_file_location(
+    "migrate_answers", ROOT / "parts/migrate-split-options.py"
+)
+MIGRATION = importlib.util.module_from_spec(MIGRATION_SPEC)
+MIGRATION_SPEC.loader.exec_module(MIGRATION)
 
 NUXT_FILES = {
     ".config/.copier.yml",
@@ -20,13 +29,21 @@ NUXT_FILES = {
 }
 JS_FILES = safe_load((ROOT / "parts/languages/js-toolchain/files.yml").read_text())
 NUXT_CONFIGS = safe_load((ROOT / "parts/languages/nuxt/files.yml").read_text())
-CHECKS = ("typecheck", "lint-ts", "test", "knip", "depcruise", "ast-grep", "semgrep")
+TAILWIND_FILES = safe_load(
+    (ROOT / "parts/integrations/tailwind-lint/files.yml").read_text()
+)
+CHECKS = ("typecheck", "lint-ts", "test", "knip", "ast-grep")
 
 
-def render(copie, scratch_template, answers, languages):
+def render(copie, scratch_template, answers, languages, framework="none"):
     """Render the template with the given languages and return the project folder."""
     result = copie.copy(
-        extra_answers={**answers, "platforms": ["linux"], "languages": languages},
+        extra_answers={
+            **answers,
+            "platforms": ["linux"],
+            "languages": languages,
+            "framework": framework,
+        },
         template_dir=scratch_template,
         vcs_ref=TAG,
     )
@@ -34,9 +51,34 @@ def render(copie, scratch_template, answers, languages):
     return result.project_dir
 
 
+@pytest.mark.parametrize(
+    ("languages", "framework", "count"),
+    [
+        (["typescript"], "none", 1),
+        ([], "nuxt", 1),
+        (["typescript"], "nuxt", 1),
+        (["python"], "none", 0),
+    ],
+    ids=["typescript", "nuxt", "combined", "python"],
+)
+def test_frontend_tooling_guide_renders(
+    copie,
+    scratch_template,
+    answers,
+    languages,
+    framework,
+    count,
+) -> None:
+    project = render(copie, scratch_template, answers, languages, framework)
+    guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert guide.splitlines().count("### Optional frontend tooling") == count
+    assert ("#### Review visual changes" in guide) == bool(count)
+    assert ('"ignoreValues": ["currentcolor"]' in guide) == bool(count)
+
+
 def test_render_with_nuxt(copie, scratch_template, answers):
     """A Nuxt project gets the shell, the ignore lines, the exclusions and the guarded job."""
-    project = render(copie, scratch_template, answers, ["nuxt"])
+    project = render(copie, scratch_template, answers, [], "nuxt")
     packages = (project / "nix/packages.nix").read_text()
     assert "pkgs.bun" in packages
     assert "pkgs.nodejs" in packages
@@ -50,18 +92,27 @@ def test_render_with_nuxt(copie, scratch_template, answers):
     assert "package.json" in workflow
 
 
-@pytest.mark.parametrize("languages", [["nuxt"], ["typescript", "nuxt"], ["typescript"]])
-def test_javascript_toolchain_composition(copie, scratch_template, answers, languages):
-    project = render(copie, scratch_template, answers, languages)
+@pytest.mark.parametrize(
+    ("framework", "languages"),
+    [("nuxt", []), ("nuxt", ["typescript"]), ("none", ["typescript"])],
+)
+def test_javascript_toolchain_composition(
+    copie, scratch_template, answers, framework, languages
+):
+    project = render(copie, scratch_template, answers, languages, framework)
     for path in JS_FILES:
         assert (project / path).is_file(), path
-    nuxt = "nuxt" in languages
+    nuxt = framework == "nuxt"
     for path in NUXT_CONFIGS:
         assert (project / path).is_file() is nuxt, path
     assert (project / "package.json").is_file() is ("typescript" in languages)
 
     justfile = (project / "justfile").read_text()
-    check = next(line for line in justfile.splitlines() if line.startswith("check:"))
+    check = next(
+        line
+        for line in justfile.splitlines()
+        if line.startswith('check mode="standard":')
+    )
     for recipe in CHECKS:
         assert check.split().count(recipe) == 1
         assert justfile.count(f"\n{recipe}:") == 1
@@ -80,11 +131,31 @@ def test_javascript_toolchain_composition(copie, scratch_template, answers, lang
         assert "strictTypeChecked" in eslint
         assert "stylisticTypeChecked" in eslint
         assert "./.config/oxlint.config.ts" in eslint
-        assert eslint.index("...typedPresets") < eslint.index("oxlint.buildFromConfigFile")
-        pins = loads((project / ".config/nuxt/package.json").read_text())["devDependencies"]
+        assert eslint.index("...typedPresets") < eslint.index(
+            "oxlint.buildFromConfigFile"
+        )
+        pins = loads((project / ".config/nuxt/package.json").read_text())[
+            "devDependencies"
+        ]
         for part in ("js-toolchain", "nuxt"):
             source = ROOT / f"parts/languages/{part}/package.json"
             assert loads(source.read_text())["devDependencies"].items() <= pins.items()
+
+
+@pytest.mark.skipif(
+    os.environ.get("NUXT_RUNTIME") != "1",
+    reason="Enable with NUXT_RUNTIME=1",
+)
+def test_nuxt_checks_before_app_setup(copie, scratch_template, answers) -> None:
+    root = render(copie, scratch_template, answers, ["typescript"], "nuxt")
+    subprocess.run(["bun", "install"], cwd=root, check=True)
+    assert not (root / "nuxt.config.ts").exists()
+    cmd = ["just", "typecheck", "lint-ts", "knip", "depcruise"]
+    res = subprocess.run(
+        cmd, cwd=root, capture_output=True, encoding="utf-8", check=False
+    )
+    assert res.returncode == 0, res.stdout + res.stderr
+    assert "Add nuxt.config.ts to run knip." in res.stdout
 
 
 def test_render_without_nuxt(copie, scratch_template, answers):
@@ -108,15 +179,34 @@ def test_add_nuxt(copie, scratch_template, answers):
     commit_all(project, "chore: render the template")
 
     saved = update_project(
-        project, {**answers, "platforms": ["linux"], "languages": ["nuxt"]}
+        project,
+        {
+            **answers,
+            "platforms": ["linux"],
+            "languages": [],
+            "framework": "nuxt",
+        },
     )
-    assert saved["languages"] == ["nuxt"]
+    assert saved["languages"] == []
+    assert saved["framework"] == "nuxt"
 
     git(project, "add", "-A")
     changed = set(git(project, "diff", "--cached", "--name-only").split())
-    assert JS_FILES.keys() | NUXT_CONFIGS.keys() <= changed
-    assert changed <= NUXT_FILES | JS_FILES.keys() | NUXT_CONFIGS.keys() | {
+    want = JS_FILES.keys() | NUXT_CONFIGS.keys() | TAILWIND_FILES.keys()
+    assert want <= changed
+    assert changed <= NUXT_FILES | want | {
         ".config/prek.yaml",
         ".github/renovate.json",
         "REUSE.toml",
     }, changed
+
+
+def test_legacy_nuxt_answer_migrates(tmp_path):
+    answers = tmp_path / "answers.yml"
+    answers.write_text("languages: [nuxt, python]\n", encoding="utf-8")
+
+    MIGRATION.migrate_answers(answers)
+
+    migrated = safe_load(answers.read_text(encoding="utf-8"))
+    assert migrated["framework"] == "nuxt"
+    assert migrated["languages"] == ["python"]

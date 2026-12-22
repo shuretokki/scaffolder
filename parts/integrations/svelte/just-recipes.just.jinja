@@ -1,0 +1,14 @@
+{% raw -%}
+svelte_vite_configs := path_exists("vite.config.ts") + path_exists("vite.config.js")
+svelte_setup := "echo " + quote("Add vite.config.ts with the sveltekit() plugin to run SvelteKit checks.")
+
+# Generate SvelteKit route types.
+[group("checks")]
+sync-svelte:
+    {{ if svelte_vite_configs == "falsefalse" { svelte_setup } else if path_exists("node_modules/@sveltejs/kit/package.json") == "true" { "bunx --no-install svelte-kit sync" } else { error("Install @sveltejs/kit and run bun install to check this app.") } }}
+
+[group("checks")]
+lint-svelte: sync-svelte
+    {{ if svelte_vite_configs == "falsefalse" { svelte_setup } else { "bunx --no-install svelte-check --tsconfig tsconfig.svelte.json" } }}
+    bunx --no-install eslint --config .config/svelte-eslint.config.mjs "**/*.svelte" --max-warnings 0 --no-error-on-unmatched-pattern
+{%- endraw %}

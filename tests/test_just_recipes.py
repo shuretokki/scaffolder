@@ -22,7 +22,9 @@ def just():
         pytest.skip("just and uv are required to run rendered recipes")
 
     def run(project, *args, check=True):
-        result = subprocess.run([executable, *args], cwd=project, capture_output=True, encoding="utf-8")
+        result = subprocess.run(
+            [executable, *args], cwd=project, capture_output=True, encoding="utf-8"
+        )
         if check:
             assert result.returncode == 0, result.stdout + result.stderr
         return result
@@ -51,7 +53,10 @@ def test_linux_only_has_justfile(render, management):
     """A Linux-only project has a justfile and loads pm only with management tools."""
     project = render(platforms=["linux"], management_tools=management)
     justfile = (project / "justfile").read_text()
-    assert "check:" in justfile
+    assert 'check mode="standard":' in justfile
+    assert "lint: typos yamllint just-lsp just-shellcheck" in justfile
+    assert '{{ require("just-shellcheck") }} --version' in justfile
+    assert '{{ require("shellcheck") }} --version' in justfile
     module = project / ".config/just/pm.just"
     assert module.exists() is management
     assert not (project / "management.just").exists()
@@ -73,8 +78,14 @@ def test_windows_keeps_drift(render):
     project = render(platforms=["linux", "windows"])
     config = tomllib.loads((project / ".config/mise.toml").read_text())
     assert config["tools"]["aqua:PowerShell/PowerShell"] == "7.7.0"
+    assert config["tools"]["github:terror/just-lsp"] == "0.13.1"
+    assert config["tools"]["aqua:koalaman/shellcheck"] == "0.12.0"
+    assert config["tools"]["github:gregoryraymond/just-shellcheck"] == "0.1.0"
     assert "drift:" in (project / "justfile").read_text()
-    assert "winget install Microsoft.PowerShell" in (project / ".github/CONTRIBUTING.md").read_text()
+    assert (
+        "winget install Microsoft.PowerShell"
+        in (project / ".github/CONTRIBUTING.md").read_text()
+    )
     assert "  node_modules/\n" in (project / ".config/yamllint.yaml").read_text()
 
 
@@ -93,10 +104,15 @@ def test_pm_uses_one_source(render, just):
     source = ROOT / "template/.config/{% if management_tools %}just{% endif %}/pm.just"
     copies = {path for path in ROOT.rglob("pm.just*") if path.is_file()}
     assert copies == {source}
-    assert f"mod pm '{source.relative_to(ROOT).as_posix()}'" in (ROOT / "justfile").read_text()
+    assert (
+        f"mod pm '{source.relative_to(ROOT).as_posix()}'"
+        in (ROOT / "justfile").read_text()
+    )
 
     project = render(
-        management_tools=True, project_name="scaffolder", release=True,
+        management_tools=True,
+        project_name="scaffolder",
+        release=True,
         github_repo="shuretokki/scaffolder",
     )
     assert (project / ".config/just/pm.just").read_bytes() == source.read_bytes()
@@ -108,7 +124,9 @@ def test_windows_ci_bootstraps_before_ready(render, management):
     project = render(platforms=["windows"], management_tools=management)
     workflow = safe_load((project / ".github/workflows/checks.yml").read_text())
     steps = workflow["jobs"]["windows"]["steps"]
-    checkout = next(step for step in steps if step.get("uses", "").startswith("actions/checkout@"))
+    checkout = next(
+        step for step in steps if step.get("uses", "").startswith("actions/checkout@")
+    )
     assert checkout["with"]["persist-credentials"] is False
     step_names = [step.get("name") for step in steps]
     bootstrap_name = "Bootstrap the issue database"
@@ -124,36 +142,81 @@ def test_windows_ci_bootstraps_before_ready(render, management):
 @pytest.mark.parametrize("windows", [False, True])
 @pytest.mark.parametrize("management", [False, True])
 def test_contributing_documents_platform_and_clone_setup(render, windows, management):
-    project = render(platforms=["windows" if windows else "linux"], management_tools=management)
+    project = render(
+        platforms=["windows" if windows else "linux"], management_tools=management
+    )
     guide = (project / ".github/CONTRIBUTING.md").read_text()
+    agents = (project / "AGENTS.md").read_text()
     assert ("Native Windows requires PowerShell 7" in guide) is windows
     assert ("run recipes through `mise exec -- just`" in guide) is windows
+    for text in (guide, agents):
+        _, heading, setup = text.partition(" After cloning\n\n")
+        assert bool(heading) is management
+        if management:
+            bootstrap, skills = setup.split("\n\n", 1)[0].splitlines()
+            assert bootstrap.startswith("1. Run `just pm bootstrap`")
+            assert skills.startswith("2. Run `just pm skills --harness claude`")
     if management:
-        fresh_clone = next(line for line in guide.splitlines() if "On a fresh clone" in line)
-        assert fresh_clone.index("`just pm bootstrap`") < fresh_clone.index("`just pm ready`")
+        ready = "Run `just pm ready` to list ready issues."
+        assert ready in guide
+        assert guide.index("`just pm bootstrap`") < guide.index(ready)
     else:
         assert "`just pm bootstrap`" not in guide
         assert "`just pm ready`" not in guide
 
 
 @pytest.mark.parametrize("platforms", [["linux"], ["linux", "macos", "windows"]])
-def test_flake_always_installs_just(render, platforms):
+def test_flake_always_installs_just_and_recipe_linters(render, platforms):
     project = render(platforms=platforms)
     flake = (project / "flake.nix").read_text()
     assert "devShells.default = pkgs.mkShell" in flake
     assert "import ./nix/packages.nix pkgs" in flake
-    assert "pkgs.just" in (project / "nix/packages.nix").read_text()
+    pkgs = (project / "nix/packages.nix").read_text().splitlines()
+    assert "  pkgs.just" in pkgs
+    assert "  pkgs.just-lsp" in pkgs
+    assert "  (pkgs.callPackage ./pkgs/just-shellcheck.nix { })" in pkgs
+    assert "  pkgs.shellcheck" in pkgs
+    assert (project / "nix/pkgs/just-shellcheck.nix").is_file()
     assert "use flake" in (project / ".envrc").read_text().splitlines()
     assert not list(project.glob("devenv.*"))
 
 
 RECIPE_ARGUMENTS = {
-    **dict.fromkeys((
-        "actionlint", "actions", "check", "clean", "doctor", "drift", "fmt-check", "hooks",
-        "links", "lint", "pin", "pinact", "reuse", "typos", "update", "yamllint", "zizmor",
-        "pm::bootstrap", "pm::changes", "pm::init", "pm::ready",
-        "pm::sync", "pm::triage", "pm::validate", "agents::init", "agents::install", "agents::list", "agents::doctor",
-    ), ()),
+    **dict.fromkeys(
+        (
+            "actionlint",
+            "actions",
+            "check",
+            "clean",
+            "doctor",
+            "drift",
+            "fmt-check",
+            "hooks",
+            "just-lsp",
+            "just-shellcheck",
+            "links",
+            "lint",
+            "pin",
+            "pinact",
+            "reuse",
+            "typos",
+            "update",
+            "yamllint",
+            "zizmor",
+            "pm::bootstrap",
+            "pm::changes",
+            "pm::init",
+            "pm::ready",
+            "pm::sync",
+            "pm::triage",
+            "pm::validate",
+            "agents::init",
+            "agents::install",
+            "agents::list",
+            "agents::doctor",
+        ),
+        (),
+    ),
     "pm::close": ("example-id",),
     "pm::skills": ("--harness", "claude"),
     "agents::skill": ("example/repo", "example-skill"),
@@ -166,7 +229,9 @@ RECIPE_ARGUMENTS = {
 @pytest.mark.parametrize("docker_development", [False, True])
 def test_recipe_parity(render, just, docker_development):
     project = render(
-        platforms=["linux", "windows"], management_tools=True, agent_setup=True,
+        platforms=["linux", "windows"],
+        management_tools=True,
+        agent_setup=True,
         docker_development=docker_development,
     )
     recipes = dict(RECIPE_ARGUMENTS)
@@ -180,34 +245,88 @@ def test_recipe_parity(render, just, docker_development):
     just(project, "fmt-check")
 
 
+@pytest.mark.parametrize("path", ["justfile", ".config/just/pm.just"])
+def test_just_lsp_reports_undefined_dependency(render, path):
+    exe = shutil.which("just-lsp")
+    if not exe:
+        pytest.skip("just-lsp is required to analyze rendered recipes")
+
+    project = render(management_tools=True)
+    cmd = [exe, "analyze"]
+    clean = subprocess.run(cmd, cwd=project, capture_output=True, encoding="utf-8")
+    assert clean.returncode == 0, clean.stdout + clean.stderr
+    assert "warning" not in clean.stdout + clean.stderr
+
+    with (project / path).open("a", encoding="utf-8") as fp:
+        fp.write("\n\ninvalid-recipe: undefined-dependency\n")
+
+    res = subprocess.run(cmd, cwd=project, capture_output=True, encoding="utf-8")
+    assert res.returncode != 0, res.stdout + res.stderr
+
+
+def test_pm_skills_takes_harness_option(render, just):
+    project = render(management_tools=True)
+    just(
+        project, "--unstable", "--fmt", "--check", "--justfile", ".config/just/pm.just"
+    )
+    for args in ([], ["--harness", "claude"]):
+        res = just(project, "--dry-run", "pm", "skills", *args)
+        assert "--dir .claude/skills" in res.stderr
+    assert just(project, "pm", "skills", "--harness", "codex", check=False).returncode
+
+
+def test_just_shellcheck_reports_shell_errors(render):
+    exe = shutil.which("just-shellcheck")
+    if not exe or not shutil.which("shellcheck"):
+        pytest.skip("just-shellcheck and shellcheck are required to check recipes")
+
+    project = render(management_tools=True, docker_development=True)
+    clean = subprocess.run(exe, cwd=project, capture_output=True, encoding="utf-8")
+    assert clean.returncode == 0, clean.stdout + clean.stderr
+
+    with (project / "justfile").open("a", encoding="utf-8") as fp:
+        fp.write('\n\n[script("sh")]\nbroken:\n    if true; then echo hi\n')
+    res = subprocess.run(exe, cwd=project, capture_output=True, encoding="utf-8")
+    assert res.returncode == 1
+    assert "SC1073" in res.stdout + res.stderr
+
+
 def test_strict_styles_reports_node_requirement(render, just, monkeypatch):
-    project = render(languages=["nuxt"], integration_strict_styles=True)
+    project = render(framework="nuxt", integration_strict_styles=True)
     recipe = just(project, "--show", "check-styles").stdout
     script = dedent(recipe.split("\ncheck-styles *paths:\n", 1)[1])
+    (project / "package.json").write_text("{}", encoding="utf-8")
+    monkeypatch.chdir(project)
     monkeypatch.setattr(shutil, "which", lambda _: None)
 
     with pytest.raises(SystemExit, match=r"Node\.js 22\.22\.2\+.*24\.15\.0\+.*26\+"):
         exec(script, {})
 
 
-@pytest.mark.parametrize(("local", "remote", "failed"), [
-    ("closed", "CLOSED", False),
-    ("open", "CLOSED", True),
-    ("closed", "OPEN", True),
-])
+@pytest.mark.parametrize(
+    ("local", "remote", "failed"),
+    [
+        ("closed", "CLOSED", False),
+        ("open", "CLOSED", True),
+        ("closed", "OPEN", True),
+    ],
+)
 def test_close_verifies_both_trackers(render, just, monkeypatch, local, remote, failed):
     project = render(management_tools=True)
     recipe = just(project, "--show", "pm::close").stdout
     script = dedent(recipe.split("\nclose *ids:\n", 1)[1])
     url = "https://github.com/acme/widget/issues/7"
     commands = Mock()
-    commands.check_output.side_effect = map(json.dumps, [
-        {"value": "acme/widget"},
-        [{"status": local, "external_ref": url}],
-        {"state": remote},
-        [{"status": "closed", "external_ref": "github:8"}],
-        {"state": "CLOSED"},
-    ])
+    commands.check_output.side_effect = map(
+        json.dumps,
+        [
+            {"value": "acme/widget"},
+            [{"status": local, "external_ref": url}],
+            {"state": remote},
+            [{"status": "closed", "external_ref": "github:8"}],
+            {"state": "CLOSED"},
+        ],
+    )
     monkeypatch.setattr(subprocess, "run", commands.run)
     monkeypatch.setattr(subprocess, "check_output", commands.check_output)
     monkeypatch.setattr(sys, "argv", ["close", "demo-one", "demo-two"])
@@ -218,13 +337,35 @@ def test_close_verifies_both_trackers(render, just, monkeypatch, local, remote, 
 
     assert result.value.code == failed
     assert commands.mock_calls == [
-        call.check_output(("bd", "config", "get", "github.repository", "--json"), encoding="utf-8"),
-        call.run(["bd", "close", "--force", "--reason", "Completed", "--", "demo-one", "demo-two"], check=True),
-        call.run(["bd", "github", "sync", "--prefer-local", "--issues", "demo-one,demo-two"], check=True),
+        call.check_output(
+            ("bd", "config", "get", "github.repository", "--json"), encoding="utf-8"
+        ),
+        call.run(
+            [
+                "bd",
+                "close",
+                "--force",
+                "--reason",
+                "Completed",
+                "--",
+                "demo-one",
+                "demo-two",
+            ],
+            check=True,
+        ),
+        call.run(
+            ["bd", "github", "sync", "--prefer-local", "--issues", "demo-one,demo-two"],
+            check=True,
+        ),
         call.check_output(("bd", "show", "--json", "--", "demo-one"), encoding="utf-8"),
-        call.check_output(("gh", "issue", "view", url, "--json", "state"), encoding="utf-8"),
+        call.check_output(
+            ("gh", "issue", "view", url, "--json", "state"), encoding="utf-8"
+        ),
         call.check_output(("bd", "show", "--json", "--", "demo-two"), encoding="utf-8"),
-        call.check_output(("gh", "issue", "view", "8", "--repo", "acme/widget", "--json", "state"), encoding="utf-8"),
+        call.check_output(
+            ("gh", "issue", "view", "8", "--repo", "acme/widget", "--json", "state"),
+            encoding="utf-8",
+        ),
     ]
 
 
@@ -250,19 +391,39 @@ def test_close_reads_repository_and_token_from_environment(render, just, monkeyp
         exec(script, {})
 
     assert result.value.code is False
-    assert commands.mock_calls[1] == call.check_output(["gh", "auth", "token"], encoding="utf-8")
-    assert commands.mock_calls[3] == call.run(["bd", "github", "sync", "--prefer-local", "--issues", "demo-one"], check=True)
+    assert commands.mock_calls[1] == call.check_output(
+        ["gh", "auth", "token"], encoding="utf-8"
+    )
+    assert commands.mock_calls[3] == call.run(
+        ["bd", "github", "sync", "--prefer-local", "--issues", "demo-one"], check=True
+    )
 
 
 @pytest.mark.parametrize("platforms", [["linux"], ["linux", "windows"]])
-@pytest.mark.parametrize(("languages", "language_dirs"), [
-    ([], []),
-    (["python"], [".venv", ".pytest_cache", ".ruff_cache"]),
-    (["nuxt"], [".nuxt", ".output", "node_modules"]),
-    (["python", "nuxt"], [".venv", ".pytest_cache", ".ruff_cache", ".nuxt", ".output", "node_modules"]),
-])
-def test_clean_follows_languages(render, just, platforms, languages, language_dirs):
-    project = render(platforms=platforms, languages=languages)
+@pytest.mark.parametrize(
+    ("framework", "languages", "language_dirs"),
+    [
+        ("none", [], []),
+        ("none", ["python"], [".venv", ".pytest_cache", ".ruff_cache"]),
+        ("nuxt", [], [".nuxt", ".output", "node_modules"]),
+        (
+            "nuxt",
+            ["python"],
+            [
+                ".venv",
+                ".pytest_cache",
+                ".ruff_cache",
+                ".nuxt",
+                ".output",
+                "node_modules",
+            ],
+        ),
+    ],
+)
+def test_clean_follows_languages(
+    render, just, platforms, framework, languages, language_dirs
+):
+    project = render(platforms=platforms, framework=framework, languages=languages)
     targets = [".direnv", *language_dirs]
     justfile = (project / "justfile").read_text()
     assert f'[confirm("Delete {" ".join(targets)}?")]' in justfile
@@ -278,22 +439,31 @@ def test_clean_follows_languages(render, just, platforms, languages, language_di
     assert (project / "README.md").exists()
 
 
-@pytest.mark.parametrize(("platforms", "use_mise"), [
-    (["linux"], False),
-    (["windows"], True),
-    (["linux", "windows"], True),
-])
-def test_hook_shims_follow_platform_and_preserve_custom_hooks(render, just, platforms, use_mise):
+@pytest.mark.parametrize(
+    ("platforms", "use_mise"),
+    [
+        (["linux"], False),
+        (["windows"], True),
+        (["linux", "windows"], True),
+    ],
+)
+def test_hook_shims_follow_platform_and_preserve_custom_hooks(
+    render, just, platforms, use_mise
+):
     project = render(platforms=platforms, languages=["typescript"])
     git(project, "init", "-q")
     just(project, "hooks")
     hook = project / ".git/hooks/pre-commit"
     shim = "#!/bin/sh\n# written by just hooks\n"
     if use_mise:
-        shim += 'if command -v mise >/dev/null 2>&1; then\n    exec mise exec -- {command}\nfi\n'
+        shim += "if command -v mise >/dev/null 2>&1; then\n    exec mise exec -- {command}\nfi\n"
     shim += "exec {command}\n"
-    installed = shim.format(command="prek run --config .config/prek.yaml --stage pre-commit").encode()
-    commit_msg = shim.format(command='prek hook-impl --config .config/prek.yaml --hook-type commit-msg -- "$@"')
+    installed = shim.format(
+        command="prek run --config .config/prek.yaml --stage pre-commit"
+    ).encode()
+    commit_msg = shim.format(
+        command='prek hook-impl --config .config/prek.yaml --hook-type commit-msg -- "$@"'
+    )
     assert hook.read_bytes() == installed
     assert (project / ".git/hooks/commit-msg").read_bytes() == commit_msg.encode()
     just(project, "hooks")
@@ -313,7 +483,14 @@ def test_hooks_lint_staged_content(render):
     project = render(platforms=["linux", "windows"])
     config = ".config/prek.yaml"
     hooks = safe_load((project / config).read_text())["repos"][0]["hooks"]
-    assert {hook["id"] for hook in hooks} == {"reuse", "typos", "actionlint", "yamllint", "rumdl", "gitleaks"}
+    assert {hook["id"] for hook in hooks} == {
+        "reuse",
+        "typos",
+        "actionlint",
+        "yamllint",
+        "rumdl",
+        "gitleaks",
+    }
     git(project, "init", "-q")
     text = project / "sample.txt"
     clean_text = "The message.\n"
@@ -348,7 +525,9 @@ def test_drift_checks_installed_versions(render, just):
         encoding="utf-8",
     )
     assert "warn: just is" in just(project, "drift").stdout
-    config.write_text(f'[tools]\n"aqua:casey/just" = "{major}.{minor + 1}.0"\n', encoding="utf-8")
+    config.write_text(
+        f'[tools]\n"aqua:casey/just" = "{major}.{minor + 1}.0"\n', encoding="utf-8"
+    )
     drift = just(project, "drift", check=False)
     assert drift.returncode != 0
     assert "drift: just is" in drift.stdout
@@ -357,8 +536,13 @@ def test_drift_checks_installed_versions(render, just):
 @pytest.mark.parametrize("optional", [False, True])
 def test_reuse_lints_rendered_project(render, just, optional):
     project = render(
-        platforms=["linux", "windows"], management_tools=True, agent_setup=optional,
-        docker_development=optional, renovate=optional, release=optional, github_repo="example/demo",
+        platforms=["linux", "windows"],
+        management_tools=True,
+        agent_setup=optional,
+        docker_development=optional,
+        renovate=optional,
+        release=optional,
+        github_repo="example/demo",
     )
     just(project, "reuse")
 
@@ -379,11 +563,15 @@ def test_pm_init_sets_up_management_tools(render, just):
     assert (project / ".beads/embeddeddolt").is_dir()
     assert (project / "docs/specscore.yaml").is_file()
     assert not (project / "openspec").exists()
-    value = subprocess.check_output(["bd", "config", "get", "export.auto", "--json"], cwd=project)
+    value = subprocess.check_output(
+        ["bd", "config", "get", "export.auto", "--json"], cwd=project
+    )
     assert json.loads(value)["value"] == "true"
 
 
-@pytest.mark.skipif(not shutil.which("specscore"), reason="SpecScore is required to validate specs")
+@pytest.mark.skipif(
+    not shutil.which("specscore"), reason="SpecScore is required to validate specs"
+)
 def test_pm_validate_on_fresh_render(render, just):
     project = render(management_tools=True)
     just(project, "pm", "validate")

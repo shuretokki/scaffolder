@@ -3,15 +3,19 @@
     {{ '{{ ' ~ expression ~ ' }}' }}
 {%- endmacro -%}
 {% macro run_when(condition, command, setup) -%}
-    {{ just_expression('if ' ~ condition ~ ' { ' ~ command ~ ' } else { "echo ' ~ setup ~ '" }') }}
+    {{ just_expression('if ' ~ condition ~ ' { ' ~ command ~ ' } else { "echo \'' ~ setup ~ '\'" }') }}
 {%- endmacro -%}
 {% set setup_variables = '' -%}
-{% set nuxt = 'nuxt' in languages -%}
+{% set nuxt = framework == 'nuxt' -%}
 {% set typescript = 'typescript' in languages -%}
 {% set format_paths = 'src test' -%}
-{% set format_manifest = 'package.json tsconfig.json' -%}
+{% set format_manifest = 'package.json tsconfig.json' ~ (' tsconfig.svelte.json' if framework == 'sveltekit' else '') -%}
 {% set typecheck = 'bunx --no-install tsc --noEmit' -%}
-{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' -%}
+{% if framework == 'sveltekit' -%}
+{% set typecheck = just_expression('if svelte_vite_configs == "falsefalse" { "' ~ typecheck ~ '" } else { "' ~ typecheck ~ ' --project tsconfig.svelte.json --runExternalCode" }') -%}
+{% endif -%}
+{% set backend_ignore = " --ignore-pattern 'backend/**'" if 'integrations/effect-backend' in feature_modules else '' -%}
+{% set oxlint = 'bunx --no-install oxlint --config .config/oxlint.config.ts --type-aware --deny-warnings' ~ (' --ignore-pattern "**/*.svelte" --ignore-pattern "src/app.d.ts"' if framework == 'sveltekit' else '') ~ backend_ignore -%}
 {% set knip = 'bunx --no-install knip -c .config/knip.json --no-progress' -%}
 {% set rule_tests = 'bunx --no-install ast-grep test --config .config/sgconfig.yml --skip-snapshot-tests' -%}
 {% set test = 'bun test' -%}
@@ -33,9 +37,9 @@
 javascript_paths := trim(""{% for path in ['app', 'server', 'shared', 'tests'] + (['src', 'test'] if typescript else []) %} + (if path_exists("{{ path }}") == "true" { "{{ path }} " } else { "" }){% endfor %})
 javascript_config_paths := trim("package.json eslint.config.mjs .oxfmtrc.json " + (if path_exists("tsconfig.json") == "true" { "tsconfig.json " } else { "" }) + (if path_exists("nuxt.config.ts") == "true" { "nuxt.config.ts" } else { "" }))
 {% endset -%}
-{% set typecheck = just_expression('if ' ~ have_app ~ ' { "bunx --no-install nuxt typecheck" } else { "' ~ (typecheck if typescript else 'echo Add nuxt.config.ts to run type checking.') ~ '" }') -%}
+{% set typecheck = just_expression('if ' ~ have_app ~ ' { "bunx --no-install nuxt typecheck" } else { "' ~ (typecheck if typescript else "echo 'Add nuxt.config.ts to run type checking.'") ~ '" }') -%}
 {% set prepare = run_when(have_app, '"bunx --no-install nuxt prepare"', 'Add nuxt.config.ts to run Nuxt checks.') -%}
-{% set eslint = run_when(have_app, '"bunx --no-install eslint . --max-warnings 0"', 'Add nuxt.config.ts to run ESLint.') -%}
+{% set eslint = run_when(have_app, '"bunx --no-install eslint . --max-warnings 0' ~ backend_ignore ~ modules.fragments('nuxt-eslint-flags.just.jinja') ~ '"', 'Add nuxt.config.ts to run ESLint.') -%}
 {% set test = run_when(have_tests, '"' ~ test ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
 {% set coverage = run_when(have_tests, '"' ~ coverage ~ '"', 'Add Bun tests under tests/ to run this check.') -%}
 {% set ast_grep = run_when(have_paths, '"bunx --no-install ast-grep scan --config .config/sgconfig.yml " + javascript_paths', source_setup) -%}
@@ -65,7 +69,7 @@ typescript_paths := trim((if path_exists("src") == "true" { "src " } else { "" }
 {% if nuxt -%}
 {% set format = run_when(have_manifest, '"bunx --no-install oxfmt " + mode + " ' ~ format_flags ~ '" + javascript_paths + " " + javascript_config_paths + "' ~ format_config ~ '"', app_setup) -%}
 {% set oxlint = run_when(have_manifest, '"' ~ oxlint ~ '"', app_setup) -%}
-{% set knip = run_when(have_manifest, '"' ~ knip ~ '"', app_setup) -%}
+{% set knip = run_when(have_app, '"' ~ knip ~ '"', 'Add nuxt.config.ts to run knip.' if typescript else app_setup) -%}
 {% set rule_tests = run_when(have_manifest, '"' ~ rule_tests ~ '"', app_setup) -%}
 {% else -%}
 {% set format = 'bunx --no-install oxfmt ' ~ just_expression('mode') ~ ' ' ~ format_flags ~ format_paths ~ ' ' ~ format_manifest ~ format_config -%}
@@ -73,7 +77,7 @@ typescript_paths := trim((if path_exists("src") == "true" { "src " } else { "" }
 {{ setup_variables }}{% raw %}
 # Check TypeScript types with the strict compiler settings.
 [group("checks")]
-typecheck:
+typecheck:{% endraw %}{% if framework == 'sveltekit' %} sync-svelte{% endif %}{% raw %}
 {% endraw %}{% if nuxt %}    {{ prepare }}
 {% endif %}    {{ typecheck }}{% raw %}
 

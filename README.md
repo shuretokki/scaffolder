@@ -64,7 +64,8 @@ Copier asks for the project settings:
 | `description`        | One sentence that says what the project does                                                                                              |
 | `conduct_contact`    | Address or link for conduct reports. It must receive mail                                                                                 |
 | `platforms`          | `linux`, `macos` and `windows`. Default: `linux`                                                                                          |
-| `languages`          | `typescript` (Bun), `python` or `nuxt` (Bun). Default: none                                                                               |
+| `languages`          | `typescript` (Bun) or `python`. Default: none                                                                                            |
+| `framework`          | `none`, `nuxt` or `sveltekit`. Default: `none`                                                                                            |
 | `skip_typescript_sample` | Leaves out the TypeScript starter source file and its sample unit test. Default: off                                                 |
 | `management_tools`   | Adds SpecScore, `bd` and the `pm` Just module. Default: on                                                                                |
 | `agent_setup`        | Adds the `agents` Just module for dotagents. Default: off                                                                                 |
@@ -73,8 +74,16 @@ Copier asks for the project settings:
 | `release`            | Adds Knope with a release pull request and a tag workflow. It needs a GitHub App with `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Default: off |
 | `github_repo`        | GitHub repository as `owner/name` for Knope to open the release pull request. Required when `release` is on. No default                   |
 | `copyright_holder`   | Name for the copyright line in `REUSE.toml`                                                                                               |
+| `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_design_tokens` | Adds [design token validation and CSS generation](docs/spec/features/design-tokens/README.md) for TypeScript or Nuxt. Default: off |
 | `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
+| `integration_effect_backend` | Adds a standalone Effect HTTP API under `backend/` for TypeScript, including SvelteKit. Default: off. |
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
+| `integration_storybook` | Adds a local component catalog for Nuxt 4 or SvelteKit 3 with TypeScript. Default: off                                                 |
+| `integration_storybook_pseudo_states` | Adds forced CSS states to an enabled Storybook catalog. Default: off                                                               |
+| `integration_strict_styles` | Adds [strict CSS and HTML linting and formatting checks](docs/spec/features/strict-styles/README.md) for TypeScript or Nuxt. Default: off |
+| `integration_tailwind_lint` | Checks [Tailwind CSS utilities](docs/spec/features/tailwind-lint/README.md) in TypeScript or Nuxt projects. Default: on for Nuxt, off otherwise |
 
 Copier renders the latest tag. Add `--vcs-ref=HEAD` to render the current branch.
 
@@ -87,7 +96,18 @@ Then set up the rendered project:
 3. If you enabled agent setup, make sure `dotagents` is available and run `just agents init` to create `agents.toml`.
 4. Run `just hooks` to install the pre-commit hook, then run `just check` to check the project.
 
-`.github/CONTRIBUTING.md` lists the commands and the file to edit for each task.
+Your project's `.github/CONTRIBUTING.md` lists commands and files for common tasks.
+TypeScript and Nuxt projects also receive [Optional frontend tooling](parts/languages/js-toolchain/contributing.md.jinja) in that guide.
+
+### Start with a framework
+
+Generate your app first because framework generators reject or overwrite files in a folder that already contains this template.
+
+1. Create your app with its official generator. Run `bunx sv create my-app` for SvelteKit or `bunx nuxi init my-app` for Nuxt.
+2. In `my-app`, run `git init` if needed and commit your generated app.
+3. From its parent folder, run `copier copy gh:shuretokki/scaffolder my-app` and select your framework.
+4. Copier asks about `.gitignore`, `package.json`, and `tsconfig.json`. Accept its version of each, then use `git diff` to find and restore your app's scripts and dependencies in `package.json`.
+5. Follow your framework's setup steps in your generated project's `.github/CONTRIBUTING.md`, then run `just format` and `just check`.
 
 ### Update a project
 
@@ -97,14 +117,16 @@ Start with a clean Git checkout of the rendered project:
 copier update --answers-file .config/.copier.yml
 ```
 
-Copier reads the answers file name from the command line during an update. Rendered projects wrap the flag in `just update`. A project rendered before 0.1.15 keeps its answers in `.copier-answers.yml`. Its first update runs without the flag, reads that file, and writes `.config/.copier.yml` in its place. Later updates use the flag.
+Copier reads your answers file name from your update command. Rendered projects pass this flag through `just update`. Projects rendered before 0.1.15 keep answers in `.copier-answers.yml`. Run your first update without this flag. Copier reads that file and writes `.config/.copier.yml` in its place. Use this flag for later updates.
+
+If your project uses Nix, run `nix flake update nixpkgs` after an update that adds just-lsp. `just lint` needs just-lsp 0.12.0 or newer, and older locks hold a release that rejects valid recipes.
 
 If your saved template revision still declares setup tasks, review that revision
 first. Copier requires `--trust` for that one update even when `--skip-tasks`
 prevents task execution. Pass both flags together when updating to the task-free
 release. Review the diff before committing the update.
 
-When moving from a release before 0.1.14 to 0.1.14 or later, review the option migration and pass `--trust`. Copier keeps browser and mutation testing enabled for existing TypeScript projects unless you supply different answers.
+When moving from a release before 0.1.14 to 0.1.14 or later, review this option migration and pass `--trust`. Copier keeps browser and mutation testing enabled for existing TypeScript projects unless you supply different answers.
 
 If you rendered your project before the template removed devenv, run `nix develop` after updating to enter the new tool shell.
 If you use direnv, allow the updated `.envrc`, which runs `use flake`.
@@ -116,8 +138,9 @@ If SpecScore reports `Access is denied` while syncing a directory on native Wind
 
 ## Limitations
 
-These limits apply to the current release. Check them before you depend on the template.
+These limits apply to this release. Check them before you depend on Scaffolder.
 
+- Storybook 11 cannot infer Svelte props with TypeScript 7. Use explicit story args and metadata.
 - `bd` stores data in an embedded Dolt database. Keep the repository on the Linux filesystem, such as under `~/`, not under `/mnt`.
 - On native Windows, `mise` installs the `bd` pin, and the `bd` commands are untested.
 - You must create the GitHub App for Renovate by hand.

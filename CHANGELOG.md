@@ -3,6 +3,93 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.30 (2026-12-22)
+
+### Fixes
+
+- accept framework starter files (#247)
+
+## 0.1.29 (2026-12-22)
+
+### Fixes
+
+- pass checks in fresh projects (#245)
+
+## 0.1.28 (2026-12-22)
+
+### Fixes
+
+- encode copyright holder in REUSE.toml (#242)
+
+## 0.1.27 (2026-12-22)
+
+### Fixes
+
+- include app types in setup guidance (#240)
+
+## 0.1.26 (2026-12-22)
+
+### Features
+
+- analyze just recipes in lint (#237)
+
+### Fixes
+
+- check typed SvelteKit routes (#238)
+
+## 0.1.25 (2026-12-22)
+
+### Features
+
+- add opt-in storybook catalogs (#226)
+
+## 0.1.24 (2026-12-22)
+
+### Fixes
+
+- close gaps in frontend options (#234)
+
+## 0.1.23 (2026-12-21)
+
+### Fixes
+
+- keep push credentials out of git config (#199)
+
+## 0.1.22 (2026-12-21)
+
+### Features
+
+- add optional design token generation (#224)
+
+## 0.1.21 (2026-12-21)
+
+### Features
+
+- add separate tailwind source lint (#228)
+
+## 0.1.20 (2026-12-21)
+
+### Features
+
+- add asset budgets and css reports (#227)
+- add opt-in effect backend (#229)
+
+### Fixes
+
+- lint component styles in strict mode (#223)
+
+## 0.1.19 (2026-12-20)
+
+### Features
+
+- add optional Svelte integration (#221)
+
+## 0.1.18 (2026-12-17)
+
+### Features
+
+- add ruff lint and format checks
+
 ## 0.1.17 (2026-12-15)
 
 ### Features

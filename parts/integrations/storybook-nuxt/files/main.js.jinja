@@ -1,0 +1,12 @@
+import { defineMain } from "@storybook-vue/nuxt/node";
+
+export const addons = [
+  "@storybook/addon-a11y",
+{% if 'integrations/storybook-pseudo-states' in feature_modules %}  "storybook-addon-pseudo-states",
+{% endif %}];
+
+export default defineMain({
+  framework: { name: "@storybook-vue/nuxt", options: {} },
+  stories: ["../stories/**/*.stories.js"],
+  addons,
+});

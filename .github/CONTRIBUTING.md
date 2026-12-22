@@ -18,11 +18,15 @@ Follow the [repository contribution steps](../README.md#contributing) for branch
 | License paths | `reuse-tools.toml.jinja`, `reuse-generated.toml.jinja` |
 | Guide sections | `contributing.md.jinja`, `agents-guide.md.jinja` |
 | Renovate package rules | `renovate-rules.json.jinja` |
+| Shared JavaScript development pins | `js-dev-dependencies.json.jinja` |
+| Shared JavaScript package scripts | `package-scripts.json.jinja` |
 | Optional TypeScript tool pins | `typescript-dev-dependencies.json.jinja` |
 | TypeScript sample pins | `typescript-dependencies.json.jinja`, `typescript-sample-dev-dependencies.json.jinja` |
 | Optional TypeScript formatting inputs | `typescript-format-ts-paths.just.jinja`, `typescript-format-json-paths.just.jinja` |
 | Optional TypeScript testing recipes | `typescript-testing-recipes.just.jinja` |
 | Optional TypeScript guide text | `typescript-coverage-guide.md.jinja`, `typescript-testing-guide.md.jinja` |
+
+Write shared JavaScript fragments as double-quoted JSON properties without enclosing braces. Put a comma after every property, including each fragment's last property, and keep keys unique across active fragments. Both TypeScript's `package.json` and Nuxt's `.config/nuxt/package.json` use these fragments.
 
 Recipe dependencies start with a space. Renovate fragments start with a comma because they extend the existing `packageRules` array. Each Git rules fragment gets a blank line before it. Add conditional configuration files through `files.yml`, and use the existing insertion points for shared configuration.
 

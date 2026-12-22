@@ -1,0 +1,16 @@
+{% raw %}<script setup>
+defineProps({
+  label: { type: String, default: "Continue" },
+});
+</script>
+
+<template>
+  <button type="button">{{ label }}</button>
+</template>
+
+<style scoped>
+button:hover {
+  text-decoration: underline;
+}
+</style>
+{% endraw -%}

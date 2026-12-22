@@ -23,6 +23,12 @@ Rendered projects carry the same checks as this repository.
 
 Every rendered project SHALL carry a Nix development shell with the check tools, the git hooks that run them, and a checks workflow.
 
+### Recipe analysis runs with lint
+
+`just lint` SHALL use just-lsp to analyze its root justfile, imports and modules. Analysis errors SHALL fail `just lint`. Analysis warnings alone SHALL allow `just lint` to pass.
+
+`just lint` SHALL run just-shellcheck 0.1.0 with ShellCheck to check shell code in its root justfile, imports and modules. A failed just-shellcheck run SHALL fail `just lint`.
+
 ### TypeScript checks use locked dependencies
 
 When `typescript` is selected, the Linux TypeScript job and any rendered Windows job SHALL run `bun install --frozen-lockfile` before `just check`. The project SHALL include the `bun.lock` produced during the setup described in its contribution guide.
@@ -68,8 +74,17 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 ### Default render
 
 - **WHEN** a project renders with default answers.
-- **THEN** `flake.nix` imports `nix/packages.nix`, which lists `reuse`, `typos`, `yamllint`, `lychee`, `zizmor`, `pinact` and `actionlint`.
-- **AND** `.github/workflows/checks.yml` runs `reuse`, `typos`, `zizmor`, `lychee`, `actionlint` and `yamllint`.
+- **THEN** `flake.nix` imports `nix/packages.nix`, which lists `reuse`, `typos`, `yamllint`, `just-lsp`, `just-shellcheck`, `shellcheck`, `lychee`, `zizmor`, `pinact` and `actionlint`.
+- **AND** `.github/workflows/checks.yml` runs `reuse`, `typos`, `zizmor`, `lychee`, `actionlint`, `yamllint`, `just-lsp` and `just-shellcheck`.
+
+### Recipe errors fail lint
+
+- **WHEN** just-lsp reports an error in a project's root justfile, an imported file or a module.
+- **THEN** `just lint` fails.
+- **WHEN** just-lsp reports only warnings and all other linters pass.
+- **THEN** `just lint` passes.
+- **WHEN** just-shellcheck reports a shell syntax error in a recipe.
+- **THEN** `just lint` fails.
 
 ### Workflow follows the repository rules
 

@@ -26,10 +26,10 @@ alias l := lint
 [parallel]
 check: lint actions links pm::validate rumdl
 
-# Run text and YAML linters.
+# Run text, YAML and recipe linters.
 [group("checks")]
 [parallel]
-lint: typos yamllint
+lint: typos yamllint just-lsp just-shellcheck
 
 # Check spelling with the repository dictionary.
 [group("checks")]
@@ -40,6 +40,16 @@ typos *args:
 [group("checks")]
 yamllint *paths=".":
     {{ require("yamllint") }} --strict --config-file .config/yamllint.yaml {{ paths }}
+
+# Analyze recipes for errors with just-lsp.
+[group("checks")]
+just-lsp:
+    {{ require("just-lsp") }} analyze
+
+# Check shell code in recipes with just-shellcheck.
+[group("checks")]
+just-shellcheck:
+    {{ require("just-shellcheck") }}
 
 # Lint Markdown with the repository configuration.
 [group("checks")]
@@ -207,6 +217,9 @@ doctor:
     @echo "ci:     {{ in_ci }}"
     {{ require("typos") }} --version
     {{ require("yamllint") }} --version
+    {{ require("just-lsp") }} --version
+    {{ require("just-shellcheck") }} --version
+    {{ require("shellcheck") }} --version
     {{ require("actionlint") }} --version
     {{ require("zizmor") }} --version
     {{ require("pinact") }} --version
@@ -249,6 +262,8 @@ drift:
 [script("sh")]
 [unix]
 image *args:
+    # shellcheck disable=SC2015,SC2016 # -- fail exits, and nix expands these variables
+    # just-shellcheck: allow(manual-required-check, manual-os-detection) -- one script serves each platform
     set -eu
 
     fail() { printf '%s\n' "$*" >&2; exit 1; }

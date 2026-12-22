@@ -6,8 +6,10 @@
 - Commit `bun.lock` with each dependency change.
 - Keep build folders such as `.nuxt` and `.output` out of git. `.gitignore` lists them.
 
-Nuxt apps own their root `package.json` and `nuxt.config.ts`. Merge `devDependencies` from `.config/nuxt/package.json` into your app manifest and run `bun install`. For a combined Nuxt and TypeScript render, merge these pins when integrating your Nuxt app with its generated TypeScript manifest.
-
+Nuxt apps own their root `package.json` and `nuxt.config.ts`. Merge `devDependencies` and any supplied `scripts` from `.config/nuxt/package.json` into your root manifest. Review version conflicts before you run `bun install` from your app root.
+{% if 'typescript' in languages %}
+Your generated root `package.json` pins TypeScript `7.1.1-rc`. Your Nuxt tooling manifest lists `6.0.3`. Keep your root pin during a routine merge. Nuxt app type checking through `vue-tsc` can fail with TypeScript 7, including in apps without Storybook. Nuxt app ESLint uses `typescript-eslint` 8.75.0, whose parser supports TypeScript versions below 6.1.
+{% endif %}
 Add `@nuxt/eslint` to `modules` in `nuxt.config.ts`. Add this `typescript` block to enable strict compiler settings and include `tests/` in Nuxt's app type project.
 
 ```ts
@@ -34,4 +36,4 @@ export default defineNuxtConfig({
 })
 ```
 
-Run `just check` for Nuxt type checking, Bun tests, formatting, lint and analysis. `just lint-ts` prepares Nuxt's generated ESLint config and runs oxlint before ESLint. If your Tailwind CSS entry uses a different path than `app/assets/css/main.css`, set `entryPoint` in `eslint.config.mjs`.{{ "" -}}
+Run `just check` for Nuxt type checking, Bun tests, formatting, lint and analysis. `just lint-ts` prepares Nuxt's generated ESLint config and runs oxlint before ESLint.{{ "" -}}

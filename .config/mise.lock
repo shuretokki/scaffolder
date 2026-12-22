@@ -108,6 +108,26 @@ url = "https://github.com/j178/prek/releases/download/v0.5.10/prek-x86_64-pc-win
 url_api = "https://api.github.com/repos/j178/prek/releases/assets/707839436"
 provenance = "github-attestations"
 
+[[tools."aqua:koalaman/shellcheck"]]
+version = "0.12.0"
+backend = "aqua:koalaman/shellcheck"
+specifiers = ["0.12.0"]
+
+[tools."aqua:koalaman/shellcheck"."platforms.linux-x64"]
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
+
+[tools."aqua:koalaman/shellcheck"."platforms.macos-arm64"]
+checksum = "sha256:4ea9ce683eb2a3350fb87940161b0c2c15e5d98dff3f410860401c9c9664c11a"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
+
+[tools."aqua:koalaman/shellcheck"."platforms.windows-x64"]
+checksum = "sha256:42c9b96f4fe8a066c2895af28eb6ddfc95cc90ec17d0b7ddb8ced40237418507"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569174"
+
 [[tools."aqua:lycheeverse/lychee"]]
 version = "0.24.2"
 backend = "aqua:lycheeverse/lychee"
@@ -243,6 +263,26 @@ url = "https://github.com/gastownhall/beads/releases/download/v1.3.4/beads_1.3.4
 url_api = "https://api.github.com/repos/gastownhall/beads/releases/assets/708951016"
 provenance = "github-attestations"
 
+[[tools."github:gregoryraymond/just-shellcheck"]]
+version = "0.1.0"
+backend = "github:gregoryraymond/just-shellcheck"
+specifiers = ["0.1.0"]
+
+[tools."github:gregoryraymond/just-shellcheck"."platforms.linux-x64"]
+checksum = "sha256:1f131d70dafc6ca06deb358fc7c7f01a3272583f0cdb3d73d2f0488b349d0140"
+url = "https://github.com/gregoryraymond/just-shellcheck/releases/download/v0.1.0/just-shellcheck-embedded-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/gregoryraymond/just-shellcheck/releases/assets/885071868"
+
+[tools."github:gregoryraymond/just-shellcheck"."platforms.macos-arm64"]
+checksum = "sha256:e587067f662c111128944e7eff44bf3c6303cb8c86b72277672bcf72c671f4c4"
+url = "https://github.com/gregoryraymond/just-shellcheck/releases/download/v0.1.0/just-shellcheck-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/gregoryraymond/just-shellcheck/releases/assets/885071730"
+
+[tools."github:gregoryraymond/just-shellcheck"."platforms.windows-x64"]
+checksum = "sha256:49f3d7a276696d7fb53349fa4d9a3c6802ba85004265d47e94426fafc1405838"
+url = "https://github.com/gregoryraymond/just-shellcheck/releases/download/v0.1.0/just-shellcheck-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/gregoryraymond/just-shellcheck/releases/assets/885071939"
+
 [[tools."github:simonwhitaker/gibo"]]
 version = "3.0.22"
 backend = "github:simonwhitaker/gibo"
@@ -282,6 +322,26 @@ url_api = "https://api.github.com/repos/specscore/specscore-cli/releases/assets/
 checksum = "sha256:0246fc6ce1ff5349a5f6999544a348d9aceefaa802ae118109f0abdce9d96c9c"
 url = "https://github.com/specscore/specscore-cli/releases/download/v0.59.5/specscore_0.59.5_windows_amd64.zip"
 url_api = "https://api.github.com/repos/specscore/specscore-cli/releases/assets/805686377"
+
+[[tools."github:terror/just-lsp"]]
+version = "0.13.1"
+backend = "github:terror/just-lsp"
+specifiers = ["0.13.1"]
+
+[tools."github:terror/just-lsp"."platforms.linux-x64"]
+checksum = "sha256:08ed8063f2ab16c87b0a52974b751c9e4d75915663572b2e4dea1fe6a76b3a35"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.1/just-lsp-0.13.1-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/867739820"
+
+[tools."github:terror/just-lsp"."platforms.macos-arm64"]
+checksum = "sha256:c66e9fdf127aa25c44eb878ba8185388e9ef981ec7040d3ba73e699caeb11848"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.1/just-lsp-0.13.1-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/867744762"
+
+[tools."github:terror/just-lsp"."platforms.windows-x64"]
+checksum = "sha256:473f211fa88275e32b697459d2b6a65158ed11e8b1dc183cc7fdb2a72771cd6d"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.1/just-lsp-0.13.1-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/867742453"
 
 [[tools."pipx:yamllint"]]
 version = "1.37.1"

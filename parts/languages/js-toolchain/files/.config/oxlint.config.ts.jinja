@@ -6,19 +6,26 @@ export default defineConfig({
   env: cloudflare.env,
   ignorePatterns: [
     ...cloudflare.ignorePatterns,
-{% if 'nuxt' in languages %}    ".nuxt/**",
+{% if framework == 'nuxt' %}    ".nuxt/**",
     ".output/**",
     ".nitro/**",
 {% endif %}    "dist/**",
-    "reports/**",
+{% if 'integrations/storybook' in feature_modules %}    "storybook-static/**",
+    ".storybook/main.js",
+    ".config/storybook-eslint.config.mjs",
+    "stories/**/*.stories.js",
+{% endif %}    "reports/**",
     ".stryker-tmp/**",
   ],
   jsPlugins: ["./oxlint-plugin.mjs"],
   options: { typeAware: true },
   overrides: [
     {
-      files: ["{{ '{src,test,app,server,tests,shared}' if 'nuxt' in languages else '{src,test}' }}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
-      rules: {
+{% if framework == 'nuxt' %}      files: [
+        "{src,test,app,server,tests,shared}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      ],
+{% else %}      files: ["{src,test}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+{% endif %}      rules: {
         "typescript/no-unnecessary-condition": "error",
         "typescript/restrict-template-expressions": [
           "error",
@@ -50,7 +57,7 @@ export default defineConfig({
       },
     },
     {
-      files: ["{{ '{src,app,server,shared}' if 'nuxt' in languages else 'src' }}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+      files: ["{{ '{src,app,server,shared}' if framework == 'nuxt' else 'src' }}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
       rules: {
         "strict-typescript/no-angle-bracket-assertions": "error",
         "strict-typescript/prefer-result": "error",

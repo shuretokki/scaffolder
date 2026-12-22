@@ -3,7 +3,7 @@ set shell := ["pwsh.exe", "-NoLogo", "-NoProfile", "-Command"]
 
 # Create management folders in a fresh project.
 [group("pm")]
-[working-directory: justfile_directory()]
+[working-directory(justfile_directory())]
 init:
     bd init --skip-agents --skip-hooks
     bd config set export.auto true
@@ -11,21 +11,21 @@ init:
 
 # Rebuild the issue database from .beads/issues.jsonl after a clone.
 [group("pm")]
-[working-directory: justfile_directory()]
+[working-directory(justfile_directory())]
 bootstrap:
     bd bootstrap --yes
 
 # List issues that are ready to start.
 [group("pm")]
-[working-directory: justfile_directory()]
+[working-directory(justfile_directory())]
 ready:
     bd ready
 
 # Close issues and verify their state in Beads and GitHub.
 [group("pm")]
-[working-directory: justfile_directory()]
 [positional-arguments]
 [script("uv", "run", "--no-project", "--script")]
+[working-directory(justfile_directory())]
 close *ids:
     import json
     import os
@@ -77,23 +77,22 @@ close *ids:
     raise SystemExit(failed)
 
 # Sync SpecScore skills to the project's Claude skills directory.
-[arg("selector", pattern="--harness")]
-[arg("harness", pattern="claude")]
+[arg("harness", long, pattern="claude")]
 [group("pm")]
-[working-directory: justfile_directory()]
-skills selector="--harness" harness="claude":
+[working-directory(justfile_directory())]
+skills harness="claude":
     specscore skills sync --no-telemetry --dir .{{ harness }}/skills
 
 # Export issues to the JSONL file.
 [group("pm")]
-[working-directory: justfile_directory()]
+[working-directory(justfile_directory())]
 sync:
     bd export -o .beads/issues.jsonl
 
 # Pull GitHub issues into Beads, keeping local state, and export the JSONL file.
 [group("pm")]
-[working-directory: justfile_directory()]
 [script("uv", "run", "--no-project", "--script")]
+[working-directory(justfile_directory())]
 triage:
     import json
     import os
@@ -113,12 +112,12 @@ triage:
 
 # Validate the specification tree.
 [group("pm")]
-[working-directory: justfile_directory()]
+[working-directory(justfile_directory())]
 validate:
     specscore spec lint --project docs --severity warning --no-telemetry
 
 # List open changes.
 [group("pm")]
-[working-directory: justfile_directory()]
+[working-directory(justfile_directory())]
 changes:
     specscore idea list --project docs --no-telemetry

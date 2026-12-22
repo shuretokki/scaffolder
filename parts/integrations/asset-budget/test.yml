@@ -1,0 +1,6 @@
+answers:
+  languages: [typescript]
+  integration_asset_budget: true
+contains:
+  package.json: '"asset-budget": "size-limit --config .size-limit.jsonc"'
+  REUSE.toml: '".size-limit.jsonc"'
