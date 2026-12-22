@@ -43,7 +43,7 @@ Before a project has a root `package.json`, `just check-styles` SHALL print a se
 
 `just format` in write and check modes SHALL use strict style checks' default file selection for CSS, Vue, and HTML. This selection SHALL include source files at project root and in subdirectories, excluding build output and vendored files.
 
-Scaffolder's Windows pull request job SHALL run strict style runtime tests with pinned Bun and Node.js versions.
+Scaffolder's Linux `update-tests` job SHALL run strict style runtime tests with pinned Bun and Node.js versions.
 
 ## Acceptance Criteria
 
