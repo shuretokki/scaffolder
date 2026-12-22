@@ -3,6 +3,16 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.26 (2026-12-22)
+
+### Features
+
+- analyze just recipes in lint (#237)
+
+### Fixes
+
+- check typed SvelteKit routes (#238)
+
 ## 0.1.25 (2026-12-22)
 
 ### Features
