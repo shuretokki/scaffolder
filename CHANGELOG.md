@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.27 (2026-12-22)
+
+### Fixes
+
+- include app types in setup guidance (#240)
+
 ## 0.1.26 (2026-12-22)
 
 ### Features
