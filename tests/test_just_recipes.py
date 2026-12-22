@@ -54,7 +54,7 @@ def test_linux_only_has_justfile(render, management):
     project = render(platforms=["linux"], management_tools=management)
     justfile = (project / "justfile").read_text()
     assert 'check mode="standard":' in justfile
-    assert "lint: typos yamllint just-lsp just-shellcheck" in justfile
+    assert "lint: typos yamllint just-lsp just-shellcheck nix-lint" in justfile
     assert '{{ require("just-shellcheck") }} --version' in justfile
     assert '{{ require("shellcheck") }} --version' in justfile
     module = project / ".config/just/pm.just"
@@ -176,6 +176,9 @@ def test_flake_always_installs_just_and_recipe_linters(render, platforms):
     assert "  pkgs.just-lsp" in pkgs
     assert "  (pkgs.callPackage ./pkgs/just-shellcheck.nix { })" in pkgs
     assert "  pkgs.shellcheck" in pkgs
+    assert "  pkgs.nixfmt" in pkgs
+    assert "  pkgs.statix" in pkgs
+    assert "  pkgs.deadnix" in pkgs
     assert (project / "nix/pkgs/just-shellcheck.nix").is_file()
     assert "use flake" in (project / ".envrc").read_text().splitlines()
     assert not list(project.glob("devenv.*"))
@@ -196,6 +199,7 @@ RECIPE_ARGUMENTS = {
             "just-shellcheck",
             "links",
             "lint",
+            "nix-lint",
             "pin",
             "pinact",
             "reuse",

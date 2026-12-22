@@ -29,7 +29,7 @@ check: lint actions links pm::validate rumdl
 # Run text, YAML and recipe linters.
 [group("checks")]
 [parallel]
-lint: typos yamllint just-lsp just-shellcheck
+lint: typos yamllint just-lsp just-shellcheck nix-lint
 
 # Check spelling with the repository dictionary.
 [group("checks")]
@@ -50,6 +50,20 @@ just-lsp:
 [group("checks")]
 just-shellcheck:
     {{ require("just-shellcheck") }}
+
+# Check Nix formatting, style and unused code.
+[group("checks")]
+[unix]
+nix-lint:
+    find flake.nix nix -name "*.nix" -exec {{ require("nixfmt") }} --check {} +
+    {{ require("statix") }} check .
+    {{ require("deadnix") }} --fail flake.nix nix
+
+# Explain where Nix checks run.
+[group("checks")]
+[windows]
+nix-lint:
+    @echo "Nix checks run in CI, WSL and Nix shells."
 
 # Lint Markdown with the repository configuration.
 [group("checks")]

@@ -64,12 +64,13 @@ Run `git init` in the new project before initializing the integrations.{{ module
 ### Local checks
 
 - `just check` runs the project checks in parallel.
-- `just lint` checks text, YAML and recipes.
+- `just lint` checks text, YAML and recipes. On Linux and macOS, it also checks Nix files.
 - `just actions` runs actionlint, zizmor and pinact.
 - `just links` checks links offline by default.
 - `just reuse` checks licence metadata separately from `just check`.
 
 `just lint` uses just-lsp 0.12.0 or newer to analyze recipes. It uses just-shellcheck and ShellCheck to lint shell code in recipes, including imports and modules.
+On native Windows, use WSL or CI to run nixfmt, statix and deadnix on Nix files.
 Run `nix flake update nixpkgs` to refresh an older dev shell.
 
 ### Git hooks
