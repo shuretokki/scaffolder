@@ -15,6 +15,9 @@ PINS = {
     "postcss-html": "2.0.1",
     "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0",
+    "stylelint-no-unsupported-browser-features": "8.1.2",
+    "stylelint-order": "9.0.0",
+    "stylelint-plugin-logical-css": "2.1.1",
 }
 STYLE_CONFIGS = {"htmlvalidate.config.mjs", "stylelint.config.mjs"}
 
@@ -67,8 +70,8 @@ def test_enabled_styles(
     )
     assert "config:recommended" in renovate["extends"]
     config = (tmp_path / "stylelint.config.mjs").read_text(encoding="utf-8")
-    assert f"./{css_dir}/theme.css" in config
-    assert f"./{css_dir}/density.css" in config
+    assert all(f"./{css_dir}/{name}.css" in config for name in ("theme", "density"))
+    assert "last 2 iOS versions" in (tmp_path / ".browserslistrc").read_text(encoding="utf-8")
     knip = json.loads((tmp_path / ".config/knip.json").read_text(encoding="utf-8"))
     assert STYLE_CONFIGS.issubset(knip["entry"])
 
@@ -132,7 +135,7 @@ def test_inactive_styles(
 ):
     render(tmp_path, scratch_template, answers, languages, enabled, framework)
 
-    assert all(not (tmp_path / path).exists() for path in STYLE_CONFIGS)
+    assert all(not (tmp_path / path).exists() for path in STYLE_CONFIGS | {".browserslistrc"})
     assert not (tmp_path / "tools/stylelint").exists()
     justfile = (tmp_path / "justfile").read_text(encoding="utf-8")
     assert "lint-styles" not in justfile

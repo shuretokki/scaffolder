@@ -2,9 +2,10 @@ answers:
   languages: [typescript]
   integration_e2e: true
 contains:
-  .github/CONTRIBUTING.md: Playwright smoke test
+  .github/CONTRIBUTING.md: Playwright smoke tests and an axe accessibility scan
   REUSE.toml: '".config/playwright.config.ts"'
   justfile: 'bunx --no-install playwright test --config .config/playwright.config.ts'
-  package.json: '"@playwright/test": "1.65.2"'
+  package.json: '"@axe-core/playwright": "4.14.1"'
+  test/e2e/smoke.spec.ts: 'new AxeBuilder({ page }).analyze()'
   tsconfig.json: '".config/playwright.config.ts"'
   .config/knip.json: '"playwright"'
