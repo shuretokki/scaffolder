@@ -36,4 +36,10 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Run the update tests
+        env:
+          STRICT_STYLES_RUNTIME: "1"
+          FRONTEND_ASSET_RUNTIME: "1"
+          DESIGN_TOKENS_RUNTIME: "1"
+          SVELTEKIT_RUNTIME: "1"
+          NUXT_RUNTIME: "1"
         run: nix develop .#tests -c uv run --project tests pytest tests

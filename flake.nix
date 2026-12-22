@@ -26,6 +26,10 @@
 
             tests = pkgs.mkShell {
               inputsFrom = [ config.devShells.default ];
+              packages = with pkgs; [
+                bun
+                nodejs_24
+              ];
               shellHook = "unset PYTHONPATH";
             };
 
