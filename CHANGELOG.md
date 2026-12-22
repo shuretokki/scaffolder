@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.24 (2026-12-22)
+
+### Fixes
+
+- close gaps in frontend options (#234)
+
 ## 0.1.23 (2026-12-21)
 
 ### Fixes
