@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from conftest import TAG
+from conftest import TAG, commit_all, git, update_project
 from copier import run_copy
 from yaml import safe_load
 
@@ -119,6 +119,32 @@ def test_depcruise_exempts_sveltekit_entry_points(sveltekit_project: Path) -> No
         assert not re.search(pat, name), name
 
 
+def test_update_preserves_sveltekit_app(sveltekit_project: Path) -> None:
+    cfg = (sveltekit_project / "tsconfig.json").read_text(encoding="utf-8")
+    app = {
+        "tsconfig.json": cfg.replace("{", '{\n  "extends": "$app/tsconfig",', 1),
+        "vite.config.ts": (
+            "import adapter from '@sveltejs/adapter-static';\n"
+            "import { sveltekit } from '@sveltejs/kit/vite';\n"
+            "export default { plugins: [sveltekit({ adapter: adapter() })] };\n"
+        ),
+        "src/app.html": "<div>%sveltekit.body%</div>\n",
+        "src/routes/+page.svelte": "<h1>Home</h1>\n",
+    }
+    (sveltekit_project / "src/routes").mkdir(parents=True)
+    for name, text in app.items():
+        (sveltekit_project / name).write_text(text, encoding="utf-8")
+    git(sveltekit_project, "init", "-q")
+    commit_all(sveltekit_project, "test: add app")
+
+    answers = update_project(sveltekit_project, {"description": "Updated app."})
+
+    assert answers["framework"] == "sveltekit"
+    assert answers["description"] == "Updated app."
+    for name, text in app.items():
+        assert (sveltekit_project / name).read_text(encoding="utf-8") == text, name
+
+
 @pytest.fixture
 def sveltekit_app(sveltekit_project: Path) -> Path:
     """Install app packages and return a path to project root."""
@@ -149,6 +175,7 @@ def test_sveltekit_checks_validate_typed_route(sveltekit_app: Path) -> None:
     path = sveltekit_app / "tsconfig.json"
     cfg = json.loads(path.read_text(encoding="utf-8"))
     cfg["extends"] = "$app/tsconfig"
+    cfg["compilerOptions"]["types"].append("$app/types")
     path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 
     (sveltekit_app / "vite.config.ts").write_text(
@@ -179,6 +206,11 @@ def test_sveltekit_checks_validate_typed_route(sveltekit_app: Path) -> None:
         "<h1>{data.title}</h1>\n"
     )
     page.write_text(src, encoding="utf-8")
+
+    res = _run(sveltekit_app, "bunx", "--no-install", "vite", "build")
+    assert res.returncode == 0, res.stdout + res.stderr
+    assert "tsconfig_invalid" not in res.stdout + res.stderr
+    assert (sveltekit_app / ".svelte-kit/output/server/index.js").is_file()
 
     res = _run(sveltekit_app, "just", "typecheck", "lint-svelte")
     assert res.returncode == 0, res.stdout + res.stderr

@@ -24,6 +24,7 @@ Typed routes import `./$types`, which SvelteKit generates. A fresh render also n
 `just sync-svelte` SHALL run `svelte-kit sync` when `vite.config.ts` or `vite.config.js` exists and `@sveltejs/kit` is installed. `typecheck` and `lint-svelte` SHALL share this dependency when `just check` runs them in parallel.
 
 Apps SHALL add `"extends": "$app/tsconfig"` to `tsconfig.json` during setup because a fresh render has no SvelteKit configuration to extend.
+Apps SHALL also append `"$app/types"` to `compilerOptions.types` in `tsconfig.json`. This template's `types` list replaces inherited entries, and SvelteKit emits `tsconfig_invalid` if `"$app/types"` is missing.
 
 ### Check source and templates
 
@@ -35,6 +36,16 @@ With a Vite config, `just typecheck` SHALL use `tsconfig.svelte.json` and `just 
 
 - **WHEN** an app with installed dependencies extends `$app/tsconfig` in `tsconfig.json` and imports `./$types` in a valid route.
 - **THEN** `just typecheck` and `just lint-svelte` pass.
+
+### Production build
+
+- **WHEN** an app with a valid typed route runs `vite build` after SvelteKit setup.
+- **THEN** `vite build` passes without a `tsconfig_invalid` warning.
+
+### Template update
+
+- **WHEN** a SvelteKit project changes its description through `copier update` after adding app-owned files and editing `tsconfig.json`.
+- **THEN** `copier update` preserves app-owned routes, `src/app.html`, its Vite config with its adapter, and edits to `tsconfig.json`.
 
 ### Convention-based modules
 
