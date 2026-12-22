@@ -84,8 +84,8 @@ jobs:
           nix shell nixpkgs#actionlint nixpkgs#yamllint nixpkgs#just-lsp --command sh -c '
             actionlint && yamllint --strict -c .config/yamllint.yaml . && just-lsp analyze
           '
-      - name: Check recipe shell code
-        run: nix develop --command just just-shellcheck
+      - name: Check recipe shell code and Nix files
+        run: nix develop --command just just-shellcheck nix-lint
 
   rumdl:
     runs-on: ubuntu-latest

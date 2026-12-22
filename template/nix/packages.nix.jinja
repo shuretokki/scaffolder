@@ -1,22 +1,25 @@
 {% import 'parts/modules.jinja' as modules with context -%}
 pkgs:
 
-  # Add each tool of this project here.{{ modules.fragments('nix-package-note.jinja') }}
+# Add each tool of this project here.{{ modules.fragments('nix-package-note.jinja') }}
 [
   pkgs.actionlint
   pkgs.copier
+  pkgs.deadnix
   pkgs.git
   pkgs.gitleaks
   pkgs.just
   pkgs.just-lsp
   (pkgs.callPackage ./pkgs/just-shellcheck.nix { })
   pkgs.lychee
+  pkgs.nixfmt
   pkgs.pinact
   pkgs.prek
   pkgs.python3
   pkgs.reuse
   pkgs.rumdl
   pkgs.shellcheck
+  pkgs.statix
   pkgs.typos
   pkgs.uv
   pkgs.yamllint

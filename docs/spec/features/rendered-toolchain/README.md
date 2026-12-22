@@ -29,6 +29,12 @@ Every rendered project SHALL carry a Nix development shell with the check tools,
 
 `just lint` SHALL run just-shellcheck 0.1.0 with ShellCheck to check shell code in its root justfile, imports and modules. A failed just-shellcheck run SHALL fail `just lint`.
 
+### Nix checks run with lint
+
+On Linux and macOS, `just lint` SHALL run nixfmt, statix and deadnix to check Nix formatting, style and unused code. A failed Nix check SHALL fail `just lint`.
+
+Native Windows SHALL skip these checks because nixfmt, statix and deadnix have no native Windows builds. Windows contributors can run these checks in WSL or rely on CI.
+
 ### TypeScript checks use locked dependencies
 
 When `typescript` is selected, the Linux TypeScript job and any rendered Windows job SHALL run `bun install --frozen-lockfile` before `just check`. The project SHALL include the `bun.lock` produced during the setup described in its contribution guide.
@@ -74,8 +80,8 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 ### Default render
 
 - **WHEN** a project renders with default answers.
-- **THEN** `flake.nix` imports `nix/packages.nix`, which lists `reuse`, `typos`, `yamllint`, `just-lsp`, `just-shellcheck`, `shellcheck`, `lychee`, `zizmor`, `pinact` and `actionlint`.
-- **AND** `.github/workflows/checks.yml` runs `reuse`, `typos`, `zizmor`, `lychee`, `actionlint`, `yamllint`, `just-lsp` and `just-shellcheck`.
+- **THEN** `flake.nix` imports `nix/packages.nix`, which lists `reuse`, `typos`, `yamllint`, `just-lsp`, `just-shellcheck`, `shellcheck`, `lychee`, `zizmor`, `pinact`, `actionlint`, `nixfmt`, `statix` and `deadnix`.
+- **AND** `.github/workflows/checks.yml` runs `reuse`, `typos`, `zizmor`, `lychee`, `actionlint`, `yamllint`, `just-lsp`, `just-shellcheck`, `nixfmt`, `statix` and `deadnix`.
 
 ### Recipe errors fail lint
 
@@ -84,6 +90,11 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 - **WHEN** just-lsp reports only warnings and all other linters pass.
 - **THEN** `just lint` passes.
 - **WHEN** just-shellcheck reports a shell syntax error in a recipe.
+- **THEN** `just lint` fails.
+
+### Nix formatting errors fail lint
+
+- **WHEN** you run `just lint` on Linux or macOS with an unformatted `flake.nix` or `.nix` file under `nix/`.
 - **THEN** `just lint` fails.
 
 ### Workflow follows the repository rules

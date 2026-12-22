@@ -49,6 +49,9 @@ jobs:
       - name: Check recipe shell code with just-shellcheck
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
         run: nix develop --command just just-shellcheck
+      - name: Check Nix files
+        if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
+        run: nix develop --command just nix-lint
       - name: Lint Markdown with rumdl
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
         run: nix shell nixpkgs#rumdl --command rumdl check --config .config/rumdl.toml .

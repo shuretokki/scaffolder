@@ -19,17 +19,22 @@
           ...
         }:
         {
-          devShells.default = pkgs.mkShell {
-            packages = import ./nix/packages.nix pkgs;
-          };
+          devShells = {
+            default = pkgs.mkShell {
+              packages = import ./nix/packages.nix pkgs;
+            };
 
-          devShells.tests = pkgs.mkShell {
-            inputsFrom = [ config.devShells.default ];
-            shellHook = "unset PYTHONPATH";
-          };
+            tests = pkgs.mkShell {
+              inputsFrom = [ config.devShells.default ];
+              shellHook = "unset PYTHONPATH";
+            };
 
-          devShells.copier = pkgs.mkShell {
-            packages = with pkgs; [ copier git ];
+            copier = pkgs.mkShell {
+              packages = with pkgs; [
+                copier
+                git
+              ];
+            };
           };
 
           packages = lib.optionalAttrs (lib.hasSuffix "-linux" system) {

@@ -1,7 +1,12 @@
 { pkgs, nixpkgs }:
 let
   packages = import ./packages.nix pkgs;
-  runtimeTools = with pkgs; [ bashInteractive coreutils diffutils ];
+  runtimeTools = with pkgs; [
+    bashInteractive
+    coreutils
+    diffutils
+    findutils
+  ];
 in
 pkgs.dockerTools.buildLayeredImage {
   name = {{ project_name | tojson }};
@@ -16,7 +21,10 @@ pkgs.dockerTools.buildLayeredImage {
   '';
 
   config = {
-    Cmd = [ "just" "check" ];
+    Cmd = [
+      "just"
+      "check"
+    ];
     WorkingDir = "/workspace";
     User = "1000:1000";
     Env = [
