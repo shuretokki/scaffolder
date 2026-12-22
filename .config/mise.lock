@@ -283,6 +283,26 @@ checksum = "sha256:0246fc6ce1ff5349a5f6999544a348d9aceefaa802ae118109f0abdce9d96
 url = "https://github.com/specscore/specscore-cli/releases/download/v0.59.5/specscore_0.59.5_windows_amd64.zip"
 url_api = "https://api.github.com/repos/specscore/specscore-cli/releases/assets/805686377"
 
+[[tools."github:terror/just-lsp"]]
+version = "0.13.1"
+backend = "github:terror/just-lsp"
+specifiers = ["0.13.1"]
+
+[tools."github:terror/just-lsp"."platforms.linux-x64"]
+checksum = "sha256:08ed8063f2ab16c87b0a52974b751c9e4d75915663572b2e4dea1fe6a76b3a35"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.1/just-lsp-0.13.1-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/867739820"
+
+[tools."github:terror/just-lsp"."platforms.macos-arm64"]
+checksum = "sha256:c66e9fdf127aa25c44eb878ba8185388e9ef981ec7040d3ba73e699caeb11848"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.1/just-lsp-0.13.1-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/867744762"
+
+[tools."github:terror/just-lsp"."platforms.windows-x64"]
+checksum = "sha256:473f211fa88275e32b697459d2b6a65158ed11e8b1dc183cc7fdb2a72771cd6d"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.1/just-lsp-0.13.1-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/867742453"
+
 [[tools."pipx:yamllint"]]
 version = "1.37.1"
 backend = "pipx:yamllint"

@@ -29,10 +29,10 @@ alias l := lint
 check mode="standard": lint actions links{% endraw %}{{ modules.fragments('just-check-deps.just.jinja') }}{% if full_checks %}{% raw %}
     {{ if mode == "full" { "just{% endraw %}{{ full_checks }}{% raw %}" } else { "" } }}
 {% endraw %}{% endif -%}{% raw %}
-# Run text and YAML linters.
+# Run text, YAML and recipe linters.
 [group("checks")]
 [parallel]
-lint: typos yamllint
+lint: typos yamllint just-lsp
 
 [group("checks")]
 typos *args:
@@ -42,6 +42,11 @@ typos *args:
 [group("checks")]
 yamllint *paths=".":
     {{ require("yamllint") }} --strict -c .config/yamllint.yaml {{ paths }}
+
+# Analyze recipes for errors with just-lsp.
+[group("checks")]
+just-lsp:
+    {{ require("just-lsp") }} analyze
 
 # Check workflows with actionlint, zizmor and pinact.
 [group("checks")]
@@ -143,6 +148,7 @@ doctor:
     @echo "ci:     {{ in_ci }}"
     {{ require("typos") }} --version
     {{ require("yamllint") }} --version
+    {{ require("just-lsp") }} --version
     {{ require("actionlint") }} --version
     {{ require("zizmor") }} --version
     {{ require("pinact") }} --version
