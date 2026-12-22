@@ -1,7 +1,14 @@
 answers:
   management_tools: true
 contains:
-  .config/lychee.toml: 'features-index-specification$'
+  .config/lychee.toml:
+    - 'features-index-specification$'
+    - >-
+      ^https://specscore\.md/idea-specification$
+      https://github.com/specscore/specscore/blob/main/spec/features/idea/README.md
+    - >-
+      ^https://specscore\.md/feature-specification$
+      https://github.com/specscore/specscore/blob/main/spec/features/feature/README.md
   AGENTS.md: Tasks live in `.beads`
   docs/specscore.yaml: 'project:'
   docs/spec/README.md: '# Specifications'

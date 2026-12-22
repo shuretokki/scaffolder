@@ -83,7 +83,7 @@ typecheck:{% endraw %}{% if framework == 'sveltekit' %} sync-svelte{% endif %}{%
 
 # Check formatting and run the type-aware TypeScript linter.
 [group("checks")]
-lint-ts: {% endraw %}{% if nuxt %}typecheck {% endif %}{% raw %}(format "--check")
+lint-ts: {% endraw %}{% if framework == 'sveltekit' %}sync-svelte {% elif nuxt %}typecheck {% endif %}{% raw %}(format "--check")
 {% endraw %}    {{ oxlint }}{% if nuxt %}
     {{ eslint }}{% endif %}{% raw %}
 
@@ -105,12 +105,12 @@ coverage:
 
 # Find unused files, exports, and dependencies.
 [group("checks")]
-knip:{% if nuxt %} typecheck{% endif %}
+knip:{% if framework == 'sveltekit' %} sync-svelte{% elif nuxt %} typecheck{% endif %}
     {{ knip }}
 
 # Check the source and test dependency graph.
 [group("checks")]
-depcruise:{% if nuxt %} typecheck{% endif %}
+depcruise:{% if framework == 'sveltekit' %} sync-svelte{% elif nuxt %} typecheck{% endif %}
     {{ depcruise }}
 
 # Scan the source tree and test the ast-grep rules.
