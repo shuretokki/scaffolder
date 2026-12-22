@@ -107,6 +107,8 @@ copier update --answers-file .config/.copier.yml
 
 Copier reads your answers file name from your update command. Rendered projects pass this flag through `just update`. Projects rendered before 0.1.15 keep answers in `.copier-answers.yml`. Run your first update without this flag. Copier reads that file and writes `.config/.copier.yml` in its place. Use this flag for later updates.
 
+If your project uses Nix, run `nix flake update nixpkgs` after an update that adds just-lsp. `just lint` needs just-lsp 0.12.0 or newer, and older locks hold a release that rejects valid recipes.
+
 If your saved template revision still declares setup tasks, review that revision
 first. Copier requires `--trust` for that one update even when `--skip-tasks`
 prevents task execution. Pass both flags together when updating to the task-free

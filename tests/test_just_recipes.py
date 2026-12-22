@@ -236,7 +236,8 @@ def test_recipe_parity(render, just, docker_development):
     just(project, "fmt-check")
 
 
-def test_just_lsp_reports_undefined_dependency(render):
+@pytest.mark.parametrize("path", ["justfile", ".config/just/pm.just"])
+def test_just_lsp_reports_undefined_dependency(render, path):
     exe = shutil.which("just-lsp")
     if not exe:
         pytest.skip("just-lsp is required to analyze rendered recipes")
@@ -246,7 +247,7 @@ def test_just_lsp_reports_undefined_dependency(render):
     clean = subprocess.run(cmd, cwd=project, capture_output=True, encoding="utf-8")
     assert clean.returncode == 0, clean.stdout + clean.stderr
 
-    with (project / "justfile").open("a", encoding="utf-8") as fp:
+    with (project / path).open("a", encoding="utf-8") as fp:
         fp.write("\n\ninvalid-recipe: undefined-dependency\n")
 
     res = subprocess.run(cmd, cwd=project, capture_output=True, encoding="utf-8")
