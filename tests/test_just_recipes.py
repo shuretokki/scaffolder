@@ -246,12 +246,24 @@ def test_just_lsp_reports_undefined_dependency(render, path):
     cmd = [exe, "analyze"]
     clean = subprocess.run(cmd, cwd=project, capture_output=True, encoding="utf-8")
     assert clean.returncode == 0, clean.stdout + clean.stderr
+    assert "warning" not in clean.stdout + clean.stderr
 
     with (project / path).open("a", encoding="utf-8") as fp:
         fp.write("\n\ninvalid-recipe: undefined-dependency\n")
 
     res = subprocess.run(cmd, cwd=project, capture_output=True, encoding="utf-8")
     assert res.returncode != 0, res.stdout + res.stderr
+
+
+def test_pm_skills_takes_harness_option(render, just):
+    project = render(management_tools=True)
+    just(
+        project, "--unstable", "--fmt", "--check", "--justfile", ".config/just/pm.just"
+    )
+    for args in ([], ["--harness", "claude"]):
+        res = just(project, "--dry-run", "pm", "skills", *args)
+        assert "--dir .claude/skills" in res.stderr
+    assert just(project, "pm", "skills", "--harness", "codex", check=False).returncode
 
 
 def test_strict_styles_reports_node_requirement(render, just, monkeypatch):
