@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.25 (2026-12-22)
+
+### Features
+
+- add opt-in storybook catalogs (#226)
+
 ## 0.1.24 (2026-12-22)
 
 ### Fixes
