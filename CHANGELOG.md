@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.28 (2026-12-22)
+
+### Fixes
+
+- encode copyright holder in REUSE.toml (#242)
+
 ## 0.1.27 (2026-12-22)
 
 ### Fixes
