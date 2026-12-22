@@ -220,7 +220,11 @@ def test_sveltekit_checks_validate_typed_route(sveltekit_app: Path) -> None:
     res = _run(sveltekit_app, "just", "typecheck", "lint-svelte")
     assert res.returncode == 0, res.stdout + res.stderr
     assert res.stderr.count("bunx --no-install svelte-kit sync") == 1
-    for name in ("depcruise", "knip"):
+    res = _run(sveltekit_app, "just", "format")
+    assert res.returncode == 0, res.stdout + res.stderr
+    for name in ("lint-ts", "knip", "depcruise"):
+        shutil.rmtree(sveltekit_app / "node_modules/$app", ignore_errors=True)
+        shutil.rmtree(sveltekit_app / ".svelte-kit", ignore_errors=True)
         res = _run(sveltekit_app, "just", name)
         assert res.returncode == 0, res.stdout + res.stderr
 
