@@ -77,6 +77,8 @@ Copier asks for the project settings:
 | `integration_e2e`    | Adds Playwright and a browser smoke test for TypeScript. Default: off                                                                      |
 | `integration_effect_backend` | Adds a standalone Effect HTTP API under `backend/` for TypeScript, including SvelteKit. Default: off. |
 | `integration_mutation` | Adds Stryker and a mutation testing recipe for TypeScript. Default: off                                                                  |
+| `integration_storybook` | Adds a local component catalog for Nuxt 4 or SvelteKit 3 with TypeScript. Default: off                                                 |
+| `integration_storybook_pseudo_states` | Adds forced CSS states to an enabled Storybook catalog. Default: off                                                               |
 | `integration_tailwind_lint` | Checks [Tailwind CSS utilities](docs/spec/features/tailwind-lint/README.md) in TypeScript or Nuxt projects. Default: on for Nuxt, off otherwise |
 | `integration_asset_budget` | Adds a [compressed asset budget](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
 | `integration_css_report` | Adds [local compiled CSS reports](docs/spec/features/frontend-asset-checks/README.md) for TypeScript or Nuxt. Default: off |
@@ -122,8 +124,9 @@ If SpecScore reports `Access is denied` while syncing a directory on native Wind
 
 ## Limitations
 
-These limits apply to the current release. Check them before you depend on the template.
+These limits apply to this release. Check them before you depend on Scaffolder.
 
+- Storybook 11 cannot infer Svelte props with TypeScript 7. Use explicit story args and metadata.
 - `bd` stores data in an embedded Dolt database. Keep the repository on the Linux filesystem, such as under `~/`, not under `/mnt`.
 - On native Windows, `mise` installs the `bd` pin, and the `bd` commands are untested.
 - You must create the GitHub App for Renovate by hand.

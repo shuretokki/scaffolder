@@ -3,6 +3,7 @@
     + (['@babel/core'] if framework == 'sveltekit' or (framework == 'nuxt' and integration_tailwind_lint) else [])
     + ['@commitlint/cli']
     + (['@stryker-mutator/core'] if integration_mutation else [])
+    + (['storybook'] if 'integrations/storybook' in feature_modules else [])
     + ['dependency-cruiser']
     + (['eslint'] if framework in ['nuxt', 'sveltekit'] or integration_tailwind_lint else [])
     + (['tsrs', 'vue-tsc'] if framework == 'nuxt' else [])
@@ -14,6 +15,7 @@
   "entry": [
 {% if framework == 'nuxt' %}    "tests/**/*.{test,spec}.{ts,tsx,mts,cts}",
 {% endif %}{% if 'typescript' in languages %}    "{src/index,test/**/*.{test,spec}}.{ts,tsx,mts,cts}",
+{% endif %}{% if 'integrations/storybook' in feature_modules %}    ".config/storybook-eslint.config.mjs",
 {% endif %}    ".config/oxlint.config.ts",
     ".config/oxlint-plugin.mjs"{% if integration_strict_styles %},
     "htmlvalidate.config.mjs",

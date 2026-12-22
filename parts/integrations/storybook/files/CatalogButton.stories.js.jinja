@@ -1,0 +1,14 @@
+import CatalogButton from "./CatalogButton.{{ 'vue' if framework == 'nuxt' else 'svelte' }}";
+
+export default {
+  title: "Catalog/Button",
+  component: CatalogButton,
+  args: { label: "Continue" },
+};
+
+export const Default = {};
+{% if 'integrations/storybook-pseudo-states' in feature_modules %}
+export const Hover = {
+  parameters: { pseudo: { hover: true } },
+};
+{% endif -%}

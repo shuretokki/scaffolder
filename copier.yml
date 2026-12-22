@@ -140,6 +140,23 @@ integration_mutation:
     when: "{{ 'typescript' in languages }}"
     default: false
 
+storybook_supported:
+    type: bool
+    when: false
+    default: "{{ framework == 'nuxt' or (framework == 'sveltekit' and 'typescript' in languages) }}"
+
+integration_storybook:
+    type: bool
+    help: Add a local Storybook catalog and story lint for Nuxt or SvelteKit with TypeScript.
+    when: "{{ storybook_supported }}"
+    default: false
+
+integration_storybook_pseudo_states:
+    type: bool
+    help: Add a Storybook toolbar for forcing authored CSS pseudo-states.
+    when: "{{ storybook_supported and integration_storybook }}"
+    default: false
+
 integration_strict_styles:
     type: bool
     help: Add strict CSS and HTML linting and formatting checks for TypeScript or Nuxt.
@@ -187,12 +204,20 @@ feature_modules:
           {% if release %}"integrations/release",{% endif %}
           {% for answer, enabled in _copier_answers | dictsort
              if answer.startswith('integration_') and enabled is sameas true
+             and answer not in ['integration_storybook', 'integration_storybook_pseudo_states']
              and (answer not in ['integration_design_tokens', 'integration_tailwind_lint']
                   or 'typescript' in languages or framework == 'nuxt')
              and (answer != 'integration_effect_backend' or 'typescript' in languages) %}
           "integrations/{{ answer.split('_', 1)[1] | replace('_', '-') }}",
           {% endfor %}
-          {% if framework == 'sveltekit' and 'typescript' in languages %}"integrations/svelte",{% endif %}
+          {% if framework == 'sveltekit' and 'typescript' in languages %}
+          "integrations/svelte",
+          {% endif %}
+          {% if storybook_supported and integration_storybook %}
+          "integrations/storybook",
+          "integrations/storybook-{{ framework }}",
+          {% if integration_storybook_pseudo_states %}"integrations/storybook-pseudo-states",{% endif %}
+          {% endif %}
         ]
 
 feature_files:

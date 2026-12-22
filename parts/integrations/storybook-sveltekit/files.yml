@@ -1,0 +1,2 @@
+.storybook/main.js: files/main.js.jinja
+stories/CatalogButton.svelte: files/CatalogButton.svelte
