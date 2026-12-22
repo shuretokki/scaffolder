@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/idea-specification
-status: Draft
+status: Approved
 ---
 
 # Idea: Scope release push credentials to Knope
 
-**Status:** Draft
+**Status:** Approved
 **Date:** 2026-12-10
 **Owner:** shuretokki
 **Promotes To:** —
