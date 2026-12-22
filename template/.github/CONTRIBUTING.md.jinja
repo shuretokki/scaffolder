@@ -69,7 +69,8 @@ Run `git init` in the new project before initializing the integrations.{{ module
 - `just links` checks links offline by default.
 - `just reuse` checks licence metadata separately from `just check`.
 
-`just lint` requires just-lsp 0.12.0 or newer, and `nix flake update nixpkgs` refreshes an older dev shell.
+`just lint` uses just-lsp 0.12.0 or newer to analyze recipes. It uses just-shellcheck and ShellCheck to lint shell code in recipes, including imports and modules.
+Run `nix flake update nixpkgs` to refresh an older dev shell.
 
 ### Git hooks
 

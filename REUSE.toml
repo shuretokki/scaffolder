@@ -61,6 +61,7 @@ path = [
   ".github/workflows/**",
   "flake.nix",
   "nix/*.nix",
+  "nix/pkgs/just-shellcheck.nix",
   "nix/pkgs/specscore.nix",
   "template/flake.nix.jinja",
   "template/nix/**",
