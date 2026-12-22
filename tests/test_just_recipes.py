@@ -236,6 +236,8 @@ def test_strict_styles_reports_node_requirement(render, just, monkeypatch):
     project = render(framework="nuxt", integration_strict_styles=True)
     recipe = just(project, "--show", "check-styles").stdout
     script = dedent(recipe.split("\ncheck-styles *paths:\n", 1)[1])
+    (project / "package.json").write_text("{}", encoding="utf-8")
+    monkeypatch.chdir(project)
     monkeypatch.setattr(shutil, "which", lambda _: None)
 
     with pytest.raises(SystemExit, match=r"Node\.js 22\.22\.2\+.*24\.15\.0\+.*26\+"):

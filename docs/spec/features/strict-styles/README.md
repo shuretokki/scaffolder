@@ -27,17 +27,19 @@ Shared JavaScript tooling SHALL provide strict-style pins as development depende
 
 ### CSS and HTML checks
 
-Stylelint SHALL check CSS and embedded styles in Vue and HTML. SvelteKit renders SHALL include `.svelte` files and accept Svelte's `:global` selector. Stylelint SHALL enforce token boundaries, a spacing ladder, token-based spacing, and a 400-line limit. It SHALL reject `!important` and `vh` heights. Token paths SHALL be configurable in `stylelint.config.mjs`.
+Stylelint SHALL check CSS and embedded styles in Vue and HTML. SvelteKit renders SHALL include `.svelte` files and accept Svelte's `:global` selector. Stylelint SHALL enforce token boundaries, a spacing ladder, and token-based spacing. A 400-line limit SHALL apply only to files containing CSS. Svelte, Vue, and HTML files without styles are exempt. Stylelint SHALL reject `!important` and `vh` heights. Token paths SHALL be configurable in `stylelint.config.mjs`.
 
 Spacing declarations and density token definitions SHALL use spacing token names in every `var()` reference, including math expressions and fallbacks. Spacing declarations SHALL accept unitless zero and CSS spacing keywords. Outside density token blocks, spacing token definitions SHALL use a single `var()` reference to a spacing token without a fallback.
 
 CSS property grammar SHALL distinguish named colors from arbitrary names. Literal color checks SHALL cover shorthands and values mixed with `var()`.
 
-HTML-validate SHALL check standalone HTML for accessible landmarks, image dimensions, and inline-style violations. SvelteKit fills `%sveltekit.head%` and `%sveltekit.body%` at render time. Treat `src/app.html` as a template and apply Stylelint and Oxfmt. Oxfmt SHALL check formatting for CSS, Vue, and HTML. Generated style rules SHALL pass TypeScript checks in projects that enable `allowJs` and `checkJs`. Generated SvelteKit projects SHALL declare their configured Svelte content mapper as a development dependency.
+HTML-validate SHALL check standalone HTML for accessible landmarks, image dimensions, and inline-style violations. SvelteKit fills `%sveltekit.head%` and `%sveltekit.body%` at render time. Treat `src/app.html` as a template and apply Stylelint and Oxfmt. Oxfmt SHALL check formatting for CSS, Vue, and HTML. Rule files imported by included configurations SHALL pass TypeScript checks in projects that enable `allowJs` and `checkJs`. This covers `max-file-lines.mjs` and both rules in `tools/html-validate`. Generated SvelteKit projects SHALL declare their configured Svelte content mapper as a development dependency.
 
 ### Check entry points
 
 `just check` SHALL run `just check-styles`. A pre-commit hook SHALL pass staged CSS, Vue, and HTML paths through its `lint-styles` alias. SvelteKit renders SHALL include staged and discovered `.svelte` paths in Stylelint checks. These checks SHALL exclude `.svelte-kit` output. TypeScript and Nuxt CI jobs SHALL invoke shared checks. Combined projects SHALL use Nuxt CI for shared checks.
+
+Before a project has a root `package.json`, `just check-styles` SHALL print a setup message and pass.
 
 `just format` in write and check modes SHALL use strict style checks' default file selection for CSS, Vue, and HTML. This selection SHALL include source files at project root and in subdirectories, excluding build output and vendored files.
 
@@ -70,7 +72,7 @@ For a Nuxt-only project, merge `.config/nuxt/package.json` development dependenc
 
 ### Node setup
 
-- **WHEN** Node.js is missing or below its supported version.
+- **WHEN** a project has a root `package.json` and Node.js is missing or below its supported version.
 - **THEN** `just check-styles` fails with a message listing supported versions.
 
 ## Open Questions

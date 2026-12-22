@@ -15,7 +15,8 @@ check-styles *paths:
     def main():
         paths = sys.argv[1:]
         format_only = paths in (["--write"], ["--check"])
-        if format_only and not Path("package.json").is_file():
+        if not Path("package.json").is_file():
+            print("Add package.json and install dependencies to run this check.")
             return
         if not format_only:
             require_node()
