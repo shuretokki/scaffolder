@@ -1,8 +1,12 @@
 """Rendered projects get a README that follows the answers and survives an update."""
 
 import subprocess
+import tomllib
+from pathlib import Path
 
+import pytest
 from conftest import TAG, commit_all, git, update_project
+from pytest_copie.plugin import Copie
 
 
 def render(copie, scratch_template, answers, platforms):
@@ -26,6 +30,22 @@ def test_readme_follows_the_answers(copie, scratch_template, answers):
     assert "Open an issue to ask a question." in text
     for section in ("## Table of Contents", "## Install", "## Usage", "## Contributing", "## License"):
         assert section in text, section
+
+
+@pytest.mark.parametrize(
+    "holder", ['Alex "AJ" Doe', "A\\B Corp", "A\x07B", "Zoë 山田 & Co", "😀 Labs"],
+)
+def test_reuse_preserves_copyright_holder(
+    copie: Copie, scratch_template: Path, answers: dict[str, object], holder: str
+) -> None:
+    root = render(copie, scratch_template, {**answers, "copyright_holder": holder}, ["linux"])
+    with (root / "REUSE.toml").open("rb") as fp:
+        rows = tomllib.load(fp)["annotations"]
+    texts = {row["path"][0]: row["SPDX-FileCopyrightText"] for row in rows}
+    assert texts[".github/**"][1:] == [holder]
+    assert texts[".gitattributes"][1:] == [holder]
+    assert texts["AGENTS.md"] == holder
+    assert texts["REUSE.toml"] == holder
 
 
 def test_readme_passes_the_checks(copie, scratch_template, answers):

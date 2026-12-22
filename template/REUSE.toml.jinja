@@ -1,4 +1,5 @@
 {% import 'parts/modules.jinja' as modules with context -%}
+{% set holder = copyright_holder | to_json(ensure_ascii=False) -%}
 version = 1
 
 [[annotations]]
@@ -6,7 +7,7 @@ path = [".github/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [
   "2003-2026 Eelco Dolstra and the Nixpkgs/NixOS contributors",
-  "{{ copyright_holder }}",
+  {{ holder }},
 ]
 SPDX-License-Identifier = "MIT"
 
@@ -21,7 +22,7 @@ path = [".gitattributes"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [
   "2015-2026 Alexander Karatarakis",
-  "{{ copyright_holder }}",
+  {{ holder }},
 ]
 SPDX-License-Identifier = "MIT"
 
@@ -43,7 +44,7 @@ path = [
   "{{ _copier_conf.answers_file | string | replace('\\', '/') }}",{{ modules.fragments('reuse-specs.toml.jinja') }}
 ]
 precedence = "override"
-SPDX-FileCopyrightText = "{{ copyright_holder }}"
+SPDX-FileCopyrightText = {{ holder }}
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
@@ -54,5 +55,5 @@ path = [
   "flake.lock",{{ modules.fragments('reuse-generated.toml.jinja') }}{{ modules.fragments('reuse-locks.toml.jinja') }}
 ]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "{{ copyright_holder }}"
+SPDX-FileCopyrightText = {{ holder }}
 SPDX-License-Identifier = "CC0-1.0"
