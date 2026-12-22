@@ -43,6 +43,13 @@ Nuxt CI SHALL skip apps without `package.json`. When a manifest exists, CI SHALL
 - **WHEN** a project selects Nuxt and TypeScript.
 - **THEN** each shared configuration, recipe and hook appears once.
 
+### Both languages selected before app setup
+
+- **WHEN** a fresh project selects Nuxt and TypeScript, installs its packages,
+  and has no `nuxt.config.ts`.
+- **THEN** `just typecheck`, `just lint-ts`, `just knip`, and `just depcruise`
+  pass, and checks that need an app print setup guidance.
+
 ### TypeScript selected
 
 - **WHEN** a project selects TypeScript alone.

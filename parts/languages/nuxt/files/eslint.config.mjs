@@ -10,11 +10,13 @@ const typedFiles = [...tsFiles, ...vueFiles];
 const typedPresets = [
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
-]
-  .filter((config) => config.rules)
-  .map(({ name, rules }) => ({ name, rules, files: typedFiles }));
+].flatMap(({ name, rules }) =>
+  rules ? [{ name, rules, files: typedFiles }] : [],
+);
 
-const oxlintConfig = fileURLToPath(new URL("./.config/oxlint.config.ts", import.meta.url));
+const oxlintConfig = fileURLToPath(
+  new URL("./.config/oxlint.config.ts", import.meta.url),
+);
 
 export default withNuxt(
   ...vuejsAccessibility.configs["flat/recommended"],
