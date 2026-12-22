@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.31 (2026-12-22)
+
+### Features
+
+- check shell code in just recipes (#248)
+
 ## 0.1.30 (2026-12-22)
 
 ### Fixes
