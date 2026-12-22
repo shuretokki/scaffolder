@@ -54,6 +54,9 @@ def test_linux_only_has_justfile(render, management):
     project = render(platforms=["linux"], management_tools=management)
     justfile = (project / "justfile").read_text()
     assert 'check mode="standard":' in justfile
+    assert "lint: typos yamllint just-lsp just-shellcheck" in justfile
+    assert '{{ require("just-shellcheck") }} --version' in justfile
+    assert '{{ require("shellcheck") }} --version' in justfile
     module = project / ".config/just/pm.just"
     assert module.exists() is management
     assert not (project / "management.just").exists()
@@ -76,6 +79,8 @@ def test_windows_keeps_drift(render):
     config = tomllib.loads((project / ".config/mise.toml").read_text())
     assert config["tools"]["aqua:PowerShell/PowerShell"] == "7.7.0"
     assert config["tools"]["github:terror/just-lsp"] == "0.13.1"
+    assert config["tools"]["aqua:koalaman/shellcheck"] == "0.12.0"
+    assert config["tools"]["github:gregoryraymond/just-shellcheck"] == "0.1.0"
     assert "drift:" in (project / "justfile").read_text()
     assert (
         "winget install Microsoft.PowerShell"
@@ -161,7 +166,7 @@ def test_contributing_documents_platform_and_clone_setup(render, windows, manage
 
 
 @pytest.mark.parametrize("platforms", [["linux"], ["linux", "macos", "windows"]])
-def test_flake_always_installs_just_and_just_lsp(render, platforms):
+def test_flake_always_installs_just_and_recipe_linters(render, platforms):
     project = render(platforms=platforms)
     flake = (project / "flake.nix").read_text()
     assert "devShells.default = pkgs.mkShell" in flake
@@ -169,6 +174,9 @@ def test_flake_always_installs_just_and_just_lsp(render, platforms):
     pkgs = (project / "nix/packages.nix").read_text().splitlines()
     assert "  pkgs.just" in pkgs
     assert "  pkgs.just-lsp" in pkgs
+    assert "  (pkgs.callPackage ./pkgs/just-shellcheck.nix { })" in pkgs
+    assert "  pkgs.shellcheck" in pkgs
+    assert (project / "nix/pkgs/just-shellcheck.nix").is_file()
     assert "use flake" in (project / ".envrc").read_text().splitlines()
     assert not list(project.glob("devenv.*"))
 
@@ -185,6 +193,7 @@ RECIPE_ARGUMENTS = {
             "fmt-check",
             "hooks",
             "just-lsp",
+            "just-shellcheck",
             "links",
             "lint",
             "pin",
@@ -264,6 +273,22 @@ def test_pm_skills_takes_harness_option(render, just):
         res = just(project, "--dry-run", "pm", "skills", *args)
         assert "--dir .claude/skills" in res.stderr
     assert just(project, "pm", "skills", "--harness", "codex", check=False).returncode
+
+
+def test_just_shellcheck_reports_shell_errors(render):
+    exe = shutil.which("just-shellcheck")
+    if not exe or not shutil.which("shellcheck"):
+        pytest.skip("just-shellcheck and shellcheck are required to check recipes")
+
+    project = render(management_tools=True, docker_development=True)
+    clean = subprocess.run(exe, cwd=project, capture_output=True, encoding="utf-8")
+    assert clean.returncode == 0, clean.stdout + clean.stderr
+
+    with (project / "justfile").open("a", encoding="utf-8") as fp:
+        fp.write('\n\n[script("sh")]\nbroken:\n    if true; then echo hi\n')
+    res = subprocess.run(exe, cwd=project, capture_output=True, encoding="utf-8")
+    assert res.returncode == 1
+    assert "SC1073" in res.stdout + res.stderr
 
 
 def test_strict_styles_reports_node_requirement(render, just, monkeypatch):

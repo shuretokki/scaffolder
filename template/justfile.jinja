@@ -32,7 +32,7 @@ check mode="standard": lint actions links{% endraw %}{{ modules.fragments('just-
 # Run text, YAML and recipe linters.
 [group("checks")]
 [parallel]
-lint: typos yamllint just-lsp
+lint: typos yamllint just-lsp just-shellcheck
 
 [group("checks")]
 typos *args:
@@ -47,6 +47,11 @@ yamllint *paths=".":
 [group("checks")]
 just-lsp:
     {{ require("just-lsp") }} analyze
+
+# Check shell code in recipes with just-shellcheck.
+[group("checks")]
+just-shellcheck:
+    {{ require("just-shellcheck") }}
 
 # Check workflows with actionlint, zizmor and pinact.
 [group("checks")]
@@ -149,6 +154,8 @@ doctor:
     {{ require("typos") }} --version
     {{ require("yamllint") }} --version
     {{ require("just-lsp") }} --version
+    {{ require("just-shellcheck") }} --version
+    {{ require("shellcheck") }} --version
     {{ require("actionlint") }} --version
     {{ require("zizmor") }} --version
     {{ require("pinact") }} --version

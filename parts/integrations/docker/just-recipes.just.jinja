@@ -5,6 +5,8 @@
 [script("sh")]
 [unix]
 image *args:
+    # shellcheck disable=SC2015,SC2016 # -- fail exits, and nix expands these variables
+    # just-shellcheck: allow(manual-required-check, manual-os-detection) -- one script serves each platform
     set -eu
 
     fail() { printf '%s\n' "$*" >&2; exit 1; }

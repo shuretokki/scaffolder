@@ -13,4 +13,6 @@
 "github:simonwhitaker/gibo" = "3.0.22"
 "github:specscore/specscore-cli" = { version = "0.59.5", bin = "specscore" }
 "github:terror/just-lsp" = "0.13.1"
+"aqua:koalaman/shellcheck" = "0.12.0"
+"github:gregoryraymond/just-shellcheck" = "0.1.0"
 "pipx:yamllint" = "1.37.1"

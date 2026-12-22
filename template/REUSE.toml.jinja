@@ -40,6 +40,7 @@ path = [
   ".github/workflows/**",
   "flake.nix",
   "nix/packages.nix",{{ modules.fragments('reuse-nix.toml.jinja') }}
+  "nix/pkgs/just-shellcheck.nix",
   "justfile",{{ modules.fragments('reuse-tools.toml.jinja') }}
   "{{ _copier_conf.answers_file | string | replace('\\', '/') }}",{{ modules.fragments('reuse-specs.toml.jinja') }}
 ]
