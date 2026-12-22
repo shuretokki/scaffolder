@@ -33,7 +33,9 @@ module.exports = {
   options: {
     doNotFollow: { path: "(?:^|/)node_modules/" },
 {% if framework == 'nuxt' %}    tsConfig: {
-      fileName: require("node:fs").existsSync(".nuxt/tsconfig.json")
+      fileName: process
+        .getBuiltinModule("node:fs")
+        .existsSync(".nuxt/tsconfig.json")
         ? ".nuxt/tsconfig.json"
         : "tsconfig.json",
     },

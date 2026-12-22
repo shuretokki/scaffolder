@@ -1,6 +1,8 @@
 """Render Nuxt alone, alongside TypeScript and through updates."""
 
 import importlib.util
+import os
+import subprocess
 from json import loads
 
 import pytest
@@ -138,6 +140,22 @@ def test_javascript_toolchain_composition(
         for part in ("js-toolchain", "nuxt"):
             source = ROOT / f"parts/languages/{part}/package.json"
             assert loads(source.read_text())["devDependencies"].items() <= pins.items()
+
+
+@pytest.mark.skipif(
+    os.environ.get("NUXT_RUNTIME") != "1",
+    reason="Enable with NUXT_RUNTIME=1",
+)
+def test_nuxt_checks_before_app_setup(copie, scratch_template, answers) -> None:
+    root = render(copie, scratch_template, answers, ["typescript"], "nuxt")
+    subprocess.run(["bun", "install"], cwd=root, check=True)
+    assert not (root / "nuxt.config.ts").exists()
+    cmd = ["just", "typecheck", "lint-ts", "knip", "depcruise"]
+    res = subprocess.run(
+        cmd, cwd=root, capture_output=True, encoding="utf-8", check=False
+    )
+    assert res.returncode == 0, res.stdout + res.stderr
+    assert "Add nuxt.config.ts to run knip." in res.stdout
 
 
 def test_render_without_nuxt(copie, scratch_template, answers):
