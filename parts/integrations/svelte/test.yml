@@ -2,12 +2,12 @@ answers:
   languages: [typescript]
   framework: sveltekit
 contains:
-  .config/svelte-eslint.config.mjs: 'svelte.configs.recommended'
+  .config/lint/svelte-eslint.config.mjs: 'svelte.configs.recommended'
   tsconfig.svelte.json: '"extensions": [".svelte"]'
   package.json:
     - '"eslint-plugin-svelte": "3.24.1"'
     - '"@sveltejs/ts-content-mapper": "0.2.1"'
-  .config/knip.json: '"svelte-check"'
+  .config/lint/knip.json: '"svelte-check"'
   .config/prek.yaml: 'entry: just lint-svelte'
   justfile:
     - 'lint-svelte:'

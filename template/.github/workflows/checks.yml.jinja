@@ -41,7 +41,7 @@ jobs:
           persist-credentials: false
       - uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # v1.52.2
         with:
-          config: .config/typos.toml
+          config: .config/text/typos.toml
 
   zizmor:
     runs-on: ubuntu-latest
@@ -67,7 +67,7 @@ jobs:
         with:
           args: >-
             --no-progress
-            --config .config/lychee.toml
+            --config .config/text/lychee.toml
             {% endraw %}{{ modules.fragments('checks-link-args.yml.jinja') }}{% raw %}--accept '200..=299,429' '**/*.md'
 
   lint:
@@ -82,7 +82,7 @@ jobs:
       - name: Lint workflows, YAML and recipes
         run: |
           nix shell nixpkgs#actionlint nixpkgs#yamllint nixpkgs#just-lsp --command sh -c '
-            actionlint && yamllint --strict -c .config/yamllint.yaml . && just-lsp analyze
+            actionlint && yamllint --strict -c .config/text/yamllint.yaml . && just-lsp analyze
           '
       - name: Check recipe shell code and Nix files
         run: nix develop --command just just-shellcheck nix-lint
@@ -110,5 +110,7 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Scan history for secrets
-        run: nix shell nixpkgs#gitleaks --command gitleaks git --config .config/gitleaks.toml --redact --verbose .
+        run: >-
+          nix shell nixpkgs#gitleaks --command
+          gitleaks git --config .config/security/gitleaks.toml --redact --verbose .
 {%- endraw %}{{ modules.fragments('checks-job.yml.jinja') }}{{ modules.fragments('checks-platform-job.yml.jinja') }}

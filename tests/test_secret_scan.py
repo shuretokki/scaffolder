@@ -16,9 +16,9 @@ def test_render_has_secret_scan(copie, scratch_template, answers):
     assert "pkgs.gitleaks" in (project / "nix/packages.nix").read_text()
     hooks = safe_load((project / ".config/prek.yaml").read_text())["repos"][0]["hooks"]
     gitleaks = next(hook for hook in hooks if hook["id"] == "gitleaks")
-    assert gitleaks["entry"] == "gitleaks git --config .config/gitleaks.toml --pre-commit --redact --staged --verbose"
+    assert gitleaks["entry"] == "gitleaks git --config .config/security/gitleaks.toml --pre-commit --redact --staged --verbose"
     assert gitleaks["pass_filenames"] is False
-    assert "useDefault = true" in (project / ".config/gitleaks.toml").read_text()
+    assert "useDefault = true" in (project / ".config/security/gitleaks.toml").read_text()
     workflow = (project / ".github/workflows/checks.yml").read_text()
-    assert "gitleaks git --config .config/gitleaks.toml --redact" in workflow
+    assert "gitleaks git --config .config/security/gitleaks.toml --redact" in workflow
     assert "fetch-depth: 0" in workflow

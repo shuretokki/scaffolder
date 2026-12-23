@@ -86,7 +86,7 @@ def test_windows_keeps_drift(render):
         "winget install Microsoft.PowerShell"
         in (project / ".github/CONTRIBUTING.md").read_text()
     )
-    assert "  node_modules/\n" in (project / ".config/yamllint.yaml").read_text()
+    assert "  node_modules/\n" in (project / ".config/text/yamllint.yaml").read_text()
 
 
 @pytest.mark.parametrize("platforms", [["linux"], ["windows"], ["linux", "windows"]])
@@ -501,7 +501,7 @@ def test_hooks_lint_staged_content(render):
     misspelled_text = clean_text.replace("he", "eh", 1)
     text.write_text(clean_text)
     (project / "flake.lock").write_text(misspelled_text)
-    git(project, "add", config, ".config/typos.toml", "flake.lock", text.name)
+    git(project, "add", config, ".config/text/typos.toml", "flake.lock", text.name)
 
     text.write_text(misspelled_text)
     command = [prek, "run", "--config", config, "--stage", "pre-commit", "typos"]

@@ -20,8 +20,8 @@ NUXT_FILES = {
     ".gitattributes",
     ".gitignore",
     ".github/workflows/checks.yml",
-    ".config/typos.toml",
-    ".config/yamllint.yaml",
+    ".config/text/typos.toml",
+    ".config/text/yamllint.yaml",
     "nix/packages.nix",
     "AGENTS.md",
     "justfile",
@@ -84,8 +84,8 @@ def test_render_with_nuxt(copie, scratch_template, answers):
     assert "pkgs.nodejs" in packages
     assert "node_modules/" in (project / ".gitignore").read_text()
     assert "*.vue" in (project / ".gitattributes").read_text()
-    assert ".nuxt/" in (project / ".config/typos.toml").read_text()
-    assert ".nuxt/" in (project / ".config/yamllint.yaml").read_text()
+    assert ".nuxt/" in (project / ".config/text/typos.toml").read_text()
+    assert ".nuxt/" in (project / ".config/text/yamllint.yaml").read_text()
     workflow = (project / ".github/workflows/checks.yml").read_text()
     assert "  nuxt:" in workflow
     assert "--exclude-path node_modules" in workflow
@@ -130,7 +130,7 @@ def test_javascript_toolchain_composition(
         eslint = (project / "eslint.config.mjs").read_text()
         assert "strictTypeChecked" in eslint
         assert "stylisticTypeChecked" in eslint
-        assert "./.config/oxlint.config.ts" in eslint
+        assert "./.config/lint/oxlint.config.ts" in eslint
         assert eslint.index("...typedPresets") < eslint.index(
             "oxlint.buildFromConfigFile"
         )
@@ -169,7 +169,7 @@ def test_render_without_nuxt(copie, scratch_template, answers):
         assert "pkgs.nodejs" not in text, name
         assert "bun install" not in text, name
         assert "nuxt" not in text.lower(), name
-        assert ("node_modules" in text) is (name == ".config/yamllint.yaml"), name
+        assert ("node_modules" in text) is (name == ".config/text/yamllint.yaml"), name
 
 
 def test_add_nuxt(copie, scratch_template, answers):

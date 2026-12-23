@@ -21,8 +21,8 @@
   "include": [
     "src/**/*.ts",
     "test/**/*.ts",
-    ".config/commitlint.config.ts",
-    ".config/oxlint.config.ts"{% if integration_e2e %},
-    ".config/playwright.config.ts"{% endif %}
+    ".config/text/commitlint.config.ts",
+    ".config/lint/oxlint.config.ts"{% if integration_e2e %},
+    ".config/test/playwright.config.ts"{% endif %}
   ]
 }

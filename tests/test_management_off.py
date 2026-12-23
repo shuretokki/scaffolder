@@ -79,6 +79,6 @@ def test_render_without_management_has_no_lychee_remaps(tmp_path, scratch_templa
         vcs_ref=TAG,
     )
 
-    config = tomllib.loads((project / ".config/lychee.toml").read_text(encoding="utf-8"))
+    config = tomllib.loads((project / ".config/text/lychee.toml").read_text(encoding="utf-8"))
     assert config["remap"] == []
     assert not (project / "lychee.toml").exists()

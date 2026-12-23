@@ -15,7 +15,7 @@ const typedPresets = [
 );
 
 const oxlintConfig = fileURLToPath(
-  new URL("./.config/oxlint.config.ts", import.meta.url),
+  new URL("./.config/lint/oxlint.config.ts", import.meta.url),
 );
 
 export default withNuxt(

@@ -3,7 +3,7 @@ answers:
   integration_mutation: true
 contains:
   .github/CONTRIBUTING.md: '`just mutate` runs mutation tests'
-  REUSE.toml: '".config/stryker.config.json"'
-  justfile: 'bunx --no-install stryker run .config/stryker.config.json'
+  REUSE.toml: '".config/test/stryker.config.json"'
+  justfile: 'bunx --no-install stryker run .config/test/stryker.config.json'
   package.json: '"@stryker-mutator/core": "10.1.1"'
-  .config/knip.json: '"@stryker-mutator/core"'
+  .config/lint/knip.json: '"@stryker-mutator/core"'

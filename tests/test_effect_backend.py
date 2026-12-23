@@ -42,8 +42,8 @@ def test_effect_backend_update_with_sveltekit(
             "tsconfig.json",
             "tsconfig.svelte.json",
             "bunfig.toml",
-            ".config/svelte-eslint.config.mjs",
-            ".config/knip.json",
+            ".config/lint/svelte-eslint.config.mjs",
+            ".config/lint/knip.json",
             ".github/workflows/checks.yml",
         )
     }

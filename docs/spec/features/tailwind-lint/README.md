@@ -31,7 +31,7 @@ An update from a legacy Nuxt render SHALL use this default when saved answers an
 
 This recipe SHALL target `.html` in framework-free TypeScript projects, `.svelte` in SvelteKit projects, and `.vue` in Nuxt projects. Nuxt takes precedence in combined TypeScript and Nuxt renders. Plain TypeScript files are outside this check's scope. Vue and Svelte SHALL delegate TypeScript script blocks to Babel with either app compiler pin. Svelte lint SHALL parse TypeScript with Tailwind lint on or off. Both Svelte lint recipes SHALL use shared parser settings when enabled together.
 
-ESLint SHALL select `app/assets/css/main.css` in Nuxt and `styles/tailwind.css` elsewhere when that path exists. If that path is absent, ESLint SHALL use `.config/tailwind-lint.css`. Projects own their stylesheets, entry selection, and build setup. Copier SHALL manage only its tooling entry and SHALL leave project stylesheets and their license metadata intact.
+ESLint SHALL select `app/assets/css/main.css` in Nuxt and `styles/tailwind.css` elsewhere when that path exists. If that path is absent, ESLint SHALL use `.config/lint/tailwind-lint.css`. Projects own their stylesheets, entry selection, and build setup. Copier SHALL manage only its tooling entry and SHALL leave project stylesheets and their license metadata intact.
 
 `just lint-tailwind` SHALL pass when no source files match. In a Nuxt render without its app, this recipe SHALL print a setup message and pass. `just check` SHALL run this recipe only with Tailwind lint enabled. Existing Nuxt ESLint, Svelte lint, and strict style checks retain their own recipes and rule ownership.
 

@@ -1,7 +1,7 @@
 answers:
   management_tools: true
 contains:
-  .config/lychee.toml:
+  .config/text/lychee.toml:
     - 'features-index-specification$'
     - >-
       ^https://specscore\.md/idea-specification$

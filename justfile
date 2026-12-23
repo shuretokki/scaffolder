@@ -34,12 +34,12 @@ lint: typos yamllint just-lsp just-shellcheck nix-lint
 # Check spelling with the repository dictionary.
 [group("checks")]
 typos *args:
-    {{ require("typos") }} --config .config/typos.toml {{ args }}
+    {{ require("typos") }} --config .config/text/typos.toml {{ args }}
 
 # Lint every YAML file in strict mode.
 [group("checks")]
 yamllint *paths=".":
-    {{ require("yamllint") }} --strict --config-file .config/yamllint.yaml {{ paths }}
+    {{ require("yamllint") }} --strict --config-file .config/text/yamllint.yaml {{ paths }}
 
 # Analyze recipes for errors with just-lsp.
 [group("checks")]

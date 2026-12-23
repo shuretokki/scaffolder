@@ -12,7 +12,7 @@ export default defineConfig({
 {% endif %}    "dist/**",
 {% if 'integrations/storybook' in feature_modules %}    "storybook-static/**",
     ".storybook/main.js",
-    ".config/storybook-eslint.config.mjs",
+    ".config/lint/storybook-eslint.config.mjs",
     "stories/**/*.stories.js",
 {% endif %}    "reports/**",
     ".stryker-tmp/**",

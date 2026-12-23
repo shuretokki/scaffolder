@@ -21,4 +21,4 @@ build-storybook:
 [group("checks")]
 lint-stories:
     bun -e 'const { existsSync } = require("node:fs"); if (!existsSync("package.json") || !{{ packages | tojson }}.every((pkg) => existsSync("node_modules/" + pkg + "/package.json"))) { console.error({{ setup | tojson }}); process.exit(1); }'
-    bunx --no-install eslint --config .config/storybook-eslint.config.mjs .storybook/main.js "stories/**/*.stories.js" --max-warnings 0
+    bunx --no-install eslint --config .config/lint/storybook-eslint.config.mjs .storybook/main.js "stories/**/*.stories.js" --max-warnings 0

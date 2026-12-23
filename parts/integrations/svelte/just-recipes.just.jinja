@@ -10,5 +10,5 @@ sync-svelte:
 [group("checks")]
 lint-svelte: sync-svelte
     {{ if svelte_vite_configs == "falsefalse" { svelte_setup } else { "bunx --no-install svelte-check --tsconfig tsconfig.svelte.json" } }}
-    bunx --no-install eslint --config .config/svelte-eslint.config.mjs "**/*.svelte" --max-warnings 0 --no-error-on-unmatched-pattern
+    bunx --no-install eslint --config .config/lint/svelte-eslint.config.mjs "**/*.svelte" --max-warnings 0 --no-error-on-unmatched-pattern
 {%- endraw %}

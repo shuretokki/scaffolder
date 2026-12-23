@@ -159,7 +159,7 @@ def test_frontend_asset_commands_on_synthetic_build(
     res = bun("install")
     assert res.returncode == 0, res.stdout + res.stderr
     res = bun(
-        "x", "--no-install", "oxfmt", "--check", ".config/knip.json", "package.json"
+        "x", "--no-install", "oxfmt", "--check", ".config/lint/knip.json", "package.json"
     )
     assert res.returncode == 0, res.stdout + res.stderr
     res = bun("run", "asset-budget")

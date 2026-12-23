@@ -27,7 +27,7 @@ Shared JavaScript tooling SHALL provide strict-style pins as development depende
 
 ### CSS and HTML checks
 
-Stylelint SHALL check CSS and embedded styles in Vue and HTML. SvelteKit renders SHALL include `.svelte` files and accept Svelte's `:global` selector. Stylelint SHALL enforce token boundaries, a spacing ladder, and token-based spacing. A 400-line limit SHALL apply only to files containing CSS. Svelte, Vue, and HTML files without styles are exempt. Stylelint SHALL reject `!important` and `vh` heights. Token paths SHALL be configurable in `stylelint.config.mjs`.
+Stylelint SHALL check CSS and embedded styles in Vue and HTML. SvelteKit renders SHALL include `.svelte` files and accept Svelte's `:global` selector. Stylelint SHALL enforce token boundaries, a spacing ladder, and token-based spacing. A 400-line limit SHALL apply only to files containing CSS. Svelte, Vue, and HTML files without styles are exempt. Stylelint SHALL reject `!important` and `vh` heights. Token paths SHALL be configurable in `.config/styles/stylelint.config.mjs`.
 
 Stylelint SHALL require a rule name and reason for each suppression and report unused or invalid suppressions.
 Authored selectors SHALL have at most four compounds and specificity `0,3,2`. Nesting SHALL stop at two levels, excluding blockless at-rules. Selectors SHALL avoid qualifying classes, attributes, or IDs with a type.

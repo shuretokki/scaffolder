@@ -19,9 +19,9 @@
 {% if framework == 'nuxt' %}        entry: >-
           bun -e 'if (require("node:fs").existsSync("package.json"))
           process.exit(Bun.spawnSync([process.execPath, "x", "--no-install", "commitlint",
-          "--config", ".config/commitlint.config.ts", "--edit", ...process.argv.slice(1)],
+          "--config", ".config/text/commitlint.config.ts", "--edit", ...process.argv.slice(1)],
           {stdout: "inherit", stderr: "inherit"}).exitCode)' --
-{% else %}        entry: bunx --no-install commitlint --config .config/commitlint.config.ts --edit
+{% else %}        entry: bunx --no-install commitlint --config .config/text/commitlint.config.ts --edit
 {% endif %}        stages: [commit-msg]
       - id: check
         name: Project checks

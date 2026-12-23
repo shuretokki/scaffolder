@@ -4,7 +4,7 @@ answers:
   integration_storybook: true
 contains:
   .storybook/main.js: '"@storybook/addon-a11y"'
-  .config/storybook-eslint.config.mjs: 'storybook/csf-component'
+  .config/lint/storybook-eslint.config.mjs: 'storybook/csf-component'
   stories/CatalogButton.stories.js: 'component: CatalogButton'
   .config/nuxt/package.json:
     - '"@nuxtjs/storybook": "11.0.1"'
