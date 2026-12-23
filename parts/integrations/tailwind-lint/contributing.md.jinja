@@ -7,9 +7,9 @@ After a copy or update, merge `.config/nuxt/package.json` development dependenci
 {% else -%}
 Run `bun install` to install your project's pinned lint dependencies.
 {% endif %}
-ESLint uses `{{ 'app/assets/css/main.css' if framework == 'nuxt' else 'styles/tailwind.css' }}` when that file exists. Otherwise it uses `.config/tailwind-lint.css`, which provides default Tailwind v4 utilities for linting.
+ESLint uses `{{ 'app/assets/css/main.css' if framework == 'nuxt' else 'styles/tailwind.css' }}` when that file exists. Otherwise it uses `.config/lint/tailwind-lint.css`, which provides default Tailwind v4 utilities for linting.
 
-To require a different stylesheet, set `entryPoint` to its path in `.config/tailwind-eslint.config.mjs`. Keep custom utilities in your project stylesheet or a stylesheet it imports.
+To require a different stylesheet, set `entryPoint` to its path in `.config/lint/tailwind-eslint.config.mjs`. Keep custom utilities in your project stylesheet or a stylesheet it imports.
 
 Run `just lint-tailwind` once you have {{ {'nuxt': 'Vue (`.vue`)', 'sveltekit': 'Svelte (`.svelte`)'}.get(framework, 'HTML (`.html`)') }} source files. `just check` also runs this recipe.
 

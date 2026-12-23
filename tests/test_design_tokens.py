@@ -43,7 +43,7 @@ def test_design_tokens_render(
     assert (tmp_path / TOKEN_SOURCE).is_file() is bool(enabled)
     assert (tmp_path / STYLE_DICTIONARY_CONFIG).is_file() is bool(enabled)
     assert not (tmp_path / GENERATED_CSS).exists()
-    assert not (tmp_path / "stylelint.config.mjs").exists()
+    assert not (tmp_path / ".config/styles/stylelint.config.mjs").exists()
     pkg = json.loads((tmp_path / manifest).read_text(encoding="utf-8"))
     deps = pkg["devDependencies"]
     just = (tmp_path / "justfile").read_text(encoding="utf-8")
@@ -124,7 +124,7 @@ def test_design_tokens_with_strict_styles(
     cfg = json.loads((tmp_path / STYLE_DICTIONARY_CONFIG).read_text(encoding="utf-8"))
     css = cfg["platforms"]["css"]
     assert css["buildPath"] + css["files"][0]["destination"] == GENERATED_CSS
-    rules = (tmp_path / "stylelint.config.mjs").read_text(encoding="utf-8")
+    rules = (tmp_path / ".config/styles/stylelint.config.mjs").read_text(encoding="utf-8")
     assert f"{style_dir}/theme.css" in rules
     assert f"{style_dir}/density.css" in rules
 

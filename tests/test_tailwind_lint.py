@@ -10,13 +10,13 @@ from copier import run_copy, run_update
 from yaml import safe_dump, safe_load
 
 QUESTION = "integration_tailwind_lint"
-CONFIG = ".config/tailwind-eslint.config.mjs"
-TOOLING_CSS = ".config/tailwind-lint.css"
+CONFIG = ".config/lint/tailwind-eslint.config.mjs"
+TOOLING_CSS = ".config/lint/tailwind-lint.css"
 ANSWERS = ".config/.copier.yml"
 NUXT_PINS = ".config/nuxt/package.json"
 NUXT_CSS = "app/assets/css/main.css"
 PLUGIN = "eslint-plugin-better-tailwindcss"
-SVELTE_CONFIG = ".config/svelte-eslint.config.mjs"
+SVELTE_CONFIG = ".config/lint/svelte-eslint.config.mjs"
 
 
 @pytest.mark.parametrize(
@@ -64,7 +64,7 @@ def test_tailwind_copy(
     typed = framework == "sveltekit" or (nuxt and enabled)
     assert pins.get("@babel/core") == ("8.1.8" if typed else None)
     assert pins.get("@babel/eslint-parser") == ("8.1.8" if typed else None)
-    knip = loads((tmp_path / ".config/knip.json").read_text("utf-8"))
+    knip = loads((tmp_path / ".config/lint/knip.json").read_text("utf-8"))
     assert ("@babel/core" in knip["ignoreDependencies"]) is typed
     if nuxt:
         assert pins["typescript"] == "6.0.3"

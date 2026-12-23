@@ -23,6 +23,23 @@ Rendered projects carry the same checks as this repository.
 
 Every rendered project SHALL carry a Nix development shell with the check tools, the git hooks that run them, and a checks workflow.
 
+### Config files are grouped by purpose
+
+For issue #260, rendered projects SHALL group config files in `.config`.
+
+| Folder | Files |
+| --- | --- |
+| `lint/` | Oxlint, ESLint, Knip and dependency-cruiser |
+| `rules/` | ast-grep rules with their tests, and Semgrep |
+| `styles/` | Stylelint and html-validate |
+| `test/` | Playwright and Stryker |
+| `text/` | typos, yamllint, lychee and commitlint |
+| `security/` | Gitleaks |
+
+`mise.toml`, `rumdl.toml`, `prek.yaml`, Ruff files and Copier answers SHALL stay directly in `.config`. A file SHALL stay at your project's root when its tool or editor finds it only there. Size Limit's config SHALL stay there too, because its paths start at its own folder.
+
+Updating a project from a release before 0.1.35 SHALL move each config and merge its local edits. A config that a project deleted SHALL stay deleted. A conflict SHALL leave markers in its new file and print that path. Relative paths that a project added itself need a manual fix, because a config now sits in a deeper folder.
+
 ### Recipe analysis runs with lint
 
 `just lint` SHALL use just-lsp to analyze its root justfile, imports and modules. Analysis errors SHALL fail `just lint`. Analysis warnings alone SHALL allow `just lint` to pass.
@@ -193,7 +210,7 @@ Changing `management_tools` with `copier update` SHALL add or remove only the ma
 ### SpecScore index links resolve
 
 - **WHEN** the workflow or `just links` runs Lychee in a rendered project.
-- **THEN** Lychee loads `.config/lychee.toml`.
+- **THEN** Lychee loads `.config/text/lychee.toml`.
 - **AND** with `management_tools` true, the config remaps the two exact Features Index and Ideas Index format URLs to their respective specification pages in the upstream repository.
 - **AND** with `management_tools` false, the config has no remap entries.
 - **AND** SpecScore keeps its canonical format URLs in the index READMEs.

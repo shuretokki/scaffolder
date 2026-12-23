@@ -36,12 +36,12 @@ lint: typos yamllint just-lsp just-shellcheck nix-lint
 
 [group("checks")]
 typos *args:
-    {{ require("typos") }} --config .config/typos.toml {{ args }}
+    {{ require("typos") }} --config .config/text/typos.toml {{ args }}
 
 # Lint every YAML file in strict mode.
 [group("checks")]
 yamllint *paths=".":
-    {{ require("yamllint") }} --strict -c .config/yamllint.yaml {{ paths }}
+    {{ require("yamllint") }} --strict -c .config/text/yamllint.yaml {{ paths }}
 
 # Analyze recipes for errors with just-lsp.
 [group("checks")]
@@ -89,7 +89,7 @@ pinact:
 # Check links, offline by default.
 [group("checks")]
 links mode="--offline" *args:
-    {{ require("lychee") }} {{ mode }} --no-progress --config .config/lychee.toml {{ args }} .
+    {{ require("lychee") }} {{ mode }} --no-progress --config .config/text/lychee.toml {{ args }} .
 
 # Check licence headers.
 [group("checks")]

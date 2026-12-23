@@ -2,9 +2,9 @@ answers:
   languages: [typescript]
   integration_tailwind_lint: true
 contains:
-  .config/tailwind-eslint.config.mjs: better-tailwindcss/no-conflicting-classes
-  .config/tailwind-lint.css: '@import "tailwindcss";'
-  .config/knip.json: .config/tailwind-eslint.config.mjs
+  .config/lint/tailwind-eslint.config.mjs: better-tailwindcss/no-conflicting-classes
+  .config/lint/tailwind-lint.css: '@import "tailwindcss";'
+  .config/lint/knip.json: .config/lint/tailwind-eslint.config.mjs
   .github/CONTRIBUTING.md: '### Tailwind source lint'
   justfile: 'lint-tailwind:'
-  REUSE.toml: '".config/tailwind-eslint.config.mjs"'
+  REUSE.toml: '".config/lint/tailwind-eslint.config.mjs"'

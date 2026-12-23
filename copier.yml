@@ -27,6 +27,24 @@ _migrations:
           - "{{ _copier_python }}"
           - "{{ pathjoin(_copier_conf.src_path | string, 'parts', 'migrate-split-options.py', mode='native') }}"
           - "{{ _copier_conf.answers_file }}"
+    - version: 0.1.35
+      when: "{{ _stage == 'before' }}"
+      command:
+          - "{{ _copier_python }}"
+          - "{{ pathjoin(_copier_conf.src_path | string, 'parts', 'migrate-config-layout.py', mode='native') }}"
+          - before
+          - "{{ _copier_conf.src_path }}"
+          - "{{ _copier_conf.answers_file }}"
+          - "{{ _version_from }}"
+    - version: 0.1.35
+      when: "{{ _stage == 'after' }}"
+      command:
+          - "{{ _copier_python }}"
+          - "{{ pathjoin(_copier_conf.src_path | string, 'parts', 'migrate-config-layout.py', mode='native') }}"
+          - after
+          - "{{ _copier_conf.src_path }}"
+          - "{{ _copier_conf.answers_file }}"
+          - "{{ _version_from }}"
 
 project_name:
     type: str

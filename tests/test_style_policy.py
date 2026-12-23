@@ -49,7 +49,11 @@ def test_style_policy(policy_project: Path) -> None:
             f"<style>\n{css}\n</style>\n", encoding="utf-8"
         )
         return subprocess.run(
-            ["bun", "x", "--no-install", "stylelint", "src/card.svelte"],
+            [
+                "bun", "x", "--no-install", "stylelint",
+                "--config", ".config/styles/stylelint.config.mjs",
+                "src/card.svelte",
+            ],
             cwd=root,
             capture_output=True,
             encoding="utf-8",

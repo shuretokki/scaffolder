@@ -75,5 +75,5 @@ def test_init_creates_manifest(copie, scratch_template, answers):
 def test_linters_skip_installed_skills(copie, scratch_template, answers, agent_setup):
     """Skill files that dotagents installs stay out of the yaml and spelling checks."""
     project = render(copie, scratch_template, answers, agent_setup)
-    assert (".agents/" in (project / ".config/yamllint.yaml").read_text()) is agent_setup
-    assert (".agents/" in (project / ".config/typos.toml").read_text()) is agent_setup
+    assert (".agents/" in (project / ".config/text/yamllint.yaml").read_text()) is agent_setup
+    assert (".agents/" in (project / ".config/text/typos.toml").read_text()) is agent_setup

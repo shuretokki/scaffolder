@@ -43,7 +43,7 @@ Each allowlist entry SHALL name its false positive.
 
 - **WHEN** a project renders.
 - **THEN** `nix/packages.nix` lists `gitleaks` and `checks.yml` runs it.
-- **AND** `.config/gitleaks.toml` is part of the render.
+- **AND** `.config/security/gitleaks.toml` is part of the render.
 
 ### Entry without a reason
 

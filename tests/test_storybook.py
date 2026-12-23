@@ -97,7 +97,7 @@ def test_storybook_enabled(
     task = "lint-stories-if-ready" if nuxt else "lint-stories"
     assert check.split().count(task) == 1
     assert ("\ne2e:" in text) is e2e
-    assert (tmp_path / ".config/playwright.config.ts").is_file() is e2e
+    assert (tmp_path / ".config/test/playwright.config.ts").is_file() is e2e
     root = tmp_path / "package.json"
     assert root.is_file() is ("typescript" in languages)
     if root.is_file():
@@ -112,15 +112,15 @@ def test_storybook_enabled(
     lint = text.split("\nlint-stories:\n", 1)[1].split("\n\n", 1)[0]
     assert "process.exit(1)" in lint
     assert (
-        "bunx --no-install eslint --config .config/storybook-eslint.config.mjs "
+        "bunx --no-install eslint --config .config/lint/storybook-eslint.config.mjs "
         f'{path} "stories/**/*.stories.js" --max-warnings 0'
     ) in lint
     assert "nuxt.config.ts" not in lint
     assert "typescript-eslint" not in lint
-    cfg = (tmp_path / ".config/storybook-eslint.config.mjs").read_text(encoding="utf-8")
+    cfg = (tmp_path / ".config/lint/storybook-eslint.config.mjs").read_text(encoding="utf-8")
     assert 'storybook.configs["flat/recommended"]' in cfg
     assert "typescript-eslint" not in cfg
-    fp = tmp_path / ".config/oxlint.config.ts"
+    fp = tmp_path / ".config/lint/oxlint.config.ts"
     assert f'"{path}"' in fp.read_text(encoding="utf-8")
     if nuxt:
         cfg = "nuxt.config.ts" if languages else "package.json"
@@ -143,7 +143,7 @@ def test_storybook_enabled(
     paths = {path for cfg in reuse["annotations"] for path in cfg["path"]}
     assert {
         path,
-        ".config/storybook-eslint.config.mjs",
+        ".config/lint/storybook-eslint.config.mjs",
         ".storybook/storybook.lock",
         "stories/**",
     } <= paths
@@ -196,7 +196,7 @@ def test_storybook_omitted(
 
     assert not (tmp_path / ".storybook").exists()
     assert not (tmp_path / "stories").exists()
-    assert not (tmp_path / ".config/storybook-eslint.config.mjs").exists()
+    assert not (tmp_path / ".config/lint/storybook-eslint.config.mjs").exists()
     for path in (
         "justfile",
         ".gitignore",

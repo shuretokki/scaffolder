@@ -89,12 +89,12 @@ def test_other_toolchains_omit_svelte_sync(
         vcs_ref=TAG,
     )
     assert "sync-svelte" not in (tmp_path / "justfile").read_text(encoding="utf-8")
-    path = tmp_path / ".config/.dependency-cruiser.cjs"
+    path = tmp_path / ".config/lint/.dependency-cruiser.cjs"
     assert r"pathNot: String.raw`^src/index\.ts$`" in path.read_text(encoding="utf-8")
 
 
 def test_depcruise_exempts_sveltekit_entry_points(sveltekit_project: Path) -> None:
-    path = sveltekit_project / ".config/.dependency-cruiser.cjs"
+    path = sveltekit_project / ".config/lint/.dependency-cruiser.cjs"
     cfg = path.read_text(encoding="utf-8")
     pat = cfg.split("pathNot: String.raw`", 1)[1].split("`", 1)[0]
     for name in (

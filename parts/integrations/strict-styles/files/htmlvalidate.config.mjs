@@ -1,6 +1,6 @@
 import { defineConfig } from 'html-validate';
-import ImgDimensions from './tools/html-validate/img-dimensions.mjs';
-import OneMain from './tools/html-validate/one-main.mjs';
+import ImgDimensions from '../../tools/html-validate/img-dimensions.mjs';
+import OneMain from '../../tools/html-validate/one-main.mjs';
 
 export default defineConfig({
   root: true,

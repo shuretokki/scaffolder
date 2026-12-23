@@ -1,17 +1,17 @@
 {% set css_directory = 'app/assets/css' if framework == 'nuxt' else 'src/styles' -%}
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { MAX_FILE_LINES_DEFAULT } from './tools/stylelint/max-file-lines.mjs'
+import { MAX_FILE_LINES_DEFAULT } from '../../tools/stylelint/max-file-lines.mjs'
 
 const tokenFiles = {
-  theme: fileURLToPath(new URL('./{{ css_directory }}/theme.css', import.meta.url)),
-  density: fileURLToPath(new URL('./{{ css_directory }}/density.css', import.meta.url))
+  theme: fileURLToPath(new URL('../../{{ css_directory }}/theme.css', import.meta.url)),
+  density: fileURLToPath(new URL('../../{{ css_directory }}/density.css', import.meta.url))
 }
 
 export default {
   extends: ['stylelint-config-standard'],
   plugins: [
-    './tools/stylelint/index.mjs',
+    '../../tools/stylelint/index.mjs',
     'stylelint-no-unsupported-browser-features',
     'stylelint-order',
     'stylelint-plugin-logical-css'

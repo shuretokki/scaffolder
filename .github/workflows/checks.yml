@@ -31,7 +31,7 @@ jobs:
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # v1.52.2
         with:
-          config: .config/typos.toml
+          config: .config/text/typos.toml
       - name: Audit workflows with zizmor
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
@@ -42,7 +42,7 @@ jobs:
         run: nix shell nixpkgs#actionlint --command actionlint
       - name: Lint YAML with yamllint
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
-        run: nix shell nixpkgs#yamllint --command yamllint --strict --config-file .config/yamllint.yaml .
+        run: nix shell nixpkgs#yamllint --command yamllint --strict --config-file .config/text/yamllint.yaml .
       - name: Analyze recipes with just-lsp
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
         run: nix shell nixpkgs#just-lsp --command just-lsp analyze
@@ -63,4 +63,6 @@ jobs:
         run: nix shell nixpkgs#lychee --command lychee --offline --no-progress .
       - name: Scan history with Gitleaks
         if: ${{ !cancelled() && steps.nix.outcome == 'success' }}
-        run: nix shell nixpkgs#gitleaks --command gitleaks git --config .config/gitleaks.toml --redact --verbose .
+        run: >-
+          nix shell nixpkgs#gitleaks --command
+          gitleaks git --config .config/security/gitleaks.toml --redact --verbose .

@@ -19,8 +19,8 @@ def saved_answers(project: Path) -> dict:
 
 
 @pytest.mark.parametrize(("module", "paths"), [
-    ("e2e", (".config/playwright.config.ts", "test/e2e/smoke.spec.ts")),
-    ("mutation", (".config/stryker.config.json",)),
+    ("e2e", (".config/test/playwright.config.ts", "test/e2e/smoke.spec.ts")),
+    ("mutation", (".config/test/stryker.config.json",)),
 ])
 @pytest.mark.parametrize("use_data_file", [False, True])
 def test_legacy_typescript_keeps_split_module(

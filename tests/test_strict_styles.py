@@ -19,7 +19,7 @@ PINS = {
     "stylelint-order": "9.0.0",
     "stylelint-plugin-logical-css": "2.1.1",
 }
-STYLE_CONFIGS = {"htmlvalidate.config.mjs", "stylelint.config.mjs"}
+STYLE_CONFIGS = {".config/styles/htmlvalidate.config.mjs", ".config/styles/stylelint.config.mjs"}
 
 
 def tool_manifests(framework, languages):
@@ -69,10 +69,10 @@ def test_enabled_styles(
         (tmp_path / ".github/renovate.json").read_text(encoding="utf-8")
     )
     assert "config:recommended" in renovate["extends"]
-    config = (tmp_path / "stylelint.config.mjs").read_text(encoding="utf-8")
+    config = (tmp_path / ".config/styles/stylelint.config.mjs").read_text(encoding="utf-8")
     assert all(f"./{css_dir}/{name}.css" in config for name in ("theme", "density"))
     assert "last 2 iOS versions" in (tmp_path / ".browserslistrc").read_text(encoding="utf-8")
-    knip = json.loads((tmp_path / ".config/knip.json").read_text(encoding="utf-8"))
+    knip = json.loads((tmp_path / ".config/lint/knip.json").read_text(encoding="utf-8"))
     assert STYLE_CONFIGS.issubset(knip["entry"])
 
     justfile = (tmp_path / "justfile").read_text(encoding="utf-8")
@@ -146,7 +146,7 @@ def test_inactive_styles(
     saved = safe_load((tmp_path / ".config/.copier.yml").read_text(encoding="utf-8"))
     if enabled is None:
         assert saved["integration_strict_styles"] is False
-        knip = json.loads((tmp_path / ".config/knip.json").read_text(encoding="utf-8"))
+        knip = json.loads((tmp_path / ".config/lint/knip.json").read_text(encoding="utf-8"))
         assert STYLE_CONFIGS.isdisjoint(knip["entry"])
     for manifest in tool_manifests(framework, languages):
         package = tmp_path / manifest
@@ -214,7 +214,7 @@ def test_typescript_recipes_wait_for_source_and_tests(
     assert "bun test" in result.stderr + result.stdout
     result = just(tmp_path, "--dry-run", "depcruise")
     assert (
-        "/.config/.dependency-cruiser-reporter.mjs' src test"
+        "/.config/lint/.dependency-cruiser-reporter.mjs' src test"
         in result.stderr + result.stdout
     )
 
@@ -238,7 +238,7 @@ def test_nuxt_recipes_use_app_paths(tmp_path, scratch_template, answers, just):
     )
     result = just(tmp_path, "--dry-run", "depcruise")
     assert (
-        "/.config/.dependency-cruiser-reporter.mjs' app server tests"
+        "/.config/lint/.dependency-cruiser-reporter.mjs' app server tests"
         in result.stderr + result.stdout
     )
 
