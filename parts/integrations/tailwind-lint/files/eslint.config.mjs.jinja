@@ -16,7 +16,9 @@ import { svelteLanguageOptions } from "./svelte-eslint.config.mjs";
 const projectEntry = fileURLToPath(
   new URL("../../{{ 'app/assets/css/main.css' if framework == 'nuxt' else 'styles/tailwind.css' }}", import.meta.url),
 );
-const fallback = fileURLToPath(new URL("./tailwind-lint.css", import.meta.url));
+const fallback = fileURLToPath(
+  new URL("./tailwind-lint.css", import.meta.url),
+);
 const entryPoint = existsSync(projectEntry) ? projectEntry : fallback;
 
 export default [

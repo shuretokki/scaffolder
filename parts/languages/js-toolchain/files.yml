@@ -1,3 +1,4 @@
+.oxfmtrc.json: files/.oxfmtrc.json.jinja
 .semgrepignore: files/.semgrepignore
 .config/lint/.dependency-cruiser.cjs: files/.config/.dependency-cruiser.cjs.jinja
 .config/lint/.dependency-cruiser-reporter.mjs: files/.config/.dependency-cruiser-reporter.mjs

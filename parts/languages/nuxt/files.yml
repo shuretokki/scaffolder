@@ -1,3 +1,2 @@
 .config/nuxt/package.json: files/package.json.jinja
-.oxfmtrc.json: files/.oxfmtrc.json
 eslint.config.mjs: files/eslint.config.mjs

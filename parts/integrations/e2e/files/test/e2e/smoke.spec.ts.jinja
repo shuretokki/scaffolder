@@ -12,14 +12,17 @@ test("displays the parsed label", async ({ page }) => {
 {% else %}
 test("displays a heading", async ({ page }) => {
   await page.setContent("<h1>Example</h1>");
-  await expect(page.getByRole("heading", { name: "Example" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Example" }),
+  ).toBeVisible();
 });
 {% endif %}
-test("finds no automated accessibility violations", async ({ page }) => {
+test("finds no automated accessibility violations", async ({
+  page,
+}) => {
   await page.setContent(
     '<!doctype html><html lang="en"><head><title>Example</title></head><body><main><h1>Example</h1></main></body></html>',
   );
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);
 });
-

@@ -4,9 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { calculate } from '@projectwallace/css-code-quality';
 
 if (process.argv.length !== 3) {
-  console.error('Usage: bun run css-report:quality <compiled.css>');
+  process.stderr.write('Usage: bun run css-report:quality <compiled.css>\n');
   process.exit(1);
 }
 
 const css = await readFile(process.argv[2], 'utf8');
-console.log(JSON.stringify(calculate(css), null, 2));
+process.stdout.write(`${JSON.stringify(calculate(css), null, 2)}\n`);

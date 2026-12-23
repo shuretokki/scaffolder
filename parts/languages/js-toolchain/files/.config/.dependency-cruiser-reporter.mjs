@@ -9,23 +9,34 @@ function importsPackageInternals(dependency, baseDir) {
   if (nodeModulesPath.test(dependency.module)) {
     return true;
   }
-  if (dependency.couldNotResolve || !packageSubpath.test(dependency.module)) {
+  if (
+    dependency.couldNotResolve ||
+    !packageSubpath.test(dependency.module)
+  ) {
     return false;
   }
 
-  const [packageDirectory] = dependency.resolved.match(installedPackage) ?? [];
+  const [packageDirectory] =
+    dependency.resolved.match(installedPackage) ?? [];
   if (!packageDirectory) {
     return false;
   }
 
-  const manifestPath = resolve(baseDir, packageDirectory, "package.json");
+  const manifestPath = resolve(
+    baseDir,
+    packageDirectory,
+    "package.json",
+  );
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  return !Object.hasOwn(manifest, "exports") || manifest.exports === null;
+  return (
+    !Object.hasOwn(manifest, "exports") || manifest.exports === null
+  );
 }
 
 export default function report({ modules, summary }) {
   const failures = summary.violations.map(
-    ({ rule, from, to }) => `${rule.severity} ${rule.name}: ${from} → ${to}`,
+    ({ rule, from, to }) =>
+      `${rule.severity} ${rule.name}: ${from} → ${to}`,
   );
   const baseDir = summary.optionsUsed.baseDir ?? process.cwd();
   for (const { source, dependencies } of modules) {
@@ -47,6 +58,8 @@ export default function report({ modules, summary }) {
       : [`No dependency violations found (${counts}).`];
   return {
     output: [...findings, ...environmentIssues].join("\n") + "\n",
-    exitCode: Number(failures.length > 0 || environmentIssues.length > 0),
+    exitCode: Number(
+      failures.length > 0 || environmentIssues.length > 0,
+    ),
   };
 }

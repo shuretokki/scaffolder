@@ -18,6 +18,7 @@
 {% endif %}{% if 'integrations/storybook' in feature_modules %}    ".config/lint/storybook-eslint.config.mjs",
 {% endif %}    ".config/lint/oxlint.config.ts",
     ".config/lint/oxlint-plugin.mjs"{% if integration_strict_styles %},
+    ".config/styles/htmlvalidate.build.config.mjs",
     ".config/styles/htmlvalidate.config.mjs",
     ".config/styles/stylelint.config.mjs"{% endif %}{% if integration_tailwind_lint %},
     ".config/lint/tailwind-eslint.config.mjs"{% endif %}{% if framework == 'sveltekit' %},
@@ -32,6 +33,7 @@
 {% else %}  "project": ["{{ '{app,server,shared,tests}/**/*.{vue,ts,tsx,mts,cts}' if framework == 'nuxt' else '{src,test}/**/*.{ts,tsx,mts,cts}' }}", ".config/lint/oxlint*"],
 {% endif %}  "commitlint": { "config": [".config/text/commitlint.config.ts"] },
 {% if integration_e2e %}  "playwright": { "config": [".config/test/playwright.config.ts"] },
+{% endif %}{% if integration_strict_styles %}  "stylelint": { "config": [".config/styles/stylelint.config.mjs"] },
 {% endif %}{% if ignored | length > 4 %}  "ignoreDependencies": [
 {% for name in ignored %}    {{ name | tojson }}{{ ',' if not loop.last else '' }}
 {% endfor %}  ]

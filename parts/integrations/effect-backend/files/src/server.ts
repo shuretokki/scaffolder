@@ -5,11 +5,15 @@ import { HttpRouter } from "effect/http";
 import { HttpApiBuilder } from "effect/http-api";
 import { backendApi } from "./api";
 
-const systemHandlers = HttpApiBuilder.group(backendApi, "system", (group) =>
-  group.handleAll({
-    health: () => Effect.succeed({ status: "healthy" as const }),
-    greet: ({ payload }) => Effect.succeed({ message: `Hello, ${payload.name}!` }),
-  }),
+const systemHandlers = HttpApiBuilder.group(
+  backendApi,
+  "system",
+  (group) =>
+    group.handleAll({
+      health: () => Effect.succeed({ status: "healthy" as const }),
+      greet: ({ payload }) =>
+        Effect.succeed({ message: `Hello, ${payload.name}!` }),
+    }),
 );
 
 export const backendRoutes = HttpApiBuilder.layer(backendApi, {
@@ -18,7 +22,9 @@ export const backendRoutes = HttpApiBuilder.layer(backendApi, {
 
 if (import.meta.main) {
   HttpRouter.serve(backendRoutes).pipe(
-    Layer.provide(BunHttpServer.layer({ hostname: "127.0.0.1", port: 3001 })),
+    Layer.provide(
+      BunHttpServer.layer({ hostname: "127.0.0.1", port: 3001 }),
+    ),
     Layer.launch,
     BunRuntime.runMain,
   );

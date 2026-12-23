@@ -5,6 +5,9 @@ contains:
   .config/prek.yaml: 'entry: just lint-styles --'
   REUSE.toml: '"tools/stylelint/**"'
   .config/styles/htmlvalidate.config.mjs: 'design/img-dimensions'
-  justfile: 'check-styles *paths:'
+  .config/styles/htmlvalidate.build.config.mjs: 'attribute-boolean-style'
+  justfile:
+    - 'check-styles *paths:'
+    - 'audit-html folder='
   package.json: '"stylelint": "18.2.0"'
   .config/styles/stylelint.config.mjs: 'stylelint-config-standard'

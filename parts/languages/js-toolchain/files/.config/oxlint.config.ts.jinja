@@ -22,9 +22,9 @@ export default defineConfig({
   overrides: [
     {
 {% if framework == 'nuxt' %}      files: [
-        "{src,test,app,server,tests,shared}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+        "**/{src,test,app,server,tests,shared}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
       ],
-{% else %}      files: ["{src,test}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+{% else %}      files: ["**/{src,test}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
 {% endif %}      rules: {
         "typescript/no-unnecessary-condition": "error",
         "typescript/restrict-template-expressions": [
@@ -57,8 +57,23 @@ export default defineConfig({
       },
     },
     {
-      files: ["{{ '{src,app,server,shared}' if framework == 'nuxt' else 'src' }}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+{% if framework == 'nuxt' %}      files: [
+        "**/{src,app,server,shared}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+      ],
+{% else %}      files: ["**/src/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+{% endif %}      plugins: ["jsdoc", "typescript"],
       rules: {
+        "jsdoc/check-tag-names": "error",
+        "jsdoc/empty-tags": "error",
+        "jsdoc/no-blank-blocks": "error",
+        "jsdoc/no-defaults": "error",
+        "jsdoc/require-param": "error",
+        "jsdoc/require-param-description": "error",
+        "jsdoc/require-param-name": "error",
+        "jsdoc/require-returns": "error",
+        "jsdoc/require-returns-description": "error",
+        "jsdoc/require-throws-description": "error",
+        "jsdoc/require-yields": "error",
         "strict-typescript/no-angle-bracket-assertions": "error",
         "strict-typescript/prefer-result": "error",
         "typescript/consistent-type-assertions": [

@@ -96,7 +96,7 @@ def test_storybook_enabled(
     check = next(line for line in text.splitlines() if line.startswith("check mode="))
     task = "lint-stories-if-ready" if nuxt else "lint-stories"
     assert check.split().count(task) == 1
-    assert ("\ne2e:" in text) is e2e
+    assert ("\ne2e *args:" in text) is e2e
     assert (tmp_path / ".config/test/playwright.config.ts").is_file() is e2e
     root = tmp_path / "package.json"
     assert root.is_file() is ("typescript" in languages)

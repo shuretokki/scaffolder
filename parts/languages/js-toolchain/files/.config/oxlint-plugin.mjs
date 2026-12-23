@@ -7,7 +7,8 @@ export default {
           TSTypeAssertion(node) {
             context.report({
               node,
-              message: "Use a type annotation, narrowing, or `as const`.",
+              message:
+                "Use a type annotation, narrowing, or `as const`.",
             });
           },
         };

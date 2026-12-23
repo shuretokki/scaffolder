@@ -40,6 +40,22 @@ For issue #260, rendered projects SHALL group config files in `.config`.
 
 Updating a project from a release before 0.1.35 SHALL move each config and merge its local edits. A config that a project deleted SHALL stay deleted. A conflict SHALL leave markers in its new file and print that path. Relative paths that a project added itself need a manual fix, because a config now sits in a deeper folder.
 
+### Web code wraps at 72 characters
+
+For issue #263, projects with TypeScript SHALL render `max_line_length = 72` for script, style, markup and component files. SvelteKit projects SHALL format `.svelte` files. Python SHALL keep its own width.
+
+### Strict rules reach source files
+
+For issues #259 and #264, strict Oxlint rules SHALL apply to files in `src`, `test` and Nuxt's app folders. Docstrings in source files SHALL describe each parameter and return value. A function without a docstring SHALL pass. `just lint-svelte` SHALL fail on Svelte compiler warnings.
+
+### Browser tests cover phones and Firefox
+
+For issue #265, `just e2e` SHALL run each Playwright test in desktop Chromium, on a phone screen and in Firefox. It SHALL pass extra arguments to Playwright.
+
+### Built pages are checked
+
+For issue #265, projects with strict styles SHALL include `just audit-html`, which validates each HTML page in a build folder. Its config SHALL allow whitespace and attribute styles that frameworks generate. A missing build folder SHALL fail with a message that asks for a build.
+
 ### Recipe analysis runs with lint
 
 `just lint` SHALL use just-lsp to analyze its root justfile, imports and modules. Analysis errors SHALL fail `just lint`. Analysis warnings alone SHALL allow `just lint` to pass.
