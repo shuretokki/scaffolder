@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.35 (2026-12-23)
+
+### Features
+
+- group config files by purpose (#261)
+
 ## 0.1.34 (2026-12-22)
 
 ### Fixes
