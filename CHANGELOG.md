@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.37 (2026-12-24)
+
+### Features
+
+- wrap code at 72 characters (#268)
+
 ## 0.1.36 (2026-12-24)
 
 ### Features
