@@ -3,6 +3,12 @@
 All notable changes to this project are listed in this file.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.36 (2026-12-24)
+
+### Features
+
+- check docstrings, svelte files and built pages (#266)
+
 ## 0.1.35 (2026-12-23)
 
 ### Features
