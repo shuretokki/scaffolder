@@ -29,7 +29,7 @@ def project(
 def test_ruff_config(project: Path) -> None:
     with (project / ".config/ruff.toml").open("rb") as fp:
         cfg = tomllib.load(fp)
-    assert cfg["line-length"] == 60
+    assert cfg["line-length"] == 72
     rules = (
         "E F I UP B SIM TC ARG C4 PERF PT "
         "ASYNC FAST S G N LOG RUF"
@@ -111,7 +111,7 @@ def test_ruff_manifest_without_settings(
         encoding="utf-8",
     )
     path = project / "example.py"
-    items = ", ".join(["1234567890"] * 5)
+    items = ", ".join(["1234567890"] * 6)
     path.write_text(
         f"value = [{items}]\n", encoding="utf-8"
     )

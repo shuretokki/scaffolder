@@ -22,7 +22,7 @@ Changing line length after a project grows can reformat many files at once.
 
 ### Configuration
 
-Selecting Python SHALL render `.config/ruff.toml` with a line length of 60 and select `E`, `F`, `I`, `UP`, `B`, `SIM`, `TC`, `ARG`, `C4`, `PERF`, `PT`, `ASYNC`, `FAST`, `S`, `G`, `N`, `LOG`, and `RUF`.
+Selecting Python SHALL render `.config/ruff.toml` with a line length of 72 and select `E`, `F`, `I`, `UP`, `B`, `SIM`, `TC`, `ARG`, `C4`, `PERF`, `PT`, `ASYNC`, `FAST`, `S`, `G`, `N`, `LOG`, and `RUF`.
 `TC` is Ruff's current spelling for `TCH`.
 Files under `tests/` and files named `test_*.py` or `*_test.py` SHALL ignore `S101`.
 

@@ -1,4 +1,4 @@
-line-length = 60
+line-length = 72
 include = ["*.py", "*.pyi", "*.pyw"]
 
 [lint]
