@@ -1,5 +1,6 @@
 .config/styles/stylelint.config.mjs: files/stylelint.config.mjs.jinja
 .browserslistrc: files/.browserslistrc
+.config/styles/htmlvalidate.build.config.mjs: files/htmlvalidate.build.config.mjs
 .config/styles/htmlvalidate.config.mjs: files/htmlvalidate.config.mjs
 tools/stylelint/css-values.mjs: files/tools/stylelint/css-values.mjs
 tools/stylelint/format-ignore: files/tools/stylelint/format-ignore

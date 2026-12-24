@@ -43,7 +43,13 @@ module.exports = {
 {% endif %}    tsPreCompilationDeps: true,
     enhancedResolveOptions: {
       exportsFields: ["exports"],
-      conditionNames: ["bun", "browser", "import", "require", "default"],
+      conditionNames: [
+        "bun",
+        "browser",
+        "import",
+        "require",
+        "default",
+      ],
     },
   },
 };

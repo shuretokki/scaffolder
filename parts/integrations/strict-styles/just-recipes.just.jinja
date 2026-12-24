@@ -72,4 +72,9 @@ check-styles *paths:
                     raise SystemExit(result.returncode)
 
     main()
+
+# Check built HTML pages. Build your site first.
+[group("checks")]
+audit-html folder="{{ '.output/public' if framework == 'nuxt' else 'build' if svelte else 'dist' }}":
+    {% raw %}{{ if path_exists(folder) == "true" { "bunx --no-install html-validate --config .config/styles/htmlvalidate.build.config.mjs " + quote(folder + "/**/*.html") } else { error("Build your site first. No " + folder + " folder exists.") } }}{% endraw %}
 {{- '' -}}

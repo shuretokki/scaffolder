@@ -14,7 +14,9 @@ test("serves typed responses, rejects invalid names and publishes OpenAPI", asyn
   await Effect.gen(function* () {
     const api = yield* HttpApiClient.make(backendApi);
     expect(yield* api.system.health()).toEqual({ status: "healthy" });
-    expect(yield* api.system.greet({ payload: { name: "Ada" } })).toEqual({
+    expect(
+      yield* api.system.greet({ payload: { name: "Ada" } }),
+    ).toEqual({
       message: "Hello, Ada!",
     });
 
@@ -28,8 +30,16 @@ test("serves typed responses, rejects invalid names and publishes OpenAPI", asyn
     expect(spec.status).toBe(200);
     expect(yield* spec.json).toMatchObject({
       paths: {
-        "/health": { get: { responses: { "200": { description: expect.any(String) } } } },
-        "/greet": { post: { responses: { "400": { description: expect.any(String) } } } },
+        "/health": {
+          get: {
+            responses: { "200": { description: expect.any(String) } },
+          },
+        },
+        "/greet": {
+          post: {
+            responses: { "400": { description: expect.any(String) } },
+          },
+        },
       },
     });
   }).pipe(Effect.provide(server), Effect.runPromise);

@@ -9,6 +9,6 @@
 
 - `just sync-svelte` generates SvelteKit route types.
 - `just typecheck` syncs route types and runs TypeScript with `tsconfig.svelte.json`. Without a Vite config, it runs plain TypeScript checks.
-- `just lint-svelte` syncs route types, runs `svelte-check` when you have a Vite config, and runs ESLint on `.svelte` files.
+- `just lint-svelte` syncs route types, runs `svelte-check` when you have a Vite config, fails on its warnings, and runs ESLint on `.svelte` files.
 
 You supply any component library or deployment adapter your app needs. Storybook is a separate option. Its SvelteKit framework mocks routing.{{ "" -}}

@@ -11,5 +11,5 @@ contains:
   .config/prek.yaml: 'entry: just lint-svelte'
   justfile:
     - 'lint-svelte:'
-    - 'svelte-check --tsconfig tsconfig.svelte.json'
+    - 'svelte-check --tsconfig tsconfig.svelte.json --fail-on-warnings'
     - '--ignore-pattern "**/*.svelte"'
