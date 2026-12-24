@@ -2,7 +2,7 @@ answers:
   languages: [python]
 contains:
   .gitignore: "GitHub: Python"
-  .config/ruff.toml: line-length = 60
+  .config/ruff.toml: line-length = 72
   .config/prek.yaml: "id: python-format-check"
   .github/workflows/checks.yml: just python-lint python-format-check
   justfile: python-lint python-format-check
