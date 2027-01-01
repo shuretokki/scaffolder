@@ -52,28 +52,29 @@ def render(copie, scratch_template, answers, languages, framework="none"):
 
 
 @pytest.mark.parametrize(
-    ("languages", "framework", "count"),
+    ("languages", "framework"),
     [
-        (["typescript"], "none", 1),
-        ([], "nuxt", 1),
-        (["typescript"], "nuxt", 1),
-        (["python"], "none", 0),
+        (["typescript"], "none"),
+        ([], "nuxt"),
+        (["typescript"], "nuxt"),
+        (["typescript"], "sveltekit"),
+        (["python"], "none"),
     ],
-    ids=["typescript", "nuxt", "combined", "python"],
+    ids=["typescript", "nuxt", "combined", "sveltekit", "python"],
 )
-def test_frontend_tooling_guide_renders(
+def test_optional_frontend_advice_stays_in_template_docs(
     copie,
     scratch_template,
     answers,
     languages,
     framework,
-    count,
 ) -> None:
     project = render(copie, scratch_template, answers, languages, framework)
     guide = (project / ".github/CONTRIBUTING.md").read_text(encoding="utf-8")
-    assert guide.splitlines().count("### Optional frontend tooling") == count
-    assert ("#### Review visual changes" in guide) == bool(count)
-    assert ('"ignoreValues": ["currentcolor"]' in guide) == bool(count)
+    assert "Optional frontend tooling" not in guide
+    assert "Review visual changes" not in guide
+    assert "stylelint-declaration-strict-value" not in guide
+    assert "PurgeCSS" not in guide
 
 
 def test_render_with_nuxt(copie, scratch_template, answers):

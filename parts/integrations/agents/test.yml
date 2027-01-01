@@ -1,6 +1,6 @@
 answers:
   agent_setup: true
 contains:
-  .github/CONTRIBUTING.md: just agents init
+  .github/CONTRIBUTING.md: just agents install
   justfile: mod agents
   nix/packages.nix: pkgs.dotagents

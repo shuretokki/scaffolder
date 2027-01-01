@@ -97,7 +97,7 @@ Then set up the rendered project:
 4. Run `just hooks` to install the pre-commit hook, then run `just check` to check the project.
 
 Your project's `.github/CONTRIBUTING.md` lists commands and files for common tasks.
-TypeScript and Nuxt projects also receive [Optional frontend tooling](parts/languages/js-toolchain/contributing.md.jinja) in that guide.
+If you're choosing tools for a web interface, see [Optional frontend tooling](docs/frontend-tooling.md).
 
 ### Start with a framework
 
@@ -132,9 +132,18 @@ If you rendered your project before the template removed devenv, run `nix develo
 If you use direnv, allow the updated `.envrc`, which runs `use flake`.
 Delete `.devenv/` by hand. The `just clean` recipe clears `.direnv/` and any configured build caches.
 
-For projects that used OpenSpec, follow the **Update from OpenSpec** steps in the updated project's `.github/CONTRIBUTING.md`. Copier installs the SpecScore layout and preserves existing `openspec/` data for manual conversion.
-
 If SpecScore reports `Access is denied` while syncing a directory on native Windows, run the scaffolding command from a checkout on the WSL Linux filesystem. The starter files supplied by Copier support validation on native Windows.
+
+#### Update from OpenSpec
+
+After `copier update`, activate the updated toolchain.
+Copier adds the SpecScore starter files and preserves your existing `openspec/` files.
+Convert living requirements into SpecScore Features under `docs/spec/features/` and pending work into Ideas under `docs/spec/ideas/`.
+Use `specscore feature new --project docs` and `specscore idea new <slug> --project docs` to create the new documents.
+
+Run `just pm validate` to check the converted specs.
+Once validation passes, commit or back up the originals before removing `openspec/` and its old generated skills and commands.
+Run `just pm skills --harness claude` to install the new Claude skills in the checkout.
 
 ## Limitations
 

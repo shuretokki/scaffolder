@@ -149,6 +149,9 @@ def test_contributing_documents_platform_and_clone_setup(render, windows, manage
     agents = (project / "AGENTS.md").read_text()
     assert ("Native Windows requires PowerShell 7" in guide) is windows
     assert ("run recipes through `mise exec -- just`" in guide) is windows
+    assert "After rendering a new project" not in guide
+    assert "just pm init" not in guide
+    assert "OpenSpec" not in guide
     for text in (guide, agents):
         _, heading, setup = text.partition(" After cloning\n\n")
         assert bool(heading) is management
