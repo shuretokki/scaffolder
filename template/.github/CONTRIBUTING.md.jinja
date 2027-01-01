@@ -53,13 +53,6 @@ Run `just check` with the tools on `PATH`.{{ modules.fragments('contributing-too
 
 With Nix, enter `nix develop` and run `just check` there.
 If you use nix-direnv, run `direnv allow` once to enter the shell automatically.{{ modules.fragments('contributing.md.jinja') }}
-{%- set setup = modules.fragments('contributing-init.md.jinja') %}
-{%- if setup %}
-
-### After rendering a new project
-
-Run `git init` in the new project before initializing the integrations.{{ modules.fragments('contributing-init-platform.md.jinja') }}{{ setup }}
-{%- endif %}
 
 ### Local checks
 

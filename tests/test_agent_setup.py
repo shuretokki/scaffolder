@@ -27,8 +27,10 @@ def test_files_follow_the_answer(copie, scratch_template, answers, agent_setup):
     assert ("mod agents '.config/just/agents.just'" in (project / "justfile").read_text()) is agent_setup
     assert ("pkgs.dotagents" in (project / "nix/packages.nix").read_text()) is agent_setup
     assert ('"agents.toml"' in (project / "REUSE.toml").read_text()) is agent_setup
-    assert ("just agents init" in (project / ".github/CONTRIBUTING.md").read_text()) is agent_setup
-    assert ("just agents install" in (project / ".github/CONTRIBUTING.md").read_text()) is agent_setup
+    guide = (project / ".github/CONTRIBUTING.md").read_text()
+    assert "After rendering a new project" not in guide
+    assert "just agents init" not in guide
+    assert ("just agents install" in guide) is agent_setup
 
 
 @pytest.mark.parametrize("agent_setup", [False, True])
